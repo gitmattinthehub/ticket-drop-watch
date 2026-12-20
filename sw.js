@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'tdw-v2.8';
+const CACHE_VERSION = 'tdw-v3.1';
 const SHELL_ASSETS = [
   './',
   './index.html',

@@ -1,11 +1,11 @@
 {
-  "schemaVersion": "2.8.0",
+  "schemaVersion": "3.1.0",
   "meta": {
-    "title": "Ticket Drop Watch v2.8 — Performance, A11y & iPhone Polish",
+    "title": "Ticket Drop Watch v3.1 — Modal Refresh & Scroll-Chaining Guard",
     "isPlaceholder": true,
     "region": "RI · MA (Worcester/Mansfield/Foxborough/Boston) · National Touring",
     "notice": "Event dates, matchups, and venues reflect real 2026–27 announced schedules (including Slipknot's 2027 (sic)est Stadium Tour, Boston/Providence comedy, Xfinity Center, PPAC, The Strand, TD Garden, Fenway Park, and national rock/metal stops). Prices marked Verified From reflect retrieved SeatGeek/Etix starting points; other marketplace tiers (including Vivid Seats) are clearly-labeled Sample Est. until official API keys are plugged in. Click any event tile for full tier breakdown, venue info, and 1-tap marketplace links.",
-    "lastUpdated": "2026-12-20T21:00:00Z",
+    "lastUpdated": "2026-12-20T21:10:00Z",
     "currency": "USD",
     "defaultMinSeats": 2,
     "sources": [

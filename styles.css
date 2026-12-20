@@ -2895,3 +2895,354 @@ html, body {
     padding: 0.85rem 0.95rem;
   }
 }
+
+/* === v2.9 Splash Screen, Shimmer Skeletons & Native Refresh === */
+html, body { background-color: #070a12; }
+.app-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse at 25% 20%, rgba(56, 189, 248, 0.24), transparent 52%),
+    radial-gradient(ellipse at 78% 76%, rgba(236, 72, 153, 0.22), transparent 52%),
+    linear-gradient(160deg, #070a12 0%, #0d1424 55%, #090d18 100%);
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  transition: opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1), transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+  cursor: pointer;
+}
+.app-splash.splash-exit {
+  opacity: 0;
+  transform: scale(1.035);
+  pointer-events: none;
+}
+.splash-glow {
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.38), rgba(56, 189, 248, 0.12) 48%, transparent 72%);
+  animation: splashPulse 2.2s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+.splash-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  text-align: center;
+  padding: 2rem 2.2rem;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(26px) saturate(180%);
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+.splash-ring-wrap {
+  position: relative;
+  width: 78px;
+  height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.splash-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+  padding: 2px;
+  background: conic-gradient(from 0deg, #38bdf8, #818cf8, #ec4899, #f59e0b, #38bdf8);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: spinRing 2.4s linear infinite;
+}
+.splash-emblem {
+  width: 68px;
+  height: 68px;
+  border-radius: 21px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.92), rgba(99, 102, 241, 0.92) 55%, rgba(236, 72, 153, 0.92));
+  box-shadow: 0 12px 28px rgba(99, 102, 241, 0.45);
+}
+.splash-wordmark {
+  font-size: 1.38rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #f8fafc;
+}
+.splash-tagline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: rgba(226, 232, 240, 0.82);
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.splash-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #38bdf8;
+  box-shadow: 0 0 10px #38bdf8;
+  animation: splashPulse 1.1s ease-in-out infinite alternate;
+}
+@keyframes splashPulse {
+  from { opacity: 0.6; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1.06); }
+}
+@keyframes spinRing {
+  to { transform: rotate(360deg); }
+}
+
+/* Shimmer Skeleton Loaders (matched to v2.8 mobile & desktop layout) */
+@keyframes shimmerSlide {
+  0% { background-position: -220% 0; }
+  100% { background-position: 220% 0; }
+}
+.skel-block {
+  border-radius: 10px;
+  background: linear-gradient(90deg, rgba(255,255,255,0.06) 25%, rgba(255,255,255,0.14) 50%, rgba(255,255,255,0.06) 75%);
+  background-size: 220% 100%;
+  animation: shimmerSlide 1.35s ease-in-out infinite;
+}
+[data-mode="light"] .skel-block {
+  background: linear-gradient(90deg, rgba(15,23,42,0.06) 25%, rgba(15,23,42,0.13) 50%, rgba(15,23,42,0.06) 75%);
+  background-size: 220% 100%;
+}
+.skel-section { margin-bottom: 1.65rem; }
+.skel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1rem;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  margin-bottom: 0.85rem;
+}
+.skel-head-title { width: 140px; height: 18px; }
+.skel-head-count { width: 34px; height: 22px; border-radius: 999px; }
+.skel-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 1rem 1.05rem;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.045);
+  border: 1px solid rgba(255,255,255,0.09);
+  min-height: 168px;
+}
+.skel-row { display: flex; justify-content: space-between; align-items: center; }
+.skel-pill { width: 78px; height: 20px; border-radius: 999px; }
+.skel-badge { width: 64px; height: 20px; border-radius: 999px; }
+.skel-title { width: 78%; height: 20px; }
+.skel-meta { width: 58%; height: 14px; }
+.skel-price-band {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 0.65rem;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+.skel-price { width: 92px; height: 28px; }
+.skel-btn { width: 84px; height: 40px; border-radius: 12px; }
+
+/* Refresh transitions & confirmation pulse */
+#sectionsContainer.is-refresh-dim {
+  opacity: 0.52;
+  transition: opacity 0.2s ease;
+}
+#sectionsContainer.sections-entering .event-card {
+  animation: cardFadeIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes cardFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+#refreshBtn.is-refreshing {
+  border-color: rgba(56, 189, 248, 0.55);
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.18);
+}
+#refreshBtn.refresh-done {
+  border-color: rgba(16, 185, 129, 0.72);
+  box-shadow: 0 0 18px rgba(16, 185, 129, 0.35);
+}
+
+/* Native Pull-to-Refresh Pill + SVG Progress Ring */
+.ptr-banner {
+  position: fixed;
+  top: max(6px, env(safe-area-inset-top));
+  left: 50%;
+  transform: translate3d(-50%, -64px, 0);
+  z-index: 850;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+.ptr-banner.visible { opacity: 1; }
+.ptr-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #f8fafc;
+  background: rgba(15, 23, 42, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38);
+}
+.ptr-banner.is-ready .ptr-pill {
+  border-color: rgba(56, 189, 248, 0.65);
+  color: #7dd3fc;
+}
+.ptr-banner.is-loading .ptr-ring {
+  animation: spinRing 0.75s linear infinite;
+}
+.ptr-ring { color: #38bdf8; flex-shrink: 0; }
+
+/* Preserve reduced-motion safety for all v2.9 animations */
+@media (prefers-reduced-motion: reduce) {
+  .splash-glow, .splash-ring, .splash-dot, .skel-block, .ptr-banner.is-loading .ptr-ring, #sectionsContainer.sections-entering .event-card {
+    animation: none !important;
+  }
+}
+
+/* === v3.0 Snappy GPU Motion, Impactful Tactile Press & Elevated UI Revamp === */
+button, a, select, input, [role="button"], .btn, .pill, .seg-btn, .smart-chip, .kpi-btn, .event-card, .section-header, .section-head, .genre-pill {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn, .pill, .seg-btn, .smart-chip, .kpi-btn, .filter-drawer-btn, .section-header, .section-head, .sections-collapse-btn, .mkt-cell, .primary-cta, .genre-pill {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 140ms ease,
+    border-color 140ms ease,
+    box-shadow 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 120ms ease;
+}
+.btn:active, .pill:active, .seg-btn:active, .smart-chip:active, .kpi-btn:active,
+.filter-drawer-btn:active, .section-header:active, .section-head:active,
+.sections-collapse-btn:active, .mkt-cell:active, .primary-cta:active, .genre-pill:active {
+  transform: scale(0.945);
+  box-shadow: 0 2px 10px rgba(56, 189, 248, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+@keyframes pressPop {
+  0% { transform: scale(0.945); }
+  55% { transform: scale(1.018); }
+  100% { transform: scale(1); }
+}
+.is-pressed-pop {
+  animation: pressPop 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.press-ripple {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.36) 0%, rgba(56, 189, 248, 0.22) 45%, transparent 72%);
+  transform: scale(0);
+  opacity: 0.9;
+  animation: rippleExpand 400ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes rippleExpand {
+  to { transform: scale(1.25); opacity: 0; }
+}
+
+/* Elevated v3.0 Liquid Glass UI Refresh */
+.site-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+.brand-title {
+  letter-spacing: -0.025em;
+  font-weight: 850;
+}
+.controls-panel {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+.kpi-card, .kpi-value, .event-price, .price-value, .mkt-price, .tabular, .section-count-badge {
+  font-variant-numeric: tabular-nums;
+}
+.pill.active, .seg-btn.active, .smart-chip.active, .genre-pill.active-multi {
+  box-shadow: 0 6px 20px -4px rgba(56, 189, 248, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  border-color: rgba(255, 255, 255, 0.52);
+}
+.btn-primary {
+  box-shadow: 0 8px 24px -6px rgba(99, 102, 241, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+.btn-primary:hover {
+  box-shadow: 0 10px 28px -4px rgba(99, 102, 241, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.52);
+}
+.section-header, .section-head {
+  border-left-width: 4px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+.event-card {
+  border-color: rgba(255, 255, 255, 0.13);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 340px;
+}
+.event-card:hover {
+  border-color: rgba(125, 211, 252, 0.42);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(56, 189, 248, 0.16);
+}
+@media (prefers-reduced-motion: reduce) {
+  .is-pressed-pop { animation: none !important; }
+  .press-ripple { animation: none !important; display: none !important; }
+  .btn:active, .pill:active, .seg-btn:active, .smart-chip:active, .kpi-btn:active,
+  .filter-drawer-btn:active, .section-header:active, .section-head:active,
+  .sections-collapse-btn:active, .mkt-cell:active, .primary-cta:active, .genre-pill:active {
+    transform: none !important;
+  }
+}
+
+/* === v3.1 Modal Refresh, Scroll-Chaining & Body Scroll-Lock Guard === */
+html.modal-open,
+body.modal-open {
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+  overscroll-behavior-y: none !important;
+}
+body.modal-open {
+  position: fixed;
+  left: 0;
+  right: 0;
+  width: 100%;
+}
+.modal-backdrop,
+.modal-card,
+.detail-card,
+.detail-body,
+.modal-body,
+.more-filters-panel {
+  overscroll-behavior: contain;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+}
