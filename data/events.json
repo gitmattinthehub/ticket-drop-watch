@@ -1,11 +1,11 @@
 {
-  "schemaVersion": "2.5.0",
+  "schemaVersion": "2.8.0",
   "meta": {
-    "title": "Ticket Drop Watch v2.5 — Palladium, Podcasts, Genres & Full Tour Search",
+    "title": "Ticket Drop Watch v2.8 — Performance, A11y & iPhone Polish",
     "isPlaceholder": true,
     "region": "RI · MA (Worcester/Mansfield/Foxborough/Boston) · National Touring",
     "notice": "Event dates, matchups, and venues reflect real 2026–27 announced schedules (including Slipknot's 2027 (sic)est Stadium Tour, Boston/Providence comedy, Xfinity Center, PPAC, The Strand, TD Garden, Fenway Park, and national rock/metal stops). Prices marked Verified From reflect retrieved SeatGeek/Etix starting points; other marketplace tiers (including Vivid Seats) are clearly-labeled Sample Est. until official API keys are plugged in. Click any event tile for full tier breakdown, venue info, and 1-tap marketplace links.",
-    "lastUpdated": "2026-12-20T20:26:00Z",
+    "lastUpdated": "2026-12-20T21:00:00Z",
     "currency": "USD",
     "defaultMinSeats": 2,
     "sources": [
@@ -8127,6 +8127,3900 @@
               "low": 55,
               "avg": 69,
               "allInLow": 67,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "thursday-fete-2027",
+      "title": "Thursday w/ Titus Andronicus",
+      "artistName": "Thursday",
+      "subtitle": "All Ages · Fete Music Hall · $30 ADV Face",
+      "category": "Punk / Hardcore",
+      "genre": "punk_hardcore",
+      "eventDate": "2027-01-24T00:30:00Z",
+      "eventDateLabel": "Sat, Jan 23, 2027 · 7:30 PM",
+      "dropDate": "2026-11-01T15:00:00Z",
+      "status": "on_sale",
+      "priorityScore": 84,
+      "preferredTier": "floor",
+      "accentColor": "#f43f5e",
+      "priceSource": "verified-partial",
+      "agePolicy": "All Ages",
+      "tags": [
+        "Local PVD",
+        "Fete",
+        "From $30 ADV"
+      ],
+      "notes": "Verified Fete Music Hall face price ($30 ADV / $35). Resale tiers are sample estimates.",
+      "marketplaces": {
+        "ticketmaster": {
+          "url": "https://www.fetemusic.com/all-shows",
+          "estFeePct": 0.18,
+          "tiers": {
+            "floor": {
+              "low": 41,
+              "avg": 51,
+              "allInLow": 49,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 34,
+              "avg": 43,
+              "allInLow": 40,
+              "availableSeats": 6,
+              "isEstimate": true
+            },
+            "200": {
+              "low": 39,
+              "avg": 48,
+              "allInLow": 46,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 32,
+              "avg": 39,
+              "allInLow": 38,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        },
+        "seatgeek": {
+          "url": "https://seatgeek.com/search?search=Thursday+Providence",
+          "estFeePct": 0.18,
+          "tiers": {
+            "floor": {
+              "low": 37,
+              "avg": 45,
+              "allInLow": 43,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 30,
+              "avg": 38,
+              "allInLow": 35,
+              "availableSeats": 6,
+              "isEstimate": false
+            },
+            "200": {
+              "low": 34,
+              "avg": 42,
+              "allInLow": 40,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 28,
+              "avg": 35,
+              "allInLow": 33,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        },
+        "stubhub": {
+          "url": "https://www.stubhub.com/secure/search?q=Thursday+Titus+Andronicus+Providence",
+          "estFeePct": 0.21,
+          "tiers": {
+            "floor": {
+              "low": 44,
+              "avg": 54,
+              "allInLow": 53,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 36,
+              "avg": 45,
+              "allInLow": 44,
+              "availableSeats": 6,
+              "isEstimate": true
+            },
+            "200": {
+              "low": 41,
+              "avg": 50,
+              "allInLow": 50,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 34,
+              "avg": 42,
+              "allInLow": 41,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        },
+        "vividseats": {
+          "url": "https://www.vividseats.com/search?searchTerm=Thursday+Titus+Andronicus+Providence",
+          "estFeePct": 0.22,
+          "isEstimate": true,
+          "tiers": {
+            "floor": {
+              "low": 43,
+              "avg": 52,
+              "allInLow": 52,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 35,
+              "avg": 44,
+              "allInLow": 43,
+              "availableSeats": 6,
+              "isEstimate": true
+            },
+            "200": {
+              "low": 40,
+              "avg": 49,
+              "allInLow": 49,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 33,
+              "avg": 41,
+              "allInLow": 40,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        }
+      },
+      "hub": "concerts",
+      "region": "providence",
+      "venue": "Fete Music Hall",
+      "city": "Providence, RI",
+      "floorLabel": "GA Floor / Pit",
+      "driveFromJohnston": "~10 min from Johnston, RI",
+      "doorsTime": "Doors 60 min prior",
+      "venueUrl": "https://www.fetemusic.com/all-shows",
+      "parkingTransitTip": "Olneyville Square, ~10 min from Johnston; free street & nearby lot parking",
+      "bagPolicy": "Small bags subject to check; no backpacks",
+      "parkingPriceEst": "Free–$10 (street / lot est.)",
+      "parkingUrl": "https://spothero.com/search?kind=destination&q=Fete+Music+Hall+Providence%2C+RI",
+      "directionsUrl": "https://www.google.com/maps/dir/?api=1&origin=Johnston%2C+RI&destination=103+Dike+St+Providence%2C+RI&travelmode=driving",
+      "transitUrl": "https://www.google.com/maps/dir/?api=1&origin=Johnston%2C+RI&destination=103+Dike+St+Providence%2C+RI&travelmode=transit",
+      "policyUrl": "https://www.fetemusic.com/all-shows"
+    },
+    {
+      "id": "ty-segall-fete-2027",
+      "title": "Ty Segall",
+      "artistName": "Ty Segall",
+      "subtitle": "All Ages · Fete Music Hall · $35 ADV Face",
+      "category": "Rock / Metal",
+      "genre": "rock_metal",
+      "eventDate": "2027-04-18T01:00:00Z",
+      "eventDateLabel": "Sat, Apr 17, 2027 · 8:00 PM",
+      "dropDate": "2026-11-20T15:00:00Z",
+      "status": "on_sale",
+      "priorityScore": 80,
+      "preferredTier": "floor",
+      "accentColor": "#f97316",
+      "priceSource": "verified-partial",
+      "agePolicy": "All Ages",
+      "tags": [
+        "Local PVD",
+        "Fete",
+        "From $35 ADV"
+      ],
+      "notes": "Verified Fete Music Hall face price ($35 ADV / $40 DOS). Resale tiers are sample estimates.",
+      "marketplaces": {
+        "ticketmaster": {
+          "url": "https://www.fetemusic.com/all-shows",
+          "estFeePct": 0.18,
+          "tiers": {
+            "floor": {
+              "low": 48,
+              "avg": 58,
+              "allInLow": 56,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 39,
+              "avg": 49,
+              "allInLow": 46,
+              "availableSeats": 6,
+              "isEstimate": true
+            },
+            "200": {
+              "low": 44,
+              "avg": 55,
+              "allInLow": 52,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 37,
+              "avg": 45,
+              "allInLow": 43,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        },
+        "seatgeek": {
+          "url": "https://seatgeek.com/search?search=Ty+Segall+Providence",
+          "estFeePct": 0.18,
+          "tiers": {
+            "floor": {
+              "low": 43,
+              "avg": 52,
+              "allInLow": 50,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 35,
+              "avg": 44,
+              "allInLow": 41,
+              "availableSeats": 6,
+              "isEstimate": false
+            },
+            "200": {
+              "low": 40,
+              "avg": 49,
+              "allInLow": 47,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 33,
+              "avg": 41,
+              "allInLow": 39,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        },
+        "stubhub": {
+          "url": "https://www.stubhub.com/secure/search?q=Ty+Segall+Providence",
+          "estFeePct": 0.21,
+          "tiers": {
+            "floor": {
+              "low": 50,
+              "avg": 62,
+              "allInLow": 61,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 41,
+              "avg": 52,
+              "allInLow": 50,
+              "availableSeats": 6,
+              "isEstimate": true
+            },
+            "200": {
+              "low": 47,
+              "avg": 57,
+              "allInLow": 57,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 39,
+              "avg": 48,
+              "allInLow": 47,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        },
+        "vividseats": {
+          "url": "https://www.vividseats.com/search?searchTerm=Ty+Segall+Providence",
+          "estFeePct": 0.22,
+          "isEstimate": true,
+          "tiers": {
+            "floor": {
+              "low": 49,
+              "avg": 60,
+              "allInLow": 60,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 40,
+              "avg": 50,
+              "allInLow": 49,
+              "availableSeats": 6,
+              "isEstimate": true
+            },
+            "200": {
+              "low": 46,
+              "avg": 56,
+              "allInLow": 56,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 38,
+              "avg": 46,
+              "allInLow": 46,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        }
+      },
+      "hub": "concerts",
+      "region": "providence",
+      "venue": "Fete Music Hall",
+      "city": "Providence, RI",
+      "floorLabel": "GA Floor / Pit",
+      "driveFromJohnston": "~10 min from Johnston, RI",
+      "doorsTime": "Doors 60 min prior",
+      "venueUrl": "https://www.fetemusic.com/all-shows",
+      "parkingTransitTip": "Olneyville Square, ~10 min from Johnston; free street & nearby lot parking",
+      "bagPolicy": "Small bags subject to check; no backpacks",
+      "parkingPriceEst": "Free–$10 (street / lot est.)",
+      "parkingUrl": "https://spothero.com/search?kind=destination&q=Fete+Music+Hall+Providence%2C+RI",
+      "directionsUrl": "https://www.google.com/maps/dir/?api=1&origin=Johnston%2C+RI&destination=103+Dike+St+Providence%2C+RI&travelmode=driving",
+      "transitUrl": "https://www.google.com/maps/dir/?api=1&origin=Johnston%2C+RI&destination=103+Dike+St+Providence%2C+RI&travelmode=transit",
+      "policyUrl": "https://www.fetemusic.com/all-shows"
+    },
+    {
+      "id": "govt-mule-mgm-2026",
+      "title": "Gov't Mule — NYE (18+)",
+      "artistName": "Gov't Mule",
+      "subtitle": "New Year’s Eve · SeatGeek From $46",
+      "category": "Rock / Metal",
+      "genre": "rock_metal",
+      "eventDate": "2027-01-01T01:00:00Z",
+      "eventDateLabel": "Thu, Dec 31, 2026 · 8:00 PM",
+      "dropDate": "2026-10-01T15:00:00Z",
+      "status": "on_sale",
+      "priorityScore": 82,
+      "preferredTier": "floor",
+      "accentColor": "#f59e0b",
+      "priceSource": "verified-partial",
+      "agePolicy": "18+",
+      "tags": [
+        "MGM Fenway",
+        "NYE",
+        "From $46 SG"
+      ],
+      "notes": "Verified MGM Music Hall NYE show (SeatGeek from $46).",
+      "marketplaces": {
+        "ticketmaster": {
+          "url": "https://www.ticketmaster.com/mgm-music-hall-at-fenway-tickets-boston/venue/9407",
+          "estFeePct": 0.18,
+          "tiers": {
+            "floor": {
+              "low": 61,
+              "avg": 75,
+              "allInLow": 72,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 50,
+              "avg": 63,
+              "allInLow": 59,
+              "availableSeats": 6,
+              "isEstimate": true
+            },
+            "200": {
+              "low": 57,
+              "avg": 70,
+              "allInLow": 67,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 47,
+              "avg": 58,
+              "allInLow": 55,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        },
+        "seatgeek": {
+          "url": "https://seatgeek.com/venues/mgm-music-hall-at-fenway/tickets",
+          "estFeePct": 0.18,
+          "tiers": {
+            "floor": {
+              "low": 56,
+              "avg": 69,
+              "allInLow": 66,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 46,
+              "avg": 58,
+              "allInLow": 54,
+              "availableSeats": 6,
+              "isEstimate": false
+            },
+            "200": {
+              "low": 52,
+              "avg": 64,
+              "allInLow": 62,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 43,
+              "avg": 53,
+              "allInLow": 51,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        },
+        "stubhub": {
+          "url": "https://www.stubhub.com/secure/search?q=Govt+Mule+Boston+MGM",
+          "estFeePct": 0.21,
+          "tiers": {
+            "floor": {
+              "low": 63,
+              "avg": 78,
+              "allInLow": 77,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 52,
+              "avg": 66,
+              "allInLow": 63,
+              "availableSeats": 6,
+              "isEstimate": true
+            },
+            "200": {
+              "low": 59,
+              "avg": 73,
+              "allInLow": 72,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 49,
+              "avg": 60,
+              "allInLow": 59,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        },
+        "vividseats": {
+          "url": "https://www.vividseats.com/search?searchTerm=Govt+Mule+Boston+MGM",
+          "estFeePct": 0.22,
+          "isEstimate": true,
+          "tiers": {
+            "floor": {
+              "low": 62,
+              "avg": 76,
+              "allInLow": 76,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 51,
+              "avg": 64,
+              "allInLow": 62,
+              "availableSeats": 6,
+              "isEstimate": true
+            },
+            "200": {
+              "low": 58,
+              "avg": 71,
+              "allInLow": 71,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 48,
+              "avg": 59,
+              "allInLow": 58,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        }
+      },
+      "hub": "concerts",
+      "region": "boston",
+      "venue": "MGM Music Hall at Fenway",
+      "city": "Boston, MA",
+      "floorLabel": "GA Floor / Pit",
+      "driveFromJohnston": "~55 min from Johnston, RI",
+      "doorsTime": "Doors 60 min prior",
+      "venueUrl": "https://www.ticketmaster.com/mgm-music-hall-at-fenway-tickets-boston/venue/9407",
+      "parkingTransitTip": "Green Line (Kenmore / Fenway) or Lansdowne Commuter Rail; garages on Lansdowne/Boylston",
+      "bagPolicy": "Max 12\"×6\"×12\" bags; no lighters/vaping",
+      "parkingPriceEst": "$35–$55 (Fenway garage est.)",
+      "parkingUrl": "https://spothero.com/search?kind=destination&q=MGM+Music+Hall+at+Fenway+Boston%2C+MA",
+      "directionsUrl": "https://www.google.com/maps/dir/?api=1&origin=Johnston%2C+RI&destination=2+Lansdowne+St+Boston%2C+MA&travelmode=driving",
+      "transitUrl": "https://www.google.com/maps/dir/?api=1&origin=Johnston%2C+RI&destination=2+Lansdowne+St+Boston%2C+MA&travelmode=transit",
+      "policyUrl": "https://crossroadspresents.com/pages/mgm-fenway-music-hall"
+    },
+    {
+      "id": "xscape-mgm-2027",
+      "title": "The Xscape Room Tour",
+      "artistName": "Xscape",
+      "subtitle": "w/ Lloyd & Eric Benet · SeatGeek From $60",
+      "category": "Hip-Hop / R&B",
+      "genre": "hiphop_rnb",
+      "eventDate": "2027-01-24T01:00:00Z",
+      "eventDateLabel": "Sat, Jan 23, 2027 · 8:00 PM",
+      "dropDate": "2026-11-01T15:00:00Z",
+      "status": "on_sale",
+      "priorityScore": 81,
+      "preferredTier": "floor",
+      "accentColor": "#a855f7",
+      "priceSource": "verified-partial",
+      "agePolicy": "All Ages",
+      "tags": [
+        "MGM Fenway",
+        "R&B",
+        "From $60 SG"
+      ],
+      "notes": "Verified MGM Music Hall show (SeatGeek from $60).",
+      "marketplaces": {
+        "ticketmaster": {
+          "url": "https://www.ticketmaster.com/mgm-music-hall-at-fenway-tickets-boston/venue/9407",
+          "estFeePct": 0.18,
+          "tiers": {
+            "floor": {
+              "low": 78,
+              "avg": 96,
+              "allInLow": 92,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 64,
+              "avg": 81,
+              "allInLow": 76,
+              "availableSeats": 6,
+              "isEstimate": true
+            },
+            "200": {
+              "low": 73,
+              "avg": 90,
+              "allInLow": 86,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 60,
+              "avg": 74,
+              "allInLow": 71,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        },
+        "seatgeek": {
+          "url": "https://seatgeek.com/venues/mgm-music-hall-at-fenway/tickets",
+          "estFeePct": 0.18,
+          "tiers": {
+            "floor": {
+              "low": 73,
+              "avg": 90,
+              "allInLow": 86,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 60,
+              "avg": 76,
+              "allInLow": 71,
+              "availableSeats": 6,
+              "isEstimate": false
+            },
+            "200": {
+              "low": 68,
+              "avg": 84,
+              "allInLow": 81,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 56,
+              "avg": 70,
+              "allInLow": 67,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        },
+        "stubhub": {
+          "url": "https://www.stubhub.com/secure/search?q=Xscape+Lloyd+Boston",
+          "estFeePct": 0.21,
+          "tiers": {
+            "floor": {
+              "low": 81,
+              "avg": 99,
+              "allInLow": 97,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 66,
+              "avg": 83,
+              "allInLow": 80,
+              "availableSeats": 6,
+              "isEstimate": true
+            },
+            "200": {
+              "low": 75,
+              "avg": 92,
+              "allInLow": 91,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 62,
+              "avg": 77,
+              "allInLow": 75,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        },
+        "vividseats": {
+          "url": "https://www.vividseats.com/search?searchTerm=Xscape+Lloyd+Boston",
+          "estFeePct": 0.22,
+          "isEstimate": true,
+          "tiers": {
+            "floor": {
+              "low": 79,
+              "avg": 98,
+              "allInLow": 97,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 65,
+              "avg": 82,
+              "allInLow": 79,
+              "availableSeats": 6,
+              "isEstimate": true
+            },
+            "200": {
+              "low": 74,
+              "avg": 91,
+              "allInLow": 90,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 61,
+              "avg": 75,
+              "allInLow": 75,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        }
+      },
+      "hub": "concerts",
+      "region": "boston",
+      "venue": "MGM Music Hall at Fenway",
+      "city": "Boston, MA",
+      "floorLabel": "GA Floor / Pit",
+      "driveFromJohnston": "~55 min from Johnston, RI",
+      "doorsTime": "Doors 60 min prior",
+      "venueUrl": "https://www.ticketmaster.com/mgm-music-hall-at-fenway-tickets-boston/venue/9407",
+      "parkingTransitTip": "Green Line (Kenmore / Fenway) or Lansdowne Commuter Rail; garages on Lansdowne/Boylston",
+      "bagPolicy": "Max 12\"×6\"×12\" bags; no lighters/vaping",
+      "parkingPriceEst": "$35–$55 (Fenway garage est.)",
+      "parkingUrl": "https://spothero.com/search?kind=destination&q=MGM+Music+Hall+at+Fenway+Boston%2C+MA",
+      "directionsUrl": "https://www.google.com/maps/dir/?api=1&origin=Johnston%2C+RI&destination=2+Lansdowne+St+Boston%2C+MA&travelmode=driving",
+      "transitUrl": "https://www.google.com/maps/dir/?api=1&origin=Johnston%2C+RI&destination=2+Lansdowne+St+Boston%2C+MA&travelmode=transit",
+      "policyUrl": "https://crossroadspresents.com/pages/mgm-fenway-music-hall"
+    },
+    {
+      "id": "boyz-ii-men-mgm-2027",
+      "title": "Boyz II Men",
+      "artistName": "Boyz II Men",
+      "subtitle": "Friday Night · SeatGeek From $82",
+      "category": "Hip-Hop / R&B",
+      "genre": "hiphop_rnb",
+      "eventDate": "2027-02-06T01:00:00Z",
+      "eventDateLabel": "Fri, Feb 5, 2027 · 8:00 PM",
+      "dropDate": "2026-11-05T15:00:00Z",
+      "status": "on_sale",
+      "priorityScore": 85,
+      "preferredTier": "floor",
+      "accentColor": "#ec4899",
+      "priceSource": "verified-partial",
+      "agePolicy": "All Ages",
+      "tags": [
+        "MGM Fenway",
+        "R&B",
+        "From $82 SG"
+      ],
+      "notes": "Verified MGM Music Hall show (SeatGeek from $82).",
+      "marketplaces": {
+        "ticketmaster": {
+          "url": "https://www.ticketmaster.com/mgm-music-hall-at-fenway-tickets-boston/venue/9407",
+          "estFeePct": 0.18,
+          "tiers": {
+            "floor": {
+              "low": 105,
+              "avg": 129,
+              "allInLow": 124,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 86,
+              "avg": 108,
+              "allInLow": 101,
+              "availableSeats": 6,
+              "isEstimate": true
+            },
+            "200": {
+              "low": 98,
+              "avg": 120,
+              "allInLow": 116,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 81,
+              "avg": 100,
+              "allInLow": 95,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        },
+        "seatgeek": {
+          "url": "https://seatgeek.com/venues/mgm-music-hall-at-fenway/tickets",
+          "estFeePct": 0.18,
+          "tiers": {
+            "floor": {
+              "low": 100,
+              "avg": 123,
+              "allInLow": 118,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 82,
+              "avg": 103,
+              "allInLow": 97,
+              "availableSeats": 6,
+              "isEstimate": false
+            },
+            "200": {
+              "low": 93,
+              "avg": 115,
+              "allInLow": 110,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 77,
+              "avg": 95,
+              "allInLow": 91,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        },
+        "stubhub": {
+          "url": "https://www.stubhub.com/secure/search?q=Boyz+II+Men+Boston",
+          "estFeePct": 0.21,
+          "tiers": {
+            "floor": {
+              "low": 107,
+              "avg": 132,
+              "allInLow": 130,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 88,
+              "avg": 111,
+              "allInLow": 106,
+              "availableSeats": 6,
+              "isEstimate": true
+            },
+            "200": {
+              "low": 100,
+              "avg": 123,
+              "allInLow": 121,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 83,
+              "avg": 102,
+              "allInLow": 100,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        },
+        "vividseats": {
+          "url": "https://www.vividseats.com/search?searchTerm=Boyz+II+Men+Boston",
+          "estFeePct": 0.22,
+          "isEstimate": true,
+          "tiers": {
+            "floor": {
+              "low": 106,
+              "avg": 130,
+              "allInLow": 129,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 87,
+              "avg": 110,
+              "allInLow": 106,
+              "availableSeats": 6,
+              "isEstimate": true
+            },
+            "200": {
+              "low": 99,
+              "avg": 122,
+              "allInLow": 121,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 82,
+              "avg": 101,
+              "allInLow": 100,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        }
+      },
+      "hub": "concerts",
+      "region": "boston",
+      "venue": "MGM Music Hall at Fenway",
+      "city": "Boston, MA",
+      "floorLabel": "GA Floor / Pit",
+      "driveFromJohnston": "~55 min from Johnston, RI",
+      "doorsTime": "Doors 60 min prior",
+      "venueUrl": "https://www.ticketmaster.com/mgm-music-hall-at-fenway-tickets-boston/venue/9407",
+      "parkingTransitTip": "Green Line (Kenmore / Fenway) or Lansdowne Commuter Rail; garages on Lansdowne/Boylston",
+      "bagPolicy": "Max 12\"×6\"×12\" bags; no lighters/vaping",
+      "parkingPriceEst": "$35–$55 (Fenway garage est.)",
+      "parkingUrl": "https://spothero.com/search?kind=destination&q=MGM+Music+Hall+at+Fenway+Boston%2C+MA",
+      "directionsUrl": "https://www.google.com/maps/dir/?api=1&origin=Johnston%2C+RI&destination=2+Lansdowne+St+Boston%2C+MA&travelmode=driving",
+      "transitUrl": "https://www.google.com/maps/dir/?api=1&origin=Johnston%2C+RI&destination=2+Lansdowne+St+Boston%2C+MA&travelmode=transit",
+      "policyUrl": "https://crossroadspresents.com/pages/mgm-fenway-music-hall"
+    },
+    {
+      "id": "dylan-scott-mgm-2027",
+      "title": "Dylan Scott w/ Graham Barham",
+      "artistName": "Dylan Scott",
+      "subtitle": "Country Night · SeatGeek From $50",
+      "category": "Country",
+      "genre": "country",
+      "eventDate": "2027-02-07T01:00:00Z",
+      "eventDateLabel": "Sat, Feb 6, 2027 · 8:00 PM",
+      "dropDate": "2026-11-10T15:00:00Z",
+      "status": "on_sale",
+      "priorityScore": 80,
+      "preferredTier": "floor",
+      "accentColor": "#22c55e",
+      "priceSource": "verified-partial",
+      "agePolicy": "All Ages",
+      "tags": [
+        "MGM Fenway",
+        "Country",
+        "From $50 SG"
+      ],
+      "notes": "Verified MGM Music Hall show (SeatGeek from $50).",
+      "marketplaces": {
+        "ticketmaster": {
+          "url": "https://www.ticketmaster.com/mgm-music-hall-at-fenway-tickets-boston/venue/9407",
+          "estFeePct": 0.18,
+          "tiers": {
+            "floor": {
+              "low": 66,
+              "avg": 81,
+              "allInLow": 78,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 54,
+              "avg": 68,
+              "allInLow": 64,
+              "availableSeats": 6,
+              "isEstimate": true
+            },
+            "200": {
+              "low": 62,
+              "avg": 76,
+              "allInLow": 73,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 51,
+              "avg": 63,
+              "allInLow": 60,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        },
+        "seatgeek": {
+          "url": "https://seatgeek.com/venues/mgm-music-hall-at-fenway/tickets",
+          "estFeePct": 0.18,
+          "tiers": {
+            "floor": {
+              "low": 61,
+              "avg": 75,
+              "allInLow": 72,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 50,
+              "avg": 63,
+              "allInLow": 59,
+              "availableSeats": 6,
+              "isEstimate": false
+            },
+            "200": {
+              "low": 57,
+              "avg": 70,
+              "allInLow": 67,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 47,
+              "avg": 58,
+              "allInLow": 55,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        },
+        "stubhub": {
+          "url": "https://www.stubhub.com/secure/search?q=Dylan+Scott+Boston",
+          "estFeePct": 0.21,
+          "tiers": {
+            "floor": {
+              "low": 68,
+              "avg": 84,
+              "allInLow": 83,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 56,
+              "avg": 71,
+              "allInLow": 68,
+              "availableSeats": 6,
+              "isEstimate": true
+            },
+            "200": {
+              "low": 64,
+              "avg": 78,
+              "allInLow": 77,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 53,
+              "avg": 65,
+              "allInLow": 64,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        },
+        "vividseats": {
+          "url": "https://www.vividseats.com/search?searchTerm=Dylan+Scott+Boston",
+          "estFeePct": 0.22,
+          "isEstimate": true,
+          "tiers": {
+            "floor": {
+              "low": 67,
+              "avg": 82,
+              "allInLow": 82,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 55,
+              "avg": 69,
+              "allInLow": 67,
+              "availableSeats": 6,
+              "isEstimate": true
+            },
+            "200": {
+              "low": 63,
+              "avg": 77,
+              "allInLow": 76,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 52,
+              "avg": 64,
+              "allInLow": 63,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        }
+      },
+      "hub": "concerts",
+      "region": "boston",
+      "venue": "MGM Music Hall at Fenway",
+      "city": "Boston, MA",
+      "floorLabel": "GA Floor / Pit",
+      "driveFromJohnston": "~55 min from Johnston, RI",
+      "doorsTime": "Doors 60 min prior",
+      "venueUrl": "https://www.ticketmaster.com/mgm-music-hall-at-fenway-tickets-boston/venue/9407",
+      "parkingTransitTip": "Green Line (Kenmore / Fenway) or Lansdowne Commuter Rail; garages on Lansdowne/Boylston",
+      "bagPolicy": "Max 12\"×6\"×12\" bags; no lighters/vaping",
+      "parkingPriceEst": "$35–$55 (Fenway garage est.)",
+      "parkingUrl": "https://spothero.com/search?kind=destination&q=MGM+Music+Hall+at+Fenway+Boston%2C+MA",
+      "directionsUrl": "https://www.google.com/maps/dir/?api=1&origin=Johnston%2C+RI&destination=2+Lansdowne+St+Boston%2C+MA&travelmode=driving",
+      "transitUrl": "https://www.google.com/maps/dir/?api=1&origin=Johnston%2C+RI&destination=2+Lansdowne+St+Boston%2C+MA&travelmode=transit",
+      "policyUrl": "https://crossroadspresents.com/pages/mgm-fenway-music-hall"
+    },
+    {
+      "id": "alan-walker-mgm-2027",
+      "title": "Alan Walker: Legend of Atlantis",
+      "artistName": "Alan Walker",
+      "subtitle": "w/ TELYKAST · SeatGeek From $60",
+      "category": "EDM / Alt",
+      "genre": "edm_alt",
+      "eventDate": "2027-02-11T00:00:00Z",
+      "eventDateLabel": "Wed, Feb 10, 2027 · 7:00 PM",
+      "dropDate": "2026-11-12T15:00:00Z",
+      "status": "on_sale",
+      "priorityScore": 83,
+      "preferredTier": "floor",
+      "accentColor": "#06b6d4",
+      "priceSource": "verified-partial",
+      "agePolicy": "All Ages",
+      "tags": [
+        "MGM Fenway",
+        "EDM",
+        "From $60 SG"
+      ],
+      "notes": "Verified MGM Music Hall show (SeatGeek from $60).",
+      "marketplaces": {
+        "ticketmaster": {
+          "url": "https://www.ticketmaster.com/mgm-music-hall-at-fenway-tickets-boston/venue/9407",
+          "estFeePct": 0.18,
+          "tiers": {
+            "floor": {
+              "low": 78,
+              "avg": 96,
+              "allInLow": 92,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 64,
+              "avg": 81,
+              "allInLow": 76,
+              "availableSeats": 6,
+              "isEstimate": true
+            },
+            "200": {
+              "low": 73,
+              "avg": 90,
+              "allInLow": 86,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 60,
+              "avg": 74,
+              "allInLow": 71,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        },
+        "seatgeek": {
+          "url": "https://seatgeek.com/venues/mgm-music-hall-at-fenway/tickets",
+          "estFeePct": 0.18,
+          "tiers": {
+            "floor": {
+              "low": 73,
+              "avg": 90,
+              "allInLow": 86,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 60,
+              "avg": 76,
+              "allInLow": 71,
+              "availableSeats": 6,
+              "isEstimate": false
+            },
+            "200": {
+              "low": 68,
+              "avg": 84,
+              "allInLow": 81,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 56,
+              "avg": 70,
+              "allInLow": 67,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        },
+        "stubhub": {
+          "url": "https://www.stubhub.com/secure/search?q=Alan+Walker+Boston",
+          "estFeePct": 0.21,
+          "tiers": {
+            "floor": {
+              "low": 81,
+              "avg": 99,
+              "allInLow": 97,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 66,
+              "avg": 83,
+              "allInLow": 80,
+              "availableSeats": 6,
+              "isEstimate": true
+            },
+            "200": {
+              "low": 75,
+              "avg": 92,
+              "allInLow": 91,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 62,
+              "avg": 77,
+              "allInLow": 75,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        },
+        "vividseats": {
+          "url": "https://www.vividseats.com/search?searchTerm=Alan+Walker+Boston",
+          "estFeePct": 0.22,
+          "isEstimate": true,
+          "tiers": {
+            "floor": {
+              "low": 79,
+              "avg": 98,
+              "allInLow": 97,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 65,
+              "avg": 82,
+              "allInLow": 79,
+              "availableSeats": 6,
+              "isEstimate": true
+            },
+            "200": {
+              "low": 74,
+              "avg": 91,
+              "allInLow": 90,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 61,
+              "avg": 75,
+              "allInLow": 75,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        }
+      },
+      "hub": "concerts",
+      "region": "boston",
+      "venue": "MGM Music Hall at Fenway",
+      "city": "Boston, MA",
+      "floorLabel": "GA Floor / Pit",
+      "driveFromJohnston": "~55 min from Johnston, RI",
+      "doorsTime": "Doors 60 min prior",
+      "venueUrl": "https://www.ticketmaster.com/mgm-music-hall-at-fenway-tickets-boston/venue/9407",
+      "parkingTransitTip": "Green Line (Kenmore / Fenway) or Lansdowne Commuter Rail; garages on Lansdowne/Boylston",
+      "bagPolicy": "Max 12\"×6\"×12\" bags; no lighters/vaping",
+      "parkingPriceEst": "$35–$55 (Fenway garage est.)",
+      "parkingUrl": "https://spothero.com/search?kind=destination&q=MGM+Music+Hall+at+Fenway+Boston%2C+MA",
+      "directionsUrl": "https://www.google.com/maps/dir/?api=1&origin=Johnston%2C+RI&destination=2+Lansdowne+St+Boston%2C+MA&travelmode=driving",
+      "transitUrl": "https://www.google.com/maps/dir/?api=1&origin=Johnston%2C+RI&destination=2+Lansdowne+St+Boston%2C+MA&travelmode=transit",
+      "policyUrl": "https://crossroadspresents.com/pages/mgm-fenway-music-hall"
+    },
+    {
+      "id": "flo-mgm-2027",
+      "title": "FLO — Therapy At The Club Tour",
+      "artistName": "FLO",
+      "subtitle": "MGM Music Hall · SeatGeek From $49",
+      "category": "Hip-Hop / R&B",
+      "genre": "hiphop_rnb",
+      "eventDate": "2027-02-13T01:00:00Z",
+      "eventDateLabel": "Fri, Feb 12, 2027 · 8:00 PM",
+      "dropDate": "2026-11-14T15:00:00Z",
+      "status": "on_sale",
+      "priorityScore": 78,
+      "preferredTier": "floor",
+      "accentColor": "#f43f5e",
+      "priceSource": "verified-partial",
+      "agePolicy": "All Ages",
+      "tags": [
+        "MGM Fenway",
+        "R&B",
+        "From $49 SG"
+      ],
+      "notes": "Verified MGM Music Hall show (SeatGeek from $49).",
+      "marketplaces": {
+        "ticketmaster": {
+          "url": "https://www.ticketmaster.com/mgm-music-hall-at-fenway-tickets-boston/venue/9407",
+          "estFeePct": 0.18,
+          "tiers": {
+            "floor": {
+              "low": 65,
+              "avg": 80,
+              "allInLow": 76,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 53,
+              "avg": 67,
+              "allInLow": 63,
+              "availableSeats": 6,
+              "isEstimate": true
+            },
+            "200": {
+              "low": 60,
+              "avg": 74,
+              "allInLow": 71,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 50,
+              "avg": 61,
+              "allInLow": 59,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        },
+        "seatgeek": {
+          "url": "https://seatgeek.com/venues/mgm-music-hall-at-fenway/tickets",
+          "estFeePct": 0.18,
+          "tiers": {
+            "floor": {
+              "low": 60,
+              "avg": 74,
+              "allInLow": 71,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 49,
+              "avg": 62,
+              "allInLow": 58,
+              "availableSeats": 6,
+              "isEstimate": false
+            },
+            "200": {
+              "low": 56,
+              "avg": 69,
+              "allInLow": 66,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 46,
+              "avg": 57,
+              "allInLow": 54,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        },
+        "stubhub": {
+          "url": "https://www.stubhub.com/secure/search?q=FLO+Boston+MGM",
+          "estFeePct": 0.21,
+          "tiers": {
+            "floor": {
+              "low": 67,
+              "avg": 82,
+              "allInLow": 81,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 55,
+              "avg": 69,
+              "allInLow": 67,
+              "availableSeats": 6,
+              "isEstimate": true
+            },
+            "200": {
+              "low": 63,
+              "avg": 77,
+              "allInLow": 76,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 52,
+              "avg": 64,
+              "allInLow": 63,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        },
+        "vividseats": {
+          "url": "https://www.vividseats.com/search?searchTerm=FLO+Boston+MGM",
+          "estFeePct": 0.22,
+          "isEstimate": true,
+          "tiers": {
+            "floor": {
+              "low": 66,
+              "avg": 81,
+              "allInLow": 80,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 54,
+              "avg": 68,
+              "allInLow": 66,
+              "availableSeats": 6,
+              "isEstimate": true
+            },
+            "200": {
+              "low": 62,
+              "avg": 76,
+              "allInLow": 75,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 51,
+              "avg": 63,
+              "allInLow": 62,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        }
+      },
+      "hub": "concerts",
+      "region": "boston",
+      "venue": "MGM Music Hall at Fenway",
+      "city": "Boston, MA",
+      "floorLabel": "GA Floor / Pit",
+      "driveFromJohnston": "~55 min from Johnston, RI",
+      "doorsTime": "Doors 60 min prior",
+      "venueUrl": "https://www.ticketmaster.com/mgm-music-hall-at-fenway-tickets-boston/venue/9407",
+      "parkingTransitTip": "Green Line (Kenmore / Fenway) or Lansdowne Commuter Rail; garages on Lansdowne/Boylston",
+      "bagPolicy": "Max 12\"×6\"×12\" bags; no lighters/vaping",
+      "parkingPriceEst": "$35–$55 (Fenway garage est.)",
+      "parkingUrl": "https://spothero.com/search?kind=destination&q=MGM+Music+Hall+at+Fenway+Boston%2C+MA",
+      "directionsUrl": "https://www.google.com/maps/dir/?api=1&origin=Johnston%2C+RI&destination=2+Lansdowne+St+Boston%2C+MA&travelmode=driving",
+      "transitUrl": "https://www.google.com/maps/dir/?api=1&origin=Johnston%2C+RI&destination=2+Lansdowne+St+Boston%2C+MA&travelmode=transit",
+      "policyUrl": "https://crossroadspresents.com/pages/mgm-fenway-music-hall"
+    },
+    {
+      "id": "state-radio-mgm-2027",
+      "title": "State Radio",
+      "artistName": "State Radio",
+      "subtitle": "Saturday Night · SeatGeek From $47",
+      "category": "Pop / Indie",
+      "genre": "pop_indie",
+      "eventDate": "2027-02-14T01:00:00Z",
+      "eventDateLabel": "Sat, Feb 13, 2027 · 8:00 PM",
+      "dropDate": "2026-11-15T15:00:00Z",
+      "status": "on_sale",
+      "priorityScore": 79,
+      "preferredTier": "floor",
+      "accentColor": "#38bdf8",
+      "priceSource": "verified-partial",
+      "agePolicy": "All Ages",
+      "tags": [
+        "MGM Fenway",
+        "Indie",
+        "From $47 SG"
+      ],
+      "notes": "Verified MGM Music Hall show (SeatGeek from $47).",
+      "marketplaces": {
+        "ticketmaster": {
+          "url": "https://www.ticketmaster.com/mgm-music-hall-at-fenway-tickets-boston/venue/9407",
+          "estFeePct": 0.18,
+          "tiers": {
+            "floor": {
+              "low": 62,
+              "avg": 76,
+              "allInLow": 73,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 51,
+              "avg": 64,
+              "allInLow": 60,
+              "availableSeats": 6,
+              "isEstimate": true
+            },
+            "200": {
+              "low": 58,
+              "avg": 71,
+              "allInLow": 69,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 48,
+              "avg": 59,
+              "allInLow": 57,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        },
+        "seatgeek": {
+          "url": "https://seatgeek.com/venues/mgm-music-hall-at-fenway/tickets",
+          "estFeePct": 0.18,
+          "tiers": {
+            "floor": {
+              "low": 57,
+              "avg": 70,
+              "allInLow": 68,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 47,
+              "avg": 59,
+              "allInLow": 55,
+              "availableSeats": 6,
+              "isEstimate": false
+            },
+            "200": {
+              "low": 54,
+              "avg": 66,
+              "allInLow": 63,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 44,
+              "avg": 55,
+              "allInLow": 52,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        },
+        "stubhub": {
+          "url": "https://www.stubhub.com/secure/search?q=State+Radio+Boston",
+          "estFeePct": 0.21,
+          "tiers": {
+            "floor": {
+              "low": 65,
+              "avg": 80,
+              "allInLow": 78,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 53,
+              "avg": 67,
+              "allInLow": 64,
+              "availableSeats": 6,
+              "isEstimate": true
+            },
+            "200": {
+              "low": 60,
+              "avg": 74,
+              "allInLow": 73,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 50,
+              "avg": 61,
+              "allInLow": 60,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        },
+        "vividseats": {
+          "url": "https://www.vividseats.com/search?searchTerm=State+Radio+Boston",
+          "estFeePct": 0.22,
+          "isEstimate": true,
+          "tiers": {
+            "floor": {
+              "low": 63,
+              "avg": 78,
+              "allInLow": 77,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 52,
+              "avg": 66,
+              "allInLow": 63,
+              "availableSeats": 6,
+              "isEstimate": true
+            },
+            "200": {
+              "low": 59,
+              "avg": 73,
+              "allInLow": 72,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 49,
+              "avg": 60,
+              "allInLow": 60,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        }
+      },
+      "hub": "concerts",
+      "region": "boston",
+      "venue": "MGM Music Hall at Fenway",
+      "city": "Boston, MA",
+      "floorLabel": "GA Floor / Pit",
+      "driveFromJohnston": "~55 min from Johnston, RI",
+      "doorsTime": "Doors 60 min prior",
+      "venueUrl": "https://www.ticketmaster.com/mgm-music-hall-at-fenway-tickets-boston/venue/9407",
+      "parkingTransitTip": "Green Line (Kenmore / Fenway) or Lansdowne Commuter Rail; garages on Lansdowne/Boylston",
+      "bagPolicy": "Max 12\"×6\"×12\" bags; no lighters/vaping",
+      "parkingPriceEst": "$35–$55 (Fenway garage est.)",
+      "parkingUrl": "https://spothero.com/search?kind=destination&q=MGM+Music+Hall+at+Fenway+Boston%2C+MA",
+      "directionsUrl": "https://www.google.com/maps/dir/?api=1&origin=Johnston%2C+RI&destination=2+Lansdowne+St+Boston%2C+MA&travelmode=driving",
+      "transitUrl": "https://www.google.com/maps/dir/?api=1&origin=Johnston%2C+RI&destination=2+Lansdowne+St+Boston%2C+MA&travelmode=transit",
+      "policyUrl": "https://crossroadspresents.com/pages/mgm-fenway-music-hall"
+    },
+    {
+      "id": "2hollis-mgm-2027",
+      "title": "2hollis: The Pirouette Tour",
+      "artistName": "2hollis",
+      "subtitle": "w/ Lucy Bedroque · SeatGeek From $60",
+      "category": "EDM / Alt",
+      "genre": "edm_alt",
+      "eventDate": "2027-02-16T01:00:00Z",
+      "eventDateLabel": "Mon, Feb 15, 2027 · 8:00 PM",
+      "dropDate": "2026-11-16T15:00:00Z",
+      "status": "on_sale",
+      "priorityScore": 79,
+      "preferredTier": "floor",
+      "accentColor": "#8b5cf6",
+      "priceSource": "verified-partial",
+      "agePolicy": "All Ages",
+      "tags": [
+        "MGM Fenway",
+        "Alt",
+        "From $60 SG"
+      ],
+      "notes": "Verified MGM Music Hall show (SeatGeek from $60).",
+      "marketplaces": {
+        "ticketmaster": {
+          "url": "https://www.ticketmaster.com/mgm-music-hall-at-fenway-tickets-boston/venue/9407",
+          "estFeePct": 0.18,
+          "tiers": {
+            "floor": {
+              "low": 78,
+              "avg": 96,
+              "allInLow": 92,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 64,
+              "avg": 81,
+              "allInLow": 76,
+              "availableSeats": 6,
+              "isEstimate": true
+            },
+            "200": {
+              "low": 73,
+              "avg": 90,
+              "allInLow": 86,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 60,
+              "avg": 74,
+              "allInLow": 71,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        },
+        "seatgeek": {
+          "url": "https://seatgeek.com/venues/mgm-music-hall-at-fenway/tickets",
+          "estFeePct": 0.18,
+          "tiers": {
+            "floor": {
+              "low": 73,
+              "avg": 90,
+              "allInLow": 86,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 60,
+              "avg": 76,
+              "allInLow": 71,
+              "availableSeats": 6,
+              "isEstimate": false
+            },
+            "200": {
+              "low": 68,
+              "avg": 84,
+              "allInLow": 81,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 56,
+              "avg": 70,
+              "allInLow": 67,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        },
+        "stubhub": {
+          "url": "https://www.stubhub.com/secure/search?q=2hollis+Boston",
+          "estFeePct": 0.21,
+          "tiers": {
+            "floor": {
+              "low": 81,
+              "avg": 99,
+              "allInLow": 97,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 66,
+              "avg": 83,
+              "allInLow": 80,
+              "availableSeats": 6,
+              "isEstimate": true
+            },
+            "200": {
+              "low": 75,
+              "avg": 92,
+              "allInLow": 91,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 62,
+              "avg": 77,
+              "allInLow": 75,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        },
+        "vividseats": {
+          "url": "https://www.vividseats.com/search?searchTerm=2hollis+Boston",
+          "estFeePct": 0.22,
+          "isEstimate": true,
+          "tiers": {
+            "floor": {
+              "low": 79,
+              "avg": 98,
+              "allInLow": 97,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 65,
+              "avg": 82,
+              "allInLow": 79,
+              "availableSeats": 6,
+              "isEstimate": true
+            },
+            "200": {
+              "low": 74,
+              "avg": 91,
+              "allInLow": 90,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 61,
+              "avg": 75,
+              "allInLow": 75,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        }
+      },
+      "hub": "concerts",
+      "region": "boston",
+      "venue": "MGM Music Hall at Fenway",
+      "city": "Boston, MA",
+      "floorLabel": "GA Floor / Pit",
+      "driveFromJohnston": "~55 min from Johnston, RI",
+      "doorsTime": "Doors 60 min prior",
+      "venueUrl": "https://www.ticketmaster.com/mgm-music-hall-at-fenway-tickets-boston/venue/9407",
+      "parkingTransitTip": "Green Line (Kenmore / Fenway) or Lansdowne Commuter Rail; garages on Lansdowne/Boylston",
+      "bagPolicy": "Max 12\"×6\"×12\" bags; no lighters/vaping",
+      "parkingPriceEst": "$35–$55 (Fenway garage est.)",
+      "parkingUrl": "https://spothero.com/search?kind=destination&q=MGM+Music+Hall+at+Fenway+Boston%2C+MA",
+      "directionsUrl": "https://www.google.com/maps/dir/?api=1&origin=Johnston%2C+RI&destination=2+Lansdowne+St+Boston%2C+MA&travelmode=driving",
+      "transitUrl": "https://www.google.com/maps/dir/?api=1&origin=Johnston%2C+RI&destination=2+Lansdowne+St+Boston%2C+MA&travelmode=transit",
+      "policyUrl": "https://crossroadspresents.com/pages/mgm-fenway-music-hall"
+    },
+    {
+      "id": "styx-mgm-2027",
+      "title": "Styx",
+      "artistName": "Styx",
+      "subtitle": "Classic Rock · SeatGeek From $67",
+      "category": "Rock / Metal",
+      "genre": "rock_metal",
+      "eventDate": "2027-02-22T01:00:00Z",
+      "eventDateLabel": "Sun, Feb 21, 2027 · 8:00 PM",
+      "dropDate": "2026-11-18T15:00:00Z",
+      "status": "on_sale",
+      "priorityScore": 81,
+      "preferredTier": "floor",
+      "accentColor": "#f59e0b",
+      "priceSource": "verified-partial",
+      "agePolicy": "All Ages",
+      "tags": [
+        "MGM Fenway",
+        "Classic Rock",
+        "From $67 SG"
+      ],
+      "notes": "Verified MGM Music Hall show (SeatGeek from $67).",
+      "marketplaces": {
+        "ticketmaster": {
+          "url": "https://www.ticketmaster.com/mgm-music-hall-at-fenway-tickets-boston/venue/9407",
+          "estFeePct": 0.18,
+          "tiers": {
+            "floor": {
+              "low": 87,
+              "avg": 106,
+              "allInLow": 102,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 71,
+              "avg": 89,
+              "allInLow": 84,
+              "availableSeats": 6,
+              "isEstimate": true
+            },
+            "200": {
+              "low": 81,
+              "avg": 99,
+              "allInLow": 96,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 67,
+              "avg": 82,
+              "allInLow": 79,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        },
+        "seatgeek": {
+          "url": "https://seatgeek.com/venues/mgm-music-hall-at-fenway/tickets",
+          "estFeePct": 0.18,
+          "tiers": {
+            "floor": {
+              "low": 82,
+              "avg": 100,
+              "allInLow": 96,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 67,
+              "avg": 84,
+              "allInLow": 79,
+              "availableSeats": 6,
+              "isEstimate": false
+            },
+            "200": {
+              "low": 76,
+              "avg": 94,
+              "allInLow": 90,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 63,
+              "avg": 78,
+              "allInLow": 74,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        },
+        "stubhub": {
+          "url": "https://www.stubhub.com/secure/search?q=Styx+Boston+MGM",
+          "estFeePct": 0.21,
+          "tiers": {
+            "floor": {
+              "low": 89,
+              "avg": 110,
+              "allInLow": 108,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 73,
+              "avg": 92,
+              "allInLow": 88,
+              "availableSeats": 6,
+              "isEstimate": true
+            },
+            "200": {
+              "low": 83,
+              "avg": 102,
+              "allInLow": 101,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 69,
+              "avg": 85,
+              "allInLow": 83,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        },
+        "vividseats": {
+          "url": "https://www.vividseats.com/search?searchTerm=Styx+Boston+MGM",
+          "estFeePct": 0.22,
+          "isEstimate": true,
+          "tiers": {
+            "floor": {
+              "low": 88,
+              "avg": 108,
+              "allInLow": 107,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 72,
+              "avg": 91,
+              "allInLow": 88,
+              "availableSeats": 6,
+              "isEstimate": true
+            },
+            "200": {
+              "low": 82,
+              "avg": 101,
+              "allInLow": 100,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 68,
+              "avg": 84,
+              "allInLow": 83,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        }
+      },
+      "hub": "concerts",
+      "region": "boston",
+      "venue": "MGM Music Hall at Fenway",
+      "city": "Boston, MA",
+      "floorLabel": "GA Floor / Pit",
+      "driveFromJohnston": "~55 min from Johnston, RI",
+      "doorsTime": "Doors 60 min prior",
+      "venueUrl": "https://www.ticketmaster.com/mgm-music-hall-at-fenway-tickets-boston/venue/9407",
+      "parkingTransitTip": "Green Line (Kenmore / Fenway) or Lansdowne Commuter Rail; garages on Lansdowne/Boylston",
+      "bagPolicy": "Max 12\"×6\"×12\" bags; no lighters/vaping",
+      "parkingPriceEst": "$35–$55 (Fenway garage est.)",
+      "parkingUrl": "https://spothero.com/search?kind=destination&q=MGM+Music+Hall+at+Fenway+Boston%2C+MA",
+      "directionsUrl": "https://www.google.com/maps/dir/?api=1&origin=Johnston%2C+RI&destination=2+Lansdowne+St+Boston%2C+MA&travelmode=driving",
+      "transitUrl": "https://www.google.com/maps/dir/?api=1&origin=Johnston%2C+RI&destination=2+Lansdowne+St+Boston%2C+MA&travelmode=transit",
+      "policyUrl": "https://crossroadspresents.com/pages/mgm-fenway-music-hall"
+    },
+    {
+      "id": "guster-mgm-2027",
+      "title": "Guster",
+      "artistName": "Guster",
+      "subtitle": "Hometown Favorite · SeatGeek From $60",
+      "category": "Pop / Indie",
+      "genre": "pop_indie",
+      "eventDate": "2027-02-28T01:00:00Z",
+      "eventDateLabel": "Sat, Feb 27, 2027 · 8:00 PM",
+      "dropDate": "2026-11-22T15:00:00Z",
+      "status": "on_sale",
+      "priorityScore": 82,
+      "preferredTier": "floor",
+      "accentColor": "#10b981",
+      "priceSource": "verified-partial",
+      "agePolicy": "All Ages",
+      "tags": [
+        "MGM Fenway",
+        "Indie",
+        "From $60 SG"
+      ],
+      "notes": "Verified MGM Music Hall show (SeatGeek from $60).",
+      "marketplaces": {
+        "ticketmaster": {
+          "url": "https://www.ticketmaster.com/mgm-music-hall-at-fenway-tickets-boston/venue/9407",
+          "estFeePct": 0.18,
+          "tiers": {
+            "floor": {
+              "low": 78,
+              "avg": 96,
+              "allInLow": 92,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 64,
+              "avg": 81,
+              "allInLow": 76,
+              "availableSeats": 6,
+              "isEstimate": true
+            },
+            "200": {
+              "low": 73,
+              "avg": 90,
+              "allInLow": 86,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 60,
+              "avg": 74,
+              "allInLow": 71,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        },
+        "seatgeek": {
+          "url": "https://seatgeek.com/venues/mgm-music-hall-at-fenway/tickets",
+          "estFeePct": 0.18,
+          "tiers": {
+            "floor": {
+              "low": 73,
+              "avg": 90,
+              "allInLow": 86,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 60,
+              "avg": 76,
+              "allInLow": 71,
+              "availableSeats": 6,
+              "isEstimate": false
+            },
+            "200": {
+              "low": 68,
+              "avg": 84,
+              "allInLow": 81,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 56,
+              "avg": 70,
+              "allInLow": 67,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        },
+        "stubhub": {
+          "url": "https://www.stubhub.com/secure/search?q=Guster+Boston+MGM",
+          "estFeePct": 0.21,
+          "tiers": {
+            "floor": {
+              "low": 81,
+              "avg": 99,
+              "allInLow": 97,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 66,
+              "avg": 83,
+              "allInLow": 80,
+              "availableSeats": 6,
+              "isEstimate": true
+            },
+            "200": {
+              "low": 75,
+              "avg": 92,
+              "allInLow": 91,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 62,
+              "avg": 77,
+              "allInLow": 75,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        },
+        "vividseats": {
+          "url": "https://www.vividseats.com/search?searchTerm=Guster+Boston+MGM",
+          "estFeePct": 0.22,
+          "isEstimate": true,
+          "tiers": {
+            "floor": {
+              "low": 79,
+              "avg": 98,
+              "allInLow": 97,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 65,
+              "avg": 82,
+              "allInLow": 79,
+              "availableSeats": 6,
+              "isEstimate": true
+            },
+            "200": {
+              "low": 74,
+              "avg": 91,
+              "allInLow": 90,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 61,
+              "avg": 75,
+              "allInLow": 75,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        }
+      },
+      "hub": "concerts",
+      "region": "boston",
+      "venue": "MGM Music Hall at Fenway",
+      "city": "Boston, MA",
+      "floorLabel": "GA Floor / Pit",
+      "driveFromJohnston": "~55 min from Johnston, RI",
+      "doorsTime": "Doors 60 min prior",
+      "venueUrl": "https://www.ticketmaster.com/mgm-music-hall-at-fenway-tickets-boston/venue/9407",
+      "parkingTransitTip": "Green Line (Kenmore / Fenway) or Lansdowne Commuter Rail; garages on Lansdowne/Boylston",
+      "bagPolicy": "Max 12\"×6\"×12\" bags; no lighters/vaping",
+      "parkingPriceEst": "$35–$55 (Fenway garage est.)",
+      "parkingUrl": "https://spothero.com/search?kind=destination&q=MGM+Music+Hall+at+Fenway+Boston%2C+MA",
+      "directionsUrl": "https://www.google.com/maps/dir/?api=1&origin=Johnston%2C+RI&destination=2+Lansdowne+St+Boston%2C+MA&travelmode=driving",
+      "transitUrl": "https://www.google.com/maps/dir/?api=1&origin=Johnston%2C+RI&destination=2+Lansdowne+St+Boston%2C+MA&travelmode=transit",
+      "policyUrl": "https://crossroadspresents.com/pages/mgm-fenway-music-hall"
+    },
+    {
+      "id": "dashboard-confessional-mgm-2027",
+      "title": "Dashboard Confessional",
+      "artistName": "Dashboard Confessional",
+      "subtitle": "Friday Night · SeatGeek From $73",
+      "category": "Punk / Hardcore",
+      "genre": "punk_hardcore",
+      "eventDate": "2027-03-20T00:00:00Z",
+      "eventDateLabel": "Fri, Mar 19, 2027 · 8:00 PM",
+      "dropDate": "2026-12-01T15:00:00Z",
+      "status": "on_sale",
+      "priorityScore": 86,
+      "preferredTier": "floor",
+      "accentColor": "#ec4899",
+      "priceSource": "verified-partial",
+      "agePolicy": "All Ages",
+      "tags": [
+        "MGM Fenway",
+        "Emo / Alt",
+        "From $73 SG"
+      ],
+      "notes": "Verified MGM Music Hall show (SeatGeek from $73).",
+      "marketplaces": {
+        "ticketmaster": {
+          "url": "https://www.ticketmaster.com/mgm-music-hall-at-fenway-tickets-boston/venue/9407",
+          "estFeePct": 0.18,
+          "tiers": {
+            "floor": {
+              "low": 94,
+              "avg": 116,
+              "allInLow": 111,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 77,
+              "avg": 97,
+              "allInLow": 91,
+              "availableSeats": 6,
+              "isEstimate": true
+            },
+            "200": {
+              "low": 88,
+              "avg": 108,
+              "allInLow": 104,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 72,
+              "avg": 89,
+              "allInLow": 85,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        },
+        "seatgeek": {
+          "url": "https://seatgeek.com/venues/mgm-music-hall-at-fenway/tickets",
+          "estFeePct": 0.18,
+          "tiers": {
+            "floor": {
+              "low": 89,
+              "avg": 110,
+              "allInLow": 105,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 73,
+              "avg": 92,
+              "allInLow": 86,
+              "availableSeats": 6,
+              "isEstimate": false
+            },
+            "200": {
+              "low": 83,
+              "avg": 102,
+              "allInLow": 98,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 69,
+              "avg": 85,
+              "allInLow": 81,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        },
+        "stubhub": {
+          "url": "https://www.stubhub.com/secure/search?q=Dashboard+Confessional+Boston",
+          "estFeePct": 0.21,
+          "tiers": {
+            "floor": {
+              "low": 96,
+              "avg": 118,
+              "allInLow": 117,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 79,
+              "avg": 100,
+              "allInLow": 96,
+              "availableSeats": 6,
+              "isEstimate": true
+            },
+            "200": {
+              "low": 90,
+              "avg": 111,
+              "allInLow": 109,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 74,
+              "avg": 92,
+              "allInLow": 90,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        },
+        "vividseats": {
+          "url": "https://www.vividseats.com/search?searchTerm=Dashboard+Confessional+Boston",
+          "estFeePct": 0.22,
+          "isEstimate": true,
+          "tiers": {
+            "floor": {
+              "low": 95,
+              "avg": 117,
+              "allInLow": 116,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 78,
+              "avg": 98,
+              "allInLow": 95,
+              "availableSeats": 6,
+              "isEstimate": true
+            },
+            "200": {
+              "low": 89,
+              "avg": 109,
+              "allInLow": 108,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 73,
+              "avg": 90,
+              "allInLow": 89,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        }
+      },
+      "hub": "concerts",
+      "region": "boston",
+      "venue": "MGM Music Hall at Fenway",
+      "city": "Boston, MA",
+      "floorLabel": "GA Floor / Pit",
+      "driveFromJohnston": "~55 min from Johnston, RI",
+      "doorsTime": "Doors 60 min prior",
+      "venueUrl": "https://www.ticketmaster.com/mgm-music-hall-at-fenway-tickets-boston/venue/9407",
+      "parkingTransitTip": "Green Line (Kenmore / Fenway) or Lansdowne Commuter Rail; garages on Lansdowne/Boylston",
+      "bagPolicy": "Max 12\"×6\"×12\" bags; no lighters/vaping",
+      "parkingPriceEst": "$35–$55 (Fenway garage est.)",
+      "parkingUrl": "https://spothero.com/search?kind=destination&q=MGM+Music+Hall+at+Fenway+Boston%2C+MA",
+      "directionsUrl": "https://www.google.com/maps/dir/?api=1&origin=Johnston%2C+RI&destination=2+Lansdowne+St+Boston%2C+MA&travelmode=driving",
+      "transitUrl": "https://www.google.com/maps/dir/?api=1&origin=Johnston%2C+RI&destination=2+Lansdowne+St+Boston%2C+MA&travelmode=transit",
+      "policyUrl": "https://crossroadspresents.com/pages/mgm-fenway-music-hall"
+    },
+    {
+      "id": "chelsea-cutler-roadrunner-2027",
+      "title": "Chelsea Cutler",
+      "artistName": "Chelsea Cutler",
+      "subtitle": "Roadrunner Boston · SeatGeek From $62",
+      "category": "Pop / Indie",
+      "genre": "pop_indie",
+      "eventDate": "2027-02-14T01:00:00Z",
+      "eventDateLabel": "Sat, Feb 13, 2027",
+      "dropDate": "2026-11-15T15:00:00Z",
+      "status": "on_sale",
+      "priorityScore": 79,
+      "preferredTier": "floor",
+      "accentColor": "#ec4899",
+      "priceSource": "verified-partial",
+      "agePolicy": "All Ages",
+      "tags": [
+        "Roadrunner",
+        "Pop",
+        "From $62 SG"
+      ],
+      "notes": "Verified Roadrunner Boston show (SeatGeek from $62).",
+      "marketplaces": {
+        "ticketmaster": {
+          "url": "https://www.ticketmaster.com/search?q=Chelsea+Cutler+Boston",
+          "estFeePct": 0.18,
+          "tiers": {
+            "floor": {
+              "low": 81,
+              "avg": 99,
+              "allInLow": 95,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 66,
+              "avg": 83,
+              "allInLow": 78,
+              "availableSeats": 6,
+              "isEstimate": true
+            },
+            "200": {
+              "low": 75,
+              "avg": 92,
+              "allInLow": 89,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 62,
+              "avg": 77,
+              "allInLow": 73,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        },
+        "seatgeek": {
+          "url": "https://seatgeek.com/venues/roadrunner-boston/tickets",
+          "estFeePct": 0.18,
+          "tiers": {
+            "floor": {
+              "low": 76,
+              "avg": 93,
+              "allInLow": 89,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 62,
+              "avg": 78,
+              "allInLow": 73,
+              "availableSeats": 6,
+              "isEstimate": false
+            },
+            "200": {
+              "low": 71,
+              "avg": 87,
+              "allInLow": 83,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 58,
+              "avg": 72,
+              "allInLow": 69,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        },
+        "stubhub": {
+          "url": "https://www.stubhub.com/secure/search?q=Chelsea+Cutler+Boston",
+          "estFeePct": 0.21,
+          "tiers": {
+            "floor": {
+              "low": 83,
+              "avg": 102,
+              "allInLow": 100,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 68,
+              "avg": 86,
+              "allInLow": 82,
+              "availableSeats": 6,
+              "isEstimate": true
+            },
+            "200": {
+              "low": 78,
+              "avg": 95,
+              "allInLow": 94,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 64,
+              "avg": 79,
+              "allInLow": 77,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        },
+        "vividseats": {
+          "url": "https://www.vividseats.com/search?searchTerm=Chelsea+Cutler+Boston",
+          "estFeePct": 0.22,
+          "isEstimate": true,
+          "tiers": {
+            "floor": {
+              "low": 82,
+              "avg": 100,
+              "allInLow": 100,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 67,
+              "avg": 84,
+              "allInLow": 82,
+              "availableSeats": 6,
+              "isEstimate": true
+            },
+            "200": {
+              "low": 76,
+              "avg": 94,
+              "allInLow": 93,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 63,
+              "avg": 78,
+              "allInLow": 77,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        }
+      },
+      "hub": "concerts",
+      "region": "boston",
+      "venue": "Roadrunner",
+      "city": "Boston, MA",
+      "floorLabel": "GA Floor / Pit",
+      "driveFromJohnston": "~55 min from Johnston, RI",
+      "doorsTime": "Doors 60 min prior",
+      "venueUrl": "https://roadrunnerboston.com/calendar/",
+      "parkingTransitTip": "Boston Landing Commuter Rail right across the street; Guest St garages",
+      "bagPolicy": "Small clutches/bags only; no large backpacks",
+      "parkingPriceEst": "$20–$35 (Guest St garage est.)",
+      "parkingUrl": "https://spothero.com/search?kind=destination&q=Roadrunner+Boston%2C+MA",
+      "directionsUrl": "https://www.google.com/maps/dir/?api=1&origin=Johnston%2C+RI&destination=89+Guest+St+Boston%2C+MA&travelmode=driving",
+      "transitUrl": "https://www.google.com/maps/dir/?api=1&origin=Johnston%2C+RI&destination=89+Guest+St+Boston%2C+MA&travelmode=transit",
+      "policyUrl": "https://roadrunnerboston.com/calendar/"
+    },
+    {
+      "id": "cory-wong-roadrunner-2027",
+      "title": "Cory Wong",
+      "artistName": "Cory Wong",
+      "subtitle": "Funk / Indie · SeatGeek From $71",
+      "category": "Pop / Indie",
+      "genre": "pop_indie",
+      "eventDate": "2027-02-28T00:30:00Z",
+      "eventDateLabel": "Sat, Feb 27, 2027 · 7:30 PM",
+      "dropDate": "2026-11-20T15:00:00Z",
+      "status": "on_sale",
+      "priorityScore": 80,
+      "preferredTier": "floor",
+      "accentColor": "#38bdf8",
+      "priceSource": "verified-partial",
+      "agePolicy": "All Ages",
+      "tags": [
+        "Roadrunner",
+        "Funk",
+        "From $71 SG"
+      ],
+      "notes": "Verified Roadrunner Boston show (SeatGeek from $71).",
+      "marketplaces": {
+        "ticketmaster": {
+          "url": "https://www.ticketmaster.com/search?q=Cory+Wong+Boston",
+          "estFeePct": 0.18,
+          "tiers": {
+            "floor": {
+              "low": 92,
+              "avg": 112,
+              "allInLow": 108,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 75,
+              "avg": 94,
+              "allInLow": 88,
+              "availableSeats": 6,
+              "isEstimate": true
+            },
+            "200": {
+              "low": 85,
+              "avg": 105,
+              "allInLow": 101,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 70,
+              "avg": 87,
+              "allInLow": 83,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        },
+        "seatgeek": {
+          "url": "https://seatgeek.com/venues/roadrunner-boston/tickets",
+          "estFeePct": 0.18,
+          "tiers": {
+            "floor": {
+              "low": 87,
+              "avg": 106,
+              "allInLow": 102,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 71,
+              "avg": 89,
+              "allInLow": 84,
+              "availableSeats": 6,
+              "isEstimate": false
+            },
+            "200": {
+              "low": 81,
+              "avg": 99,
+              "allInLow": 96,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 67,
+              "avg": 82,
+              "allInLow": 79,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        },
+        "stubhub": {
+          "url": "https://www.stubhub.com/secure/search?q=Cory+Wong+Boston",
+          "estFeePct": 0.21,
+          "tiers": {
+            "floor": {
+              "low": 94,
+              "avg": 116,
+              "allInLow": 114,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 77,
+              "avg": 97,
+              "allInLow": 93,
+              "availableSeats": 6,
+              "isEstimate": true
+            },
+            "200": {
+              "low": 88,
+              "avg": 108,
+              "allInLow": 106,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 72,
+              "avg": 89,
+              "allInLow": 88,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        },
+        "vividseats": {
+          "url": "https://www.vividseats.com/search?searchTerm=Cory+Wong+Boston",
+          "estFeePct": 0.22,
+          "isEstimate": true,
+          "tiers": {
+            "floor": {
+              "low": 93,
+              "avg": 114,
+              "allInLow": 113,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 76,
+              "avg": 96,
+              "allInLow": 93,
+              "availableSeats": 6,
+              "isEstimate": true
+            },
+            "200": {
+              "low": 87,
+              "avg": 106,
+              "allInLow": 106,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 71,
+              "avg": 88,
+              "allInLow": 87,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        }
+      },
+      "hub": "concerts",
+      "region": "boston",
+      "venue": "Roadrunner",
+      "city": "Boston, MA",
+      "floorLabel": "GA Floor / Pit",
+      "driveFromJohnston": "~55 min from Johnston, RI",
+      "doorsTime": "Doors 60 min prior",
+      "venueUrl": "https://roadrunnerboston.com/calendar/",
+      "parkingTransitTip": "Boston Landing Commuter Rail right across the street; Guest St garages",
+      "bagPolicy": "Small clutches/bags only; no large backpacks",
+      "parkingPriceEst": "$20–$35 (Guest St garage est.)",
+      "parkingUrl": "https://spothero.com/search?kind=destination&q=Roadrunner+Boston%2C+MA",
+      "directionsUrl": "https://www.google.com/maps/dir/?api=1&origin=Johnston%2C+RI&destination=89+Guest+St+Boston%2C+MA&travelmode=driving",
+      "transitUrl": "https://www.google.com/maps/dir/?api=1&origin=Johnston%2C+RI&destination=89+Guest+St+Boston%2C+MA&travelmode=transit",
+      "policyUrl": "https://roadrunnerboston.com/calendar/"
+    },
+    {
+      "id": "sullivan-king-roadrunner-2027",
+      "title": "Sullivan King (18+)",
+      "artistName": "Sullivan King",
+      "subtitle": "Bass / Metal EDM · SeatGeek From $64",
+      "category": "EDM / Alt",
+      "genre": "edm_alt",
+      "eventDate": "2027-03-06T01:30:00Z",
+      "eventDateLabel": "Fri, Mar 5, 2027 · 8:30 PM",
+      "dropDate": "2026-11-25T15:00:00Z",
+      "status": "on_sale",
+      "priorityScore": 81,
+      "preferredTier": "floor",
+      "accentColor": "#ef4444",
+      "priceSource": "verified-partial",
+      "agePolicy": "18+",
+      "tags": [
+        "Roadrunner",
+        "EDM",
+        "From $64 SG"
+      ],
+      "notes": "Verified Roadrunner Boston show (SeatGeek from $64).",
+      "marketplaces": {
+        "ticketmaster": {
+          "url": "https://www.ticketmaster.com/search?q=Sullivan+King+Boston",
+          "estFeePct": 0.18,
+          "tiers": {
+            "floor": {
+              "low": 83,
+              "avg": 102,
+              "allInLow": 98,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 68,
+              "avg": 86,
+              "allInLow": 80,
+              "availableSeats": 6,
+              "isEstimate": true
+            },
+            "200": {
+              "low": 78,
+              "avg": 95,
+              "allInLow": 91,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 64,
+              "avg": 79,
+              "allInLow": 75,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        },
+        "seatgeek": {
+          "url": "https://seatgeek.com/venues/roadrunner-boston/tickets",
+          "estFeePct": 0.18,
+          "tiers": {
+            "floor": {
+              "low": 78,
+              "avg": 96,
+              "allInLow": 92,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 64,
+              "avg": 81,
+              "allInLow": 76,
+              "availableSeats": 6,
+              "isEstimate": false
+            },
+            "200": {
+              "low": 73,
+              "avg": 90,
+              "allInLow": 86,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 60,
+              "avg": 74,
+              "allInLow": 71,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        },
+        "stubhub": {
+          "url": "https://www.stubhub.com/secure/search?q=Sullivan+King+Boston",
+          "estFeePct": 0.21,
+          "tiers": {
+            "floor": {
+              "low": 85,
+              "avg": 105,
+              "allInLow": 103,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 70,
+              "avg": 88,
+              "allInLow": 85,
+              "availableSeats": 6,
+              "isEstimate": true
+            },
+            "200": {
+              "low": 80,
+              "avg": 98,
+              "allInLow": 97,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 66,
+              "avg": 81,
+              "allInLow": 80,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        },
+        "vividseats": {
+          "url": "https://www.vividseats.com/search?searchTerm=Sullivan+King+Boston",
+          "estFeePct": 0.22,
+          "isEstimate": true,
+          "tiers": {
+            "floor": {
+              "low": 84,
+              "avg": 104,
+              "allInLow": 103,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 69,
+              "avg": 87,
+              "allInLow": 84,
+              "availableSeats": 6,
+              "isEstimate": true
+            },
+            "200": {
+              "low": 79,
+              "avg": 97,
+              "allInLow": 96,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 65,
+              "avg": 80,
+              "allInLow": 79,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        }
+      },
+      "hub": "concerts",
+      "region": "boston",
+      "venue": "Roadrunner",
+      "city": "Boston, MA",
+      "floorLabel": "GA Floor / Pit",
+      "driveFromJohnston": "~55 min from Johnston, RI",
+      "doorsTime": "Doors 60 min prior",
+      "venueUrl": "https://roadrunnerboston.com/calendar/",
+      "parkingTransitTip": "Boston Landing Commuter Rail right across the street; Guest St garages",
+      "bagPolicy": "Small clutches/bags only; no large backpacks",
+      "parkingPriceEst": "$20–$35 (Guest St garage est.)",
+      "parkingUrl": "https://spothero.com/search?kind=destination&q=Roadrunner+Boston%2C+MA",
+      "directionsUrl": "https://www.google.com/maps/dir/?api=1&origin=Johnston%2C+RI&destination=89+Guest+St+Boston%2C+MA&travelmode=driving",
+      "transitUrl": "https://www.google.com/maps/dir/?api=1&origin=Johnston%2C+RI&destination=89+Guest+St+Boston%2C+MA&travelmode=transit",
+      "policyUrl": "https://roadrunnerboston.com/calendar/"
+    },
+    {
+      "id": "lsdream-roadrunner-2027",
+      "title": "LSDREAM (18+)",
+      "artistName": "LSDREAM",
+      "subtitle": "Electronic · SeatGeek From $68",
+      "category": "EDM / Alt",
+      "genre": "edm_alt",
+      "eventDate": "2027-03-21T02:00:00Z",
+      "eventDateLabel": "Sat, Mar 20, 2027 · 10:00 PM",
+      "dropDate": "2026-12-01T15:00:00Z",
+      "status": "on_sale",
+      "priorityScore": 80,
+      "preferredTier": "floor",
+      "accentColor": "#a855f7",
+      "priceSource": "verified-partial",
+      "agePolicy": "18+",
+      "tags": [
+        "Roadrunner",
+        "EDM",
+        "From $68 SG"
+      ],
+      "notes": "Verified Roadrunner Boston show (SeatGeek from $68).",
+      "marketplaces": {
+        "ticketmaster": {
+          "url": "https://www.ticketmaster.com/search?q=LSDREAM+Boston",
+          "estFeePct": 0.18,
+          "tiers": {
+            "floor": {
+              "low": 88,
+              "avg": 108,
+              "allInLow": 104,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 72,
+              "avg": 91,
+              "allInLow": 85,
+              "availableSeats": 6,
+              "isEstimate": true
+            },
+            "200": {
+              "low": 82,
+              "avg": 101,
+              "allInLow": 97,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 68,
+              "avg": 84,
+              "allInLow": 80,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        },
+        "seatgeek": {
+          "url": "https://seatgeek.com/venues/roadrunner-boston/tickets",
+          "estFeePct": 0.18,
+          "tiers": {
+            "floor": {
+              "low": 83,
+              "avg": 102,
+              "allInLow": 98,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 68,
+              "avg": 86,
+              "allInLow": 80,
+              "availableSeats": 6,
+              "isEstimate": false
+            },
+            "200": {
+              "low": 78,
+              "avg": 95,
+              "allInLow": 91,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 64,
+              "avg": 79,
+              "allInLow": 75,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        },
+        "stubhub": {
+          "url": "https://www.stubhub.com/secure/search?q=LSDREAM+Boston",
+          "estFeePct": 0.21,
+          "tiers": {
+            "floor": {
+              "low": 90,
+              "avg": 111,
+              "allInLow": 109,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 74,
+              "avg": 93,
+              "allInLow": 90,
+              "availableSeats": 6,
+              "isEstimate": true
+            },
+            "200": {
+              "low": 84,
+              "avg": 104,
+              "allInLow": 102,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 70,
+              "avg": 86,
+              "allInLow": 84,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        },
+        "vividseats": {
+          "url": "https://www.vividseats.com/search?searchTerm=LSDREAM+Boston",
+          "estFeePct": 0.22,
+          "isEstimate": true,
+          "tiers": {
+            "floor": {
+              "low": 89,
+              "avg": 110,
+              "allInLow": 109,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 73,
+              "avg": 92,
+              "allInLow": 89,
+              "availableSeats": 6,
+              "isEstimate": true
+            },
+            "200": {
+              "low": 83,
+              "avg": 102,
+              "allInLow": 102,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 69,
+              "avg": 85,
+              "allInLow": 84,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        }
+      },
+      "hub": "concerts",
+      "region": "boston",
+      "venue": "Roadrunner",
+      "city": "Boston, MA",
+      "floorLabel": "GA Floor / Pit",
+      "driveFromJohnston": "~55 min from Johnston, RI",
+      "doorsTime": "Doors 60 min prior",
+      "venueUrl": "https://roadrunnerboston.com/calendar/",
+      "parkingTransitTip": "Boston Landing Commuter Rail right across the street; Guest St garages",
+      "bagPolicy": "Small clutches/bags only; no large backpacks",
+      "parkingPriceEst": "$20–$35 (Guest St garage est.)",
+      "parkingUrl": "https://spothero.com/search?kind=destination&q=Roadrunner+Boston%2C+MA",
+      "directionsUrl": "https://www.google.com/maps/dir/?api=1&origin=Johnston%2C+RI&destination=89+Guest+St+Boston%2C+MA&travelmode=driving",
+      "transitUrl": "https://www.google.com/maps/dir/?api=1&origin=Johnston%2C+RI&destination=89+Guest+St+Boston%2C+MA&travelmode=transit",
+      "policyUrl": "https://roadrunnerboston.com/calendar/"
+    },
+    {
+      "id": "dayseeker-roadrunner-2027",
+      "title": "Dayseeker",
+      "artistName": "Dayseeker",
+      "subtitle": "Post-Hardcore · SeatGeek From $84",
+      "category": "Punk / Hardcore",
+      "genre": "punk_hardcore",
+      "eventDate": "2027-03-21T23:00:00Z",
+      "eventDateLabel": "Sun, Mar 21, 2027 · 7:00 PM",
+      "dropDate": "2026-12-02T15:00:00Z",
+      "status": "on_sale",
+      "priorityScore": 83,
+      "preferredTier": "floor",
+      "accentColor": "#06b6d4",
+      "priceSource": "verified-partial",
+      "agePolicy": "All Ages",
+      "tags": [
+        "Roadrunner",
+        "Post-Hardcore",
+        "From $84 SG"
+      ],
+      "notes": "Verified Roadrunner Boston show (SeatGeek from $84).",
+      "marketplaces": {
+        "ticketmaster": {
+          "url": "https://www.ticketmaster.com/search?q=Dayseeker+Boston",
+          "estFeePct": 0.18,
+          "tiers": {
+            "floor": {
+              "low": 107,
+              "avg": 132,
+              "allInLow": 127,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 88,
+              "avg": 111,
+              "allInLow": 104,
+              "availableSeats": 6,
+              "isEstimate": true
+            },
+            "200": {
+              "low": 100,
+              "avg": 123,
+              "allInLow": 118,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 83,
+              "avg": 102,
+              "allInLow": 98,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        },
+        "seatgeek": {
+          "url": "https://seatgeek.com/venues/roadrunner-boston/tickets",
+          "estFeePct": 0.18,
+          "tiers": {
+            "floor": {
+              "low": 102,
+              "avg": 126,
+              "allInLow": 121,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 84,
+              "avg": 106,
+              "allInLow": 99,
+              "availableSeats": 6,
+              "isEstimate": false
+            },
+            "200": {
+              "low": 96,
+              "avg": 118,
+              "allInLow": 113,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 79,
+              "avg": 97,
+              "allInLow": 93,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        },
+        "stubhub": {
+          "url": "https://www.stubhub.com/secure/search?q=Dayseeker+Boston",
+          "estFeePct": 0.21,
+          "tiers": {
+            "floor": {
+              "low": 110,
+              "avg": 135,
+              "allInLow": 133,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 90,
+              "avg": 113,
+              "allInLow": 109,
+              "availableSeats": 6,
+              "isEstimate": true
+            },
+            "200": {
+              "low": 103,
+              "avg": 126,
+              "allInLow": 124,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 85,
+              "avg": 104,
+              "allInLow": 102,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        },
+        "vividseats": {
+          "url": "https://www.vividseats.com/search?searchTerm=Dayseeker+Boston",
+          "estFeePct": 0.22,
+          "isEstimate": true,
+          "tiers": {
+            "floor": {
+              "low": 109,
+              "avg": 134,
+              "allInLow": 132,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 89,
+              "avg": 112,
+              "allInLow": 109,
+              "availableSeats": 6,
+              "isEstimate": true
+            },
+            "200": {
+              "low": 101,
+              "avg": 125,
+              "allInLow": 124,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 84,
+              "avg": 103,
+              "allInLow": 102,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        }
+      },
+      "hub": "concerts",
+      "region": "boston",
+      "venue": "Roadrunner",
+      "city": "Boston, MA",
+      "floorLabel": "GA Floor / Pit",
+      "driveFromJohnston": "~55 min from Johnston, RI",
+      "doorsTime": "Doors 60 min prior",
+      "venueUrl": "https://roadrunnerboston.com/calendar/",
+      "parkingTransitTip": "Boston Landing Commuter Rail right across the street; Guest St garages",
+      "bagPolicy": "Small clutches/bags only; no large backpacks",
+      "parkingPriceEst": "$20–$35 (Guest St garage est.)",
+      "parkingUrl": "https://spothero.com/search?kind=destination&q=Roadrunner+Boston%2C+MA",
+      "directionsUrl": "https://www.google.com/maps/dir/?api=1&origin=Johnston%2C+RI&destination=89+Guest+St+Boston%2C+MA&travelmode=driving",
+      "transitUrl": "https://www.google.com/maps/dir/?api=1&origin=Johnston%2C+RI&destination=89+Guest+St+Boston%2C+MA&travelmode=transit",
+      "policyUrl": "https://roadrunnerboston.com/calendar/"
+    },
+    {
+      "id": "plot-in-you-roadrunner-2027",
+      "title": "The Plot in You — World Tour Pt. 1",
+      "artistName": "The Plot in You",
+      "subtitle": "Metalcore · SeatGeek From $71",
+      "category": "Punk / Hardcore",
+      "genre": "punk_hardcore",
+      "eventDate": "2027-04-03T23:00:00Z",
+      "eventDateLabel": "Sat, Apr 3, 2027 · 7:00 PM",
+      "dropDate": "2026-12-05T15:00:00Z",
+      "status": "on_sale",
+      "priorityScore": 84,
+      "preferredTier": "floor",
+      "accentColor": "#dc2626",
+      "priceSource": "verified-partial",
+      "agePolicy": "All Ages",
+      "tags": [
+        "Roadrunner",
+        "Metalcore",
+        "From $71 SG"
+      ],
+      "notes": "Verified Roadrunner Boston show (SeatGeek from $71).",
+      "marketplaces": {
+        "ticketmaster": {
+          "url": "https://www.ticketmaster.com/search?q=The+Plot+in+You+Boston",
+          "estFeePct": 0.18,
+          "tiers": {
+            "floor": {
+              "low": 92,
+              "avg": 112,
+              "allInLow": 108,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 75,
+              "avg": 94,
+              "allInLow": 88,
+              "availableSeats": 6,
+              "isEstimate": true
+            },
+            "200": {
+              "low": 85,
+              "avg": 105,
+              "allInLow": 101,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 70,
+              "avg": 87,
+              "allInLow": 83,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        },
+        "seatgeek": {
+          "url": "https://seatgeek.com/venues/roadrunner-boston/tickets",
+          "estFeePct": 0.18,
+          "tiers": {
+            "floor": {
+              "low": 87,
+              "avg": 106,
+              "allInLow": 102,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 71,
+              "avg": 89,
+              "allInLow": 84,
+              "availableSeats": 6,
+              "isEstimate": false
+            },
+            "200": {
+              "low": 81,
+              "avg": 99,
+              "allInLow": 96,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 67,
+              "avg": 82,
+              "allInLow": 79,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        },
+        "stubhub": {
+          "url": "https://www.stubhub.com/secure/search?q=The+Plot+in+You+Boston",
+          "estFeePct": 0.21,
+          "tiers": {
+            "floor": {
+              "low": 94,
+              "avg": 116,
+              "allInLow": 114,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 77,
+              "avg": 97,
+              "allInLow": 93,
+              "availableSeats": 6,
+              "isEstimate": true
+            },
+            "200": {
+              "low": 88,
+              "avg": 108,
+              "allInLow": 106,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 72,
+              "avg": 89,
+              "allInLow": 88,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        },
+        "vividseats": {
+          "url": "https://www.vividseats.com/search?searchTerm=The+Plot+in+You+Boston",
+          "estFeePct": 0.22,
+          "isEstimate": true,
+          "tiers": {
+            "floor": {
+              "low": 93,
+              "avg": 114,
+              "allInLow": 113,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 76,
+              "avg": 96,
+              "allInLow": 93,
+              "availableSeats": 6,
+              "isEstimate": true
+            },
+            "200": {
+              "low": 87,
+              "avg": 106,
+              "allInLow": 106,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 71,
+              "avg": 88,
+              "allInLow": 87,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        }
+      },
+      "hub": "concerts",
+      "region": "boston",
+      "venue": "Roadrunner",
+      "city": "Boston, MA",
+      "floorLabel": "GA Floor / Pit",
+      "driveFromJohnston": "~55 min from Johnston, RI",
+      "doorsTime": "Doors 60 min prior",
+      "venueUrl": "https://roadrunnerboston.com/calendar/",
+      "parkingTransitTip": "Boston Landing Commuter Rail right across the street; Guest St garages",
+      "bagPolicy": "Small clutches/bags only; no large backpacks",
+      "parkingPriceEst": "$20–$35 (Guest St garage est.)",
+      "parkingUrl": "https://spothero.com/search?kind=destination&q=Roadrunner+Boston%2C+MA",
+      "directionsUrl": "https://www.google.com/maps/dir/?api=1&origin=Johnston%2C+RI&destination=89+Guest+St+Boston%2C+MA&travelmode=driving",
+      "transitUrl": "https://www.google.com/maps/dir/?api=1&origin=Johnston%2C+RI&destination=89+Guest+St+Boston%2C+MA&travelmode=transit",
+      "policyUrl": "https://roadrunnerboston.com/calendar/"
+    },
+    {
+      "id": "beirut-roadrunner-2027",
+      "title": "Beirut — Spring Tour 2027",
+      "artistName": "Beirut",
+      "subtitle": "Indie Folk · SeatGeek From $73",
+      "category": "Pop / Indie",
+      "genre": "pop_indie",
+      "eventDate": "2027-04-05T23:00:00Z",
+      "eventDateLabel": "Mon, Apr 5, 2027 · 7:00 PM",
+      "dropDate": "2026-12-06T15:00:00Z",
+      "status": "on_sale",
+      "priorityScore": 78,
+      "preferredTier": "floor",
+      "accentColor": "#22c55e",
+      "priceSource": "verified-partial",
+      "agePolicy": "All Ages",
+      "tags": [
+        "Roadrunner",
+        "Indie",
+        "From $73 SG"
+      ],
+      "notes": "Verified Roadrunner Boston show (SeatGeek from $73).",
+      "marketplaces": {
+        "ticketmaster": {
+          "url": "https://www.ticketmaster.com/search?q=Beirut+Boston",
+          "estFeePct": 0.18,
+          "tiers": {
+            "floor": {
+              "low": 94,
+              "avg": 116,
+              "allInLow": 111,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 77,
+              "avg": 97,
+              "allInLow": 91,
+              "availableSeats": 6,
+              "isEstimate": true
+            },
+            "200": {
+              "low": 88,
+              "avg": 108,
+              "allInLow": 104,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 72,
+              "avg": 89,
+              "allInLow": 85,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        },
+        "seatgeek": {
+          "url": "https://seatgeek.com/venues/roadrunner-boston/tickets",
+          "estFeePct": 0.18,
+          "tiers": {
+            "floor": {
+              "low": 89,
+              "avg": 110,
+              "allInLow": 105,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 73,
+              "avg": 92,
+              "allInLow": 86,
+              "availableSeats": 6,
+              "isEstimate": false
+            },
+            "200": {
+              "low": 83,
+              "avg": 102,
+              "allInLow": 98,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 69,
+              "avg": 85,
+              "allInLow": 81,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        },
+        "stubhub": {
+          "url": "https://www.stubhub.com/secure/search?q=Beirut+Boston",
+          "estFeePct": 0.21,
+          "tiers": {
+            "floor": {
+              "low": 96,
+              "avg": 118,
+              "allInLow": 117,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 79,
+              "avg": 100,
+              "allInLow": 96,
+              "availableSeats": 6,
+              "isEstimate": true
+            },
+            "200": {
+              "low": 90,
+              "avg": 111,
+              "allInLow": 109,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 74,
+              "avg": 92,
+              "allInLow": 90,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        },
+        "vividseats": {
+          "url": "https://www.vividseats.com/search?searchTerm=Beirut+Boston",
+          "estFeePct": 0.22,
+          "isEstimate": true,
+          "tiers": {
+            "floor": {
+              "low": 95,
+              "avg": 117,
+              "allInLow": 116,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 78,
+              "avg": 98,
+              "allInLow": 95,
+              "availableSeats": 6,
+              "isEstimate": true
+            },
+            "200": {
+              "low": 89,
+              "avg": 109,
+              "allInLow": 108,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 73,
+              "avg": 90,
+              "allInLow": 89,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        }
+      },
+      "hub": "concerts",
+      "region": "boston",
+      "venue": "Roadrunner",
+      "city": "Boston, MA",
+      "floorLabel": "GA Floor / Pit",
+      "driveFromJohnston": "~55 min from Johnston, RI",
+      "doorsTime": "Doors 60 min prior",
+      "venueUrl": "https://roadrunnerboston.com/calendar/",
+      "parkingTransitTip": "Boston Landing Commuter Rail right across the street; Guest St garages",
+      "bagPolicy": "Small clutches/bags only; no large backpacks",
+      "parkingPriceEst": "$20–$35 (Guest St garage est.)",
+      "parkingUrl": "https://spothero.com/search?kind=destination&q=Roadrunner+Boston%2C+MA",
+      "directionsUrl": "https://www.google.com/maps/dir/?api=1&origin=Johnston%2C+RI&destination=89+Guest+St+Boston%2C+MA&travelmode=driving",
+      "transitUrl": "https://www.google.com/maps/dir/?api=1&origin=Johnston%2C+RI&destination=89+Guest+St+Boston%2C+MA&travelmode=transit",
+      "policyUrl": "https://roadrunnerboston.com/calendar/"
+    },
+    {
+      "id": "tove-lo-roadrunner-2027",
+      "title": "Tove Lo w/ Coco and Clair Clair",
+      "artistName": "Tove Lo",
+      "subtitle": "Pop · Roadrunner Boston",
+      "category": "Pop / Indie",
+      "genre": "pop_indie",
+      "eventDate": "2027-04-28T00:00:00Z",
+      "eventDateLabel": "Tue, Apr 27, 2027 · 8:00 PM",
+      "dropDate": "2026-12-10T15:00:00Z",
+      "status": "on_sale",
+      "priorityScore": 81,
+      "preferredTier": "floor",
+      "accentColor": "#f43f5e",
+      "priceSource": "sample",
+      "agePolicy": "All Ages",
+      "tags": [
+        "Roadrunner",
+        "Pop",
+        "Sample Prices"
+      ],
+      "notes": "Verified Roadrunner Boston date (Apr 27, 2027). Comparison prices are sample estimates.",
+      "marketplaces": {
+        "ticketmaster": {
+          "url": "https://www.ticketmaster.com/search?q=Tove+Lo+Boston",
+          "estFeePct": 0.18,
+          "tiers": {
+            "floor": {
+              "low": 84,
+              "avg": 104,
+              "allInLow": 99,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 69,
+              "avg": 87,
+              "allInLow": 81,
+              "availableSeats": 6,
+              "isEstimate": true
+            },
+            "200": {
+              "low": 79,
+              "avg": 97,
+              "allInLow": 93,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 65,
+              "avg": 80,
+              "allInLow": 77,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        },
+        "seatgeek": {
+          "url": "https://seatgeek.com/venues/roadrunner-boston/tickets",
+          "estFeePct": 0.18,
+          "tiers": {
+            "floor": {
+              "low": 79,
+              "avg": 98,
+              "allInLow": 94,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 65,
+              "avg": 82,
+              "allInLow": 77,
+              "availableSeats": 6,
+              "isEstimate": true
+            },
+            "200": {
+              "low": 74,
+              "avg": 91,
+              "allInLow": 87,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 61,
+              "avg": 75,
+              "allInLow": 72,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        },
+        "stubhub": {
+          "url": "https://www.stubhub.com/secure/search?q=Tove+Lo+Boston",
+          "estFeePct": 0.21,
+          "tiers": {
+            "floor": {
+              "low": 87,
+              "avg": 106,
+              "allInLow": 105,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 71,
+              "avg": 89,
+              "allInLow": 86,
+              "availableSeats": 6,
+              "isEstimate": true
+            },
+            "200": {
+              "low": 81,
+              "avg": 99,
+              "allInLow": 98,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 67,
+              "avg": 82,
+              "allInLow": 81,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        },
+        "vividseats": {
+          "url": "https://www.vividseats.com/search?searchTerm=Tove+Lo+Boston",
+          "estFeePct": 0.22,
+          "isEstimate": true,
+          "tiers": {
+            "floor": {
+              "low": 85,
+              "avg": 105,
+              "allInLow": 104,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 70,
+              "avg": 88,
+              "allInLow": 85,
+              "availableSeats": 6,
+              "isEstimate": true
+            },
+            "200": {
+              "low": 80,
+              "avg": 98,
+              "allInLow": 97,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 66,
+              "avg": 81,
+              "allInLow": 80,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        }
+      },
+      "hub": "concerts",
+      "region": "boston",
+      "venue": "Roadrunner",
+      "city": "Boston, MA",
+      "floorLabel": "GA Floor / Pit",
+      "driveFromJohnston": "~55 min from Johnston, RI",
+      "doorsTime": "Doors 60 min prior",
+      "venueUrl": "https://roadrunnerboston.com/calendar/",
+      "parkingTransitTip": "Boston Landing Commuter Rail right across the street; Guest St garages",
+      "bagPolicy": "Small clutches/bags only; no large backpacks",
+      "parkingPriceEst": "$20–$35 (Guest St garage est.)",
+      "parkingUrl": "https://spothero.com/search?kind=destination&q=Roadrunner+Boston%2C+MA",
+      "directionsUrl": "https://www.google.com/maps/dir/?api=1&origin=Johnston%2C+RI&destination=89+Guest+St+Boston%2C+MA&travelmode=driving",
+      "transitUrl": "https://www.google.com/maps/dir/?api=1&origin=Johnston%2C+RI&destination=89+Guest+St+Boston%2C+MA&travelmode=transit",
+      "policyUrl": "https://roadrunnerboston.com/calendar/"
+    },
+    {
+      "id": "bruins-redwings-2027-02-27",
+      "title": "Boston Bruins vs. Detroit Red Wings",
+      "artistName": "Boston Bruins",
+      "subtitle": "Original Six Saturday Matinee · TD Garden",
+      "category": "NHL",
+      "hub": "bruins",
+      "genre": "sports",
+      "region": "boston",
+      "venue": "TD Garden",
+      "city": "Boston, MA",
+      "eventDate": "2027-02-27T17:30:00Z",
+      "eventDateLabel": "Sat, Feb 27, 2027 · 12:30 PM",
+      "dropDate": "2026-09-20T14:00:00Z",
+      "status": "on_sale",
+      "priorityScore": 89,
+      "preferredTier": "100",
+      "accentColor": "#FFB81C",
+      "priceSource": "sample",
+      "floorLabel": "Glass / Ice-Side",
+      "driveFromJohnston": "~1 hr from Johnston, RI",
+      "doorsTime": "Doors ~60 min before start",
+      "agePolicy": "All Ages",
+      "venueUrl": "https://www.tdgarden.com/events",
+      "parkingTransitTip": "Commuter Rail to North Station / Green & Orange Lines; North Station Garage on-site",
+      "bagPolicy": "No large bags/backpacks; small clutches only",
+      "parkingPriceEst": "$40–$60 (garage est.)",
+      "parkingUrl": "https://spothero.com/search?kind=destination&q=TD+Garden+Boston%2C+MA",
+      "directionsUrl": "https://www.google.com/maps/dir/?api=1&origin=Johnston%2C+RI&destination=TD+Garden+Boston%2C+MA&travelmode=driving",
+      "transitUrl": "https://www.google.com/maps/dir/?api=1&origin=Johnston%2C+RI&destination=TD+Garden+Boston%2C+MA&travelmode=transit",
+      "policyUrl": "https://www.google.com/search?q=TD+Garden+bag+policy+doors+FAQ",
+      "tags": [
+        "TD Garden",
+        "Original Six",
+        "Matinee"
+      ],
+      "notes": "Verified Bruins vs. Red Wings home matinee (Sat Feb 27, 2027, 12:30 PM). Prices are sample estimates.",
+      "marketplaces": {
+        "ticketmaster": {
+          "url": "https://www.ticketmaster.com/boston-bruins-vs-detroit-red-wings-boston-massachusetts-02-27-2027/event/010064EDC4AF7830",
+          "estFeePct": 0.18,
+          "tiers": {
+            "floor": {
+              "low": 137,
+              "avg": 168,
+              "allInLow": 161,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 112,
+              "avg": 141,
+              "allInLow": 132,
+              "availableSeats": 6,
+              "isEstimate": true
+            },
+            "200": {
+              "low": 128,
+              "avg": 157,
+              "allInLow": 151,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 105,
+              "avg": 130,
+              "allInLow": 124,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        },
+        "seatgeek": {
+          "url": "https://seatgeek.com/boston-bruins-tickets",
+          "estFeePct": 0.18,
+          "tiers": {
+            "floor": {
+              "low": 132,
+              "avg": 162,
+              "allInLow": 155,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 108,
+              "avg": 136,
+              "allInLow": 127,
+              "availableSeats": 6,
+              "isEstimate": true
+            },
+            "200": {
+              "low": 123,
+              "avg": 151,
+              "allInLow": 145,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 102,
+              "avg": 125,
+              "allInLow": 120,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        },
+        "stubhub": {
+          "url": "https://www.stubhub.com/secure/search?q=Boston+Bruins+vs+Detroit+Red+Wings",
+          "estFeePct": 0.21,
+          "tiers": {
+            "floor": {
+              "low": 139,
+              "avg": 171,
+              "allInLow": 168,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 114,
+              "avg": 144,
+              "allInLow": 138,
+              "availableSeats": 6,
+              "isEstimate": true
+            },
+            "200": {
+              "low": 130,
+              "avg": 160,
+              "allInLow": 157,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 107,
+              "avg": 132,
+              "allInLow": 130,
+              "availableSeats": 8,
+              "isEstimate": true
+            }
+          }
+        },
+        "vividseats": {
+          "url": "https://www.vividseats.com/search?searchTerm=Boston+Bruins+vs+Detroit+Red+Wings",
+          "estFeePct": 0.22,
+          "isEstimate": true,
+          "tiers": {
+            "floor": {
+              "low": 138,
+              "avg": 170,
+              "allInLow": 168,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "100": {
+              "low": 113,
+              "avg": 142,
+              "allInLow": 138,
+              "availableSeats": 6,
+              "isEstimate": true
+            },
+            "200": {
+              "low": 129,
+              "avg": 158,
+              "allInLow": 157,
+              "availableSeats": 4,
+              "isEstimate": true
+            },
+            "300": {
+              "low": 106,
+              "avg": 131,
+              "allInLow": 130,
               "availableSeats": 8,
               "isEstimate": true
             }

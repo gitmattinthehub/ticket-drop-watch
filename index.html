@@ -112,10 +112,27 @@
     </section>
 
     <section class="controls-panel glass" aria-label="Quick tabs and filters">
-      <!-- Primary Hub Tabs: Concerts (Fiancée), Celtics, Bruins, Patriots/Other, Favorites -->
-      <div class="pill-strip">
+      <!-- Primary Hub Tabs -->
+      <div class="pill-strip primary-hub-strip">
         <div id="hubPills" class="status-pills" role="tablist" aria-label="Quick access hubs"></div>
-        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.45rem;">
+      </div>
+
+      <!-- Always-visible Search + Filters Toggle Row -->
+      <div class="ios-search-toolbar">
+        <div class="input-group search-group">
+          <label class="input-label sr-only" for="searchInput">Search</label>
+          <input id="searchInput" class="control-input" type="search" placeholder="Search artist, band, team, venue…" autocomplete="off" />
+        </div>
+        <button id="toggleFiltersBtn" class="btn filter-drawer-btn" type="button" aria-expanded="false" aria-controls="moreFiltersPanel">
+          <span aria-hidden="true">☰</span>
+          <span>Filters</span>
+          <span id="activeFilterCount" class="filter-count-pill" hidden>0</span>
+        </button>
+      </div>
+
+      <!-- Collapsible Secondary Controls (expanded on desktop, collapsed by default on iOS for a calm screen) -->
+      <div id="moreFiltersPanel" class="more-filters-panel">
+        <div class="ios-seg-row">
           <div id="groupModeSeg" class="seg-group" role="group" aria-label="Section grouping mode">
             <button type="button" class="seg-btn active" data-groupmode="hub">By Hub</button>
             <button type="button" class="seg-btn" data-groupmode="status">By Status</button>
@@ -130,78 +147,83 @@
             <button type="button" class="seg-btn" data-window="all">All Dates</button>
           </div>
         </div>
-      </div>
 
-      <div class="filter-row">
-        <div class="input-group search-group">
-          <label class="input-label" for="searchInput">Search</label>
-          <input id="searchInput" class="control-input" type="search" placeholder="Any artist, band, comedian, Celtics, Bruins, venue…" autocomplete="off" />
+        <div class="filter-row">
+          <div class="input-group">
+            <label class="input-label" for="regionSelect">Area</label>
+            <select id="regionSelect" class="control-select">
+              <option value="all" selected>All Areas (+ National)</option>
+              <option value="providence">Providence, RI</option>
+              <option value="worcester">Worcester (The Palladium)</option>
+              <option value="mansfield">Mansfield (Xfinity)</option>
+              <option value="foxborough">Foxborough (Gillette)</option>
+              <option value="boston">Boston (TD / Fenway)</option>
+              <option value="national">National / Touring</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label class="input-label" for="tierSelect">Section Tier</label>
+            <select id="tierSelect" class="control-select">
+              <option value="floor" selected>🔥 Floor / Pit / Courtside</option>
+              <option value="100">Lower Bowl (100s)</option>
+              <option value="200">Club / Mezz (200s)</option>
+              <option value="300">Balcony / Upper (300s)</option>
+              <option value="all">Best (All Tiers)</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label class="input-label" for="seatsSelect">Min Seats</label>
+            <select id="seatsSelect" class="control-select">
+              <option value="1">1+ seat</option>
+              <option value="2" selected>2+ seats</option>
+              <option value="3">3+ seats</option>
+              <option value="4">4+ seats</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label class="input-label" for="sortSelect">Sort By</label>
+            <select id="sortSelect" class="control-select">
+              <option value="event" selected>Soonest Event Date</option>
+              <option value="price">Lowest Floor/Pit Price</option>
+              <option value="overall">Lowest Overall (Any Tier)</option>
+              <option value="savings">Biggest Savings ($ Spread)</option>
+              <option value="drive">Closest Drive Time</option>
+              <option value="priority">Priority Score</option>
+              <option value="drop">Drop Date</option>
+            </select>
+          </div>
         </div>
-        <div class="input-group">
-          <label class="input-label" for="regionSelect">Area</label>
-          <select id="regionSelect" class="control-select">
-            <option value="all" selected>All Areas (+ National)</option>
-            <option value="providence">Providence, RI</option>
-            <option value="worcester">Worcester (The Palladium)</option>
-            <option value="mansfield">Mansfield (Xfinity)</option>
-            <option value="foxborough">Foxborough (Gillette)</option>
-            <option value="boston">Boston (TD / Fenway)</option>
-            <option value="national">National / Touring</option>
-          </select>
-        </div>
-        <div class="input-group">
-          <label class="input-label" for="tierSelect">Section Tier</label>
-          <select id="tierSelect" class="control-select">
-            <option value="floor" selected>🔥 Floor / Pit / Courtside</option>
-            <option value="100">Lower Bowl (100s)</option>
-            <option value="200">Club / Mezz (200s)</option>
-            <option value="300">Balcony / Upper (300s)</option>
-            <option value="all">Best (All Tiers)</option>
-          </select>
-        </div>
-        <div class="input-group">
-          <label class="input-label" for="seatsSelect">Min Seats</label>
-          <select id="seatsSelect" class="control-select">
-            <option value="1">1+ seat</option>
-            <option value="2" selected>2+ seats</option>
-            <option value="3">3+ seats</option>
-            <option value="4">4+ seats</option>
-          </select>
-        </div>
-        <div class="input-group">
-          <label class="input-label" for="sortSelect">Sort By</label>
-          <select id="sortSelect" class="control-select">
-            <option value="event" selected>Soonest Event Date</option>
-            <option value="price">Lowest Floor/Pit Price</option>
-            <option value="overall">Lowest Overall (Any Tier)</option>
-            <option value="savings">Biggest Savings ($ Spread)</option>
-            <option value="drive">Closest Drive Time</option>
-            <option value="priority">Priority Score</option>
-            <option value="drop">Drop Date</option>
-          </select>
-        </div>
-      </div>
-      <div id="genrePills" class="genre-strip" role="tablist" aria-label="Filter by music genre or show type"></div>
-      <div class="smart-filter-row">
-        <button id="weekendToggleBtn" type="button" class="pill smart-pill" aria-pressed="false">🗓️ Weekend Only (Fri–Sun)</button>
-        <div class="smart-group" role="group" aria-label="Max price filter">
-          <span class="smart-label">Max Price:</span>
-          <button type="button" class="smart-chip active" data-maxprice="any">Any</button>
-          <button type="button" class="smart-chip" data-maxprice="75">≤$75</button>
-          <button type="button" class="smart-chip" data-maxprice="150">≤$150</button>
-          <button type="button" class="smart-chip" data-maxprice="250">≤$250</button>
-          <button type="button" class="smart-chip" data-maxprice="400">≤$400</button>
-        </div>
-        <div class="smart-group" role="group" aria-label="Drive time filter">
-          <span class="smart-label">Drive:</span>
-          <button type="button" class="smart-chip active" data-drive="all">All</button>
-          <button type="button" class="smart-chip" data-drive="30">≤30m</button>
-          <button type="button" class="smart-chip" data-drive="60">≤60m</button>
-          <button type="button" class="smart-chip" data-drive="90">≤90m</button>
-          <button type="button" class="smart-chip" data-drive="national">National</button>
+
+        <div class="drawer-subhead">Genres &amp; Show Types</div>
+        <div id="genrePills" class="genre-strip" role="tablist" aria-label="Filter by music genre or show type"></div>
+
+        <div class="drawer-subhead">Quick Filters</div>
+        <div class="smart-filter-row">
+          <button id="weekendToggleBtn" type="button" class="pill smart-pill" aria-pressed="false">🗓️ Weekend Only (Fri–Sun)</button>
+          <div class="smart-group" role="group" aria-label="Max price filter">
+            <span class="smart-label">Max Price:</span>
+            <button type="button" class="smart-chip active" data-maxprice="any">Any</button>
+            <button type="button" class="smart-chip" data-maxprice="75">≤$75</button>
+            <button type="button" class="smart-chip" data-maxprice="150">≤$150</button>
+            <button type="button" class="smart-chip" data-maxprice="250">≤$250</button>
+            <button type="button" class="smart-chip" data-maxprice="400">≤$400</button>
+          </div>
+          <div class="smart-group" role="group" aria-label="Drive time filter">
+            <span class="smart-label">Drive:</span>
+            <button type="button" class="smart-chip active" data-drive="all">All</button>
+            <button type="button" class="smart-chip" data-drive="30">≤30m</button>
+            <button type="button" class="smart-chip" data-drive="60">≤60m</button>
+            <button type="button" class="smart-chip" data-drive="90">≤90m</button>
+            <button type="button" class="smart-chip" data-drive="national">National</button>
+          </div>
         </div>
       </div>
     </section>
+
+    <div class="sections-toolbar">
+      <span class="sections-toolbar-label">Events</span>
+      <button id="toggleAllSectionsBtn" type="button" class="btn btn-ghost sections-collapse-btn">Collapse All</button>
+    </div>
 
     <div id="sectionsContainer"></div>
   </main>
