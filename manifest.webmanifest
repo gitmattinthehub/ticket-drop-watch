@@ -1,0 +1,36 @@
+{
+  "name": "Ticket Drop Watch",
+  "short_name": "Ticket Watch",
+  "description": "Liquid Glass tracker for concerts (PVD, Worcester Palladium, Mansfield, Foxborough, Boston), Comedy, Podcasts, Celtics, Bruins & Patriots.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#070a12",
+  "theme_color": "#070a12",
+  "categories": [
+    "entertainment",
+    "music",
+    "sports"
+  ],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

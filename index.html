@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en" data-theme="aurora" data-mode="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Ticket Drop Watch — Concerts, Comedy, Celtics, Bruins &amp; Patriots</title>
+  <meta name="description" content="Customizable liquid-glass ticket tracker for local concerts (Providence, Mansfield, Foxborough, Boston), Celtics, Bruins, and 2027 Patriots drop watch." />
+  <meta name="theme-color" content="#070a12" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Ticket Watch" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="./icons/icon-512.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+  <meta name="format-detection" content="telephone=no" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="ambient-mesh" aria-hidden="true"></div>
+
+  <div id="ptrBanner" class="ptr-banner" aria-hidden="true">
+    <span id="ptrText">Pull to refresh drops</span>
+  </div>
+
+    <div id="iosInstallBanner" class="ios-install-banner" hidden>
+    <span>📲 <strong>Install on iPhone:</strong> tap Share → <em>Add to Home Screen</em></span>
+    <button id="dismissIosInstallBtn" type="button" class="btn btn-ghost" style="padding:0.2rem 0.5rem;font-size:0.72rem;">Got it</button>
+  </div>
+    <button id="swUpdateBanner" type="button" class="sw-update-banner" hidden>
+    ✨ Update ready · Tap to refresh
+  </button>
+  <header class="site-header">
+    <div id="progressHairline" class="progress-hairline"></div>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" />
+            <path d="M13 5v2" /><path d="M13 17v2" /><path d="M13 11v2" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 class="brand-title">Ticket Drop Watch</h1>
+          <p id="lastUpdatedLabel" class="brand-sub tabular">Concerts · Comedy · Celtics · Bruins · National</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="quickCompactBtn" class="btn" type="button" title="Toggle Compact / Expanded density">
+          <span aria-hidden="true">▤</span>
+          <span class="hide-sm">Compact</span>
+        </button>
+        <button id="customizeBtn" class="btn" type="button" title="Customize Liquid Glass theme">
+          <span aria-hidden="true">🎨</span>
+          <span class="hide-sm">Customize</span>
+        </button>
+        <button id="refreshBtn" class="btn btn-icon" type="button" title="Refresh events.json" aria-label="Refresh dataset">
+          <svg id="refreshIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
+            <path d="M21 3v5h-5" />
+          </svg>
+        </button>
+        <button id="addEventBtn" class="btn btn-primary" type="button">
+          <span>+</span>
+          <span class="hide-sm">Add Watch</span>
+        </button>
+        <button id="dataModalBtn" class="btn btn-ghost btn-icon" type="button" title="Export / Import watchlist" aria-label="Manage data">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="placeholderBanner" class="notice-banner" role="note">
+      <span aria-hidden="true">ℹ️</span>
+      <div>
+        <strong>Floor / Pit Priority + Click Everything:</strong> Lowest <strong>Floor / Pit</strong> (or Courtside / Ice-Side) all-in prices are highlighted first on every card. Artist names, venues/maps, cities, tags, status badges, and marketplace cells are all clickable — tap any card background for the full detail drawer, Spotify/Wiki links &amp; 4-tier breakdown.
+      </div>
+    </div>
+
+    <div id="dropTicker" class="drop-ticker glass" aria-label="Live drop and Floor/Pit highlights"></div>
+
+    <section id="spotlightStrip" class="spotlight-grid" aria-label="Top Ticket Spotlights"></section>
+
+    <section class="kpi-grid" aria-label="Dashboard summary">
+      <button type="button" class="kpi-card kpi-btn glass accent-1" data-kpi-filter="all" title="Show all events">
+        <span class="kpi-label">Visible Events</span>
+        <span id="kpiTotal" class="kpi-value tabular">0</span>
+        <span id="kpiTotalSub" class="kpi-sub">All hubs · tap to reset</span>
+      </button>
+      <button type="button" class="kpi-card kpi-btn glass accent-2" data-kpi-filter="180d" title="Show next 6 months">
+        <span class="kpi-label">In 6 Months</span>
+        <span id="kpiSoon180" class="kpi-value tabular">0</span>
+        <span id="kpiSoon30Sub" class="kpi-sub">0 in next 30d</span>
+      </button>
+      <button type="button" class="kpi-card kpi-btn glass" data-kpi-filter="watchlist" title="Filter to saved favorites">
+        <span class="kpi-label">Favorites</span>
+        <span id="kpiWatchlist" class="kpi-value tabular">0</span>
+        <span class="kpi-sub">Saved locally · tap</span>
+      </button>
+      <button type="button" class="kpi-card kpi-btn glass accent-3" data-kpi-filter="alerts" title="Filter to events hitting target price alert">
+        <span class="kpi-label">Alerts Hit</span>
+        <span id="kpiAlertsHit" class="kpi-value tabular">0</span>
+        <span class="kpi-sub">All-in ≤ target · tap</span>
+      </button>
+    </section>
+
+    <section class="controls-panel glass" aria-label="Quick tabs and filters">
+      <!-- Primary Hub Tabs: Concerts (Fiancée), Celtics, Bruins, Patriots/Other, Favorites -->
+      <div class="pill-strip">
+        <div id="hubPills" class="status-pills" role="tablist" aria-label="Quick access hubs"></div>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.45rem;">
+          <div id="groupModeSeg" class="seg-group" role="group" aria-label="Section grouping mode">
+            <button type="button" class="seg-btn active" data-groupmode="hub">By Hub</button>
+            <button type="button" class="seg-btn" data-groupmode="status">By Status</button>
+          </div>
+          <div id="priceModeSeg" class="seg-group" role="group" aria-label="Price display mode">
+            <button type="button" class="seg-btn active" data-pricemode="per">Per Ticket</button>
+            <button id="totalModeBtn" type="button" class="seg-btn" data-pricemode="total">2-Seat Total</button>
+          </div>
+          <div id="windowSeg" class="seg-group" role="group" aria-label="Lookahead date window">
+            <button type="button" class="seg-btn" data-window="30">30d</button>
+            <button type="button" class="seg-btn active" data-window="180">6 Mo (180d)</button>
+            <button type="button" class="seg-btn" data-window="all">All Dates</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-row">
+        <div class="input-group search-group">
+          <label class="input-label" for="searchInput">Search</label>
+          <input id="searchInput" class="control-input" type="search" placeholder="Any artist, band, comedian, Celtics, Bruins, venue…" autocomplete="off" />
+        </div>
+        <div class="input-group">
+          <label class="input-label" for="regionSelect">Area</label>
+          <select id="regionSelect" class="control-select">
+            <option value="all" selected>All Areas (+ National)</option>
+            <option value="providence">Providence, RI</option>
+            <option value="worcester">Worcester (The Palladium)</option>
+            <option value="mansfield">Mansfield (Xfinity)</option>
+            <option value="foxborough">Foxborough (Gillette)</option>
+            <option value="boston">Boston (TD / Fenway)</option>
+            <option value="national">National / Touring</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label class="input-label" for="tierSelect">Section Tier</label>
+          <select id="tierSelect" class="control-select">
+            <option value="floor" selected>🔥 Floor / Pit / Courtside</option>
+            <option value="100">Lower Bowl (100s)</option>
+            <option value="200">Club / Mezz (200s)</option>
+            <option value="300">Balcony / Upper (300s)</option>
+            <option value="all">Best (All Tiers)</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label class="input-label" for="seatsSelect">Min Seats</label>
+          <select id="seatsSelect" class="control-select">
+            <option value="1">1+ seat</option>
+            <option value="2" selected>2+ seats</option>
+            <option value="3">3+ seats</option>
+            <option value="4">4+ seats</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label class="input-label" for="sortSelect">Sort By</label>
+          <select id="sortSelect" class="control-select">
+            <option value="event" selected>Soonest Event Date</option>
+            <option value="price">Lowest Floor/Pit Price</option>
+            <option value="overall">Lowest Overall (Any Tier)</option>
+            <option value="savings">Biggest Savings ($ Spread)</option>
+            <option value="drive">Closest Drive Time</option>
+            <option value="priority">Priority Score</option>
+            <option value="drop">Drop Date</option>
+          </select>
+        </div>
+      </div>
+      <div id="genrePills" class="genre-strip" role="tablist" aria-label="Filter by music genre or show type"></div>
+      <div class="smart-filter-row">
+        <button id="weekendToggleBtn" type="button" class="pill smart-pill" aria-pressed="false">🗓️ Weekend Only (Fri–Sun)</button>
+        <div class="smart-group" role="group" aria-label="Max price filter">
+          <span class="smart-label">Max Price:</span>
+          <button type="button" class="smart-chip active" data-maxprice="any">Any</button>
+          <button type="button" class="smart-chip" data-maxprice="75">≤$75</button>
+          <button type="button" class="smart-chip" data-maxprice="150">≤$150</button>
+          <button type="button" class="smart-chip" data-maxprice="250">≤$250</button>
+          <button type="button" class="smart-chip" data-maxprice="400">≤$400</button>
+        </div>
+        <div class="smart-group" role="group" aria-label="Drive time filter">
+          <span class="smart-label">Drive:</span>
+          <button type="button" class="smart-chip active" data-drive="all">All</button>
+          <button type="button" class="smart-chip" data-drive="30">≤30m</button>
+          <button type="button" class="smart-chip" data-drive="60">≤60m</button>
+          <button type="button" class="smart-chip" data-drive="90">≤90m</button>
+          <button type="button" class="smart-chip" data-drive="national">National</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="sectionsContainer"></div>
+  </main>
+
+  <!-- Floating Side-by-Side Compare Tray -->
+  <div id="compareTray" class="compare-tray glass" role="region" aria-label="Compare selected events" hidden>
+    <div id="compareTrayChips" class="compare-tray-chips"></div>
+    <div class="compare-tray-actions">
+      <button id="clearCompareBtn" type="button" class="btn btn-ghost" style="padding:0.35rem 0.6rem;font-size:0.74rem;">Clear</button>
+      <button id="openCompareBtn" type="button" class="btn btn-primary" style="padding:0.4rem 0.82rem;font-size:0.76rem;">Compare Side-by-Side</button>
+    </div>
+  </div>
+
+  <!-- Side-by-Side Compare Modal -->
+  <div id="compareModal" class="modal-backdrop detail-backdrop" role="dialog" aria-modal="true" aria-labelledby="compareModalTitle">
+    <div class="modal-card detail-card glass" style="max-width:920px;width:min(920px,96vw);">
+      <div class="detail-drag-handle" aria-hidden="true"></div>
+      <div class="modal-head">
+        <h2 id="compareModalTitle" class="modal-title">Side-by-Side Ticket Comparison</h2>
+        <button class="btn btn-ghost btn-icon" type="button" data-close-modal="compareModal" aria-label="Close">✕</button>
+      </div>
+      <div id="compareModalContent"></div>
+    </div>
+  </div>
+
+  <button id="topBtn" class="top-btn" type="button" aria-label="Back to top" title="Back to top">↑</button>
+
+  <!-- Customize Liquid Glass Modal -->
+  <div id="customizeModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="customizeModalTitle">
+    <div class="modal-card glass">
+      <div class="modal-head">
+        <h2 id="customizeModalTitle" class="modal-title">Customize Liquid Glass</h2>
+        <button class="btn btn-ghost btn-icon" type="button" data-close-modal="customizeModal" aria-label="Close">✕</button>
+      </div>
+
+      <div class="input-label" style="margin-bottom:0.4rem;">Glass Tint Mode</div>
+      <div class="seg-group" style="width:100%; display:grid; grid-template-columns:1fr 1fr; margin-bottom:0.95rem;">
+        <button type="button" class="seg-btn active" data-mode-btn="dark">Dark Glass</button>
+        <button type="button" class="seg-btn" data-mode-btn="light">Light Glass</button>
+      </div>
+
+      <div class="input-label" style="margin-bottom:0.4rem;">Animation Intensity</div>
+      <div id="animSeg" class="seg-group" style="width:100%; display:grid; grid-template-columns:1fr 1fr 1fr; margin-bottom:0.95rem;">
+        <button type="button" class="seg-btn active" data-anim-btn="full">Full Energy</button>
+        <button type="button" class="seg-btn" data-anim-btn="subtle">Subtle</button>
+        <button type="button" class="seg-btn" data-anim-btn="off">Off</button>
+      </div>
+
+      <div class="input-label" style="margin-bottom:0.4rem;">Mobile Haptics (Android / Pixel)</div>
+      <div style="display:flex; gap:0.5rem; align-items:center; margin-bottom:0.25rem;">
+        <div id="hapticsSeg" class="seg-group" style="flex:1; display:grid; grid-template-columns:1fr 1fr;">
+          <button type="button" class="seg-btn active" data-haptics-btn="on">On</button>
+          <button type="button" class="seg-btn" data-haptics-btn="off">Off</button>
+        </div>
+        <button id="testHapticBtn" type="button" class="btn btn-ghost" style="padding:0.42rem 0.72rem; font-size:0.74rem; white-space:nowrap;">Test Pulse</button>
+      </div>
+      <div style="font-size:0.67rem; color:var(--text-muted); margin-bottom:0.75rem;">iOS Safari restricts web vibration — Android/Pixel uses real vibration, while iPhone gets crisp native press feedback plus an optional soft UI sound tick below.</div>
+
+      <div class="input-label" style="margin-bottom:0.4rem;">Soft UI Tick Sound (Optional for iPhone)</div>
+      <div id="soundSeg" class="seg-group" style="width:100%; display:grid; grid-template-columns:1fr 1fr; margin-bottom:0.95rem;">
+        <button type="button" class="seg-btn" data-sound-btn="on">On</button>
+        <button type="button" class="seg-btn active" data-sound-btn="off">Off</button>
+      </div>
+
+      <div class="input-label" style="margin-bottom:0.45rem;">Color Preset</div>
+      <div class="swatch-grid">
+        <button type="button" class="swatch-btn active" data-theme-btn="aurora">
+          <span class="swatch-dot" style="background:linear-gradient(135deg,#38bdf8,#818cf8,#34d399);"></span>Aurora
+        </button>
+        <button type="button" class="swatch-btn" data-theme-btn="sunset">
+          <span class="swatch-dot" style="background:linear-gradient(135deg,#fb7185,#f59e0b,#ec4899);"></span>Sunset
+        </button>
+        <button type="button" class="swatch-btn" data-theme-btn="emerald">
+          <span class="swatch-dot" style="background:linear-gradient(135deg,#10b981,#06b6d4,#84cc16);"></span>Emerald
+        </button>
+        <button type="button" class="swatch-btn" data-theme-btn="ocean">
+          <span class="swatch-dot" style="background:linear-gradient(135deg,#60a5fa,#2dd4bf,#a78bfa);"></span>Ocean
+        </button>
+        <button type="button" class="swatch-btn" data-theme-btn="berry">
+          <span class="swatch-dot" style="background:linear-gradient(135deg,#e879f9,#fb7185,#818cf8);"></span>Berry
+        </button>
+        <button type="button" class="swatch-btn" data-theme-btn="patriots">
+          <span class="swatch-dot" style="background:linear-gradient(135deg,#ef4444,#1d4ed8,#94a3b8);"></span>Patriots
+        </button>
+      </div>
+
+      <div class="slider-row">
+        <div class="slider-head">
+          <label for="blurSlider">Frosted Blur Intensity</label>
+          <span id="blurValue" class="tabular">28px</span>
+        </div>
+        <input id="blurSlider" class="glass-slider" type="range" min="8" max="36" step="1" value="28" />
+      </div>
+
+      <div class="slider-row">
+        <div class="slider-head">
+          <label for="meshSlider">Ambient Color Glow</label>
+          <span id="meshValue" class="tabular">94%</span>
+        </div>
+        <input id="meshSlider" class="glass-slider" type="range" min="20" max="100" step="2" value="94" />
+      </div>
+
+      <div class="slider-row">
+        <div class="slider-head">
+          <label for="alphaSlider">Glass Surface Frostiness</label>
+          <span id="alphaValue" class="tabular">56%</span>
+        </div>
+        <input id="alphaSlider" class="glass-slider" type="range" min="28" max="88" step="2" value="56" />
+      </div>
+
+      <div class="divider"></div>
+      <div class="input-group" style="margin-bottom:0.85rem;">
+        <label class="input-label" for="seatgeekClientIdInput">Optional: Live SeatGeek API Client ID (for nationwide search)</label>
+        <input id="seatgeekClientIdInput" class="control-input" type="text" autocomplete="off" spellcheck="false" placeholder="Leave blank for instant marketplace links" />
+        <span style="font-size:0.68rem; color:var(--text-muted); margin-top:0.2rem;">
+          Stored only in this browser's <code>localStorage</code>. Queries SeatGeek's public API for any artist, band, or comedian when provided.
+        </span>
+      </div>
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem;">
+        <button id="compactToggle" class="btn" type="button">Compact Cards: Off</button>
+        <div id="swStatusBadge" style="font-size:0.7rem;color:var(--text-muted);margin-bottom:0.55rem;text-align:center;">App Status: Checking offline cache…</div>
+        <button id="resetThemeBtn" class="btn btn-ghost" type="button">Reset Style</button>
+      </div>
+    </div>
+  </div>
+
+  
+  <!-- Full Tour View Modal -->
+  <div id="tourModal" class="modal-backdrop detail-backdrop" role="dialog" aria-modal="true" aria-labelledby="tourModalTitle">
+    <div id="tourModalCard" class="modal-card detail-card tour-modal-card glass">
+      <div id="tourModalContent"></div>
+    </div>
+  </div>
+
+  <!-- Event Detail Drawer / Modal -->
+  <div id="detailModal" class="modal-backdrop detail-backdrop" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+    <div id="detailModalCard" class="modal-card detail-card glass">
+      <div class="detail-drag-handle" aria-hidden="true"></div>
+      <div id="detailModalContent"></div>
+    </div>
+  </div>
+
+  <!-- Price Alert Modal -->
+  <div id="alertModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="alertModalTitle">
+    <div class="modal-card glass">
+      <div class="modal-head">
+        <h2 id="alertModalTitle" class="modal-title">Target All-In Price Alert</h2>
+        <button class="btn btn-ghost btn-icon" type="button" data-close-modal="alertModal" aria-label="Close">✕</button>
+      </div>
+      <p id="alertEventName" style="margin:0 0 0.75rem; font-size:0.82rem; color:var(--text-secondary);"></p>
+      <div class="input-group">
+        <label class="input-label" for="alertPriceInput">Alert when all-in price ≤ ($ USD per ticket)</label>
+        <input id="alertPriceInput" class="control-input tabular" type="number" min="1" step="1" placeholder="e.g. 150" />
+      </div>
+      <p style="margin:0.55rem 0 0; font-size:0.72rem; color:var(--text-muted);">
+        Stored locally via <code>localStorage</code>. Cards glow emerald whenever an eligible marketplace meets or beats your target.
+      </p>
+      <div class="modal-actions">
+        <button id="clearAlertBtn" class="btn btn-ghost" type="button">Clear Alert</button>
+        <button class="btn" type="button" data-close-modal="alertModal">Cancel</button>
+        <button id="saveAlertBtn" class="btn btn-primary" type="button">Save Alert</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Custom Watch Event Modal -->
+  <div id="addModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="addModalTitle">
+    <div class="modal-card glass">
+      <div class="modal-head">
+        <h2 id="addModalTitle" class="modal-title">Add Custom Watch</h2>
+        <button class="btn btn-ghost btn-icon" type="button" data-close-modal="addModal" aria-label="Close">✕</button>
+      </div>
+      <form id="addEventForm">
+        <div class="form-grid">
+          <div class="input-group form-full">
+            <label class="input-label" for="newTitle">Event Title</label>
+            <input id="newTitle" class="control-input" required placeholder="e.g. Red Sox Opening Day 2027" />
+          </div>
+          <div class="input-group">
+            <label class="input-label" for="newVenue">Venue</label>
+            <input id="newVenue" class="control-input" required placeholder="Fenway Park" />
+          </div>
+          <div class="input-group">
+            <label class="input-label" for="newRegion">Area</label>
+            <select id="newRegion" class="control-select">
+              <option value="providence">Providence, RI</option>
+              <option value="worcester">Worcester (The Palladium)</option>
+            <option value="mansfield">Mansfield (Xfinity)</option>
+              <option value="foxborough">Foxborough (Gillette)</option>
+              <option value="boston">Boston (TD / Fenway)</option>
+              <option value="national">National / Touring</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label class="input-label" for="newHub">Section Tab</label>
+            <select id="newHub" class="control-select">
+              <option value="concerts">Concerts</option>
+              <option value="comedy">Comedy</option>
+              <option value="celtics">Celtics</option>
+              <option value="bruins">Bruins</option>
+              <option value="other">Patriots / Other</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label class="input-label" for="newStatus">Status</label>
+            <select id="newStatus" class="control-select">
+              <option value="on_sale">On Sale</option>
+              <option value="dropping_soon">Dropping Soon</option>
+              <option value="presale">Presale</option>
+              <option value="live">Live</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label class="input-label" for="newEventDate">Event Date &amp; Time</label>
+            <input id="newEventDate" class="control-input" type="datetime-local" required />
+          </div>
+          <div class="input-group">
+            <label class="input-label" for="newPriority">Priority Score (1–100)</label>
+            <input id="newPriority" class="control-input tabular" type="number" min="1" max="100" value="85" />
+          </div>
+          <div class="input-group">
+            <label class="input-label" for="newTmPrice">Ticketmaster All-In ($)</label>
+            <input id="newTmPrice" class="control-input tabular" type="number" min="0" value="150" />
+          </div>
+          <div class="input-group">
+            <label class="input-label" for="newSgPrice">SeatGeek All-In ($)</label>
+            <input id="newSgPrice" class="control-input tabular" type="number" min="0" value="145" />
+          </div>
+          <div class="input-group">
+            <label class="input-label" for="newShPrice">StubHub All-In ($)</label>
+            <input id="newShPrice" class="control-input tabular" type="number" min="0" value="160" />
+          </div>
+          <div class="input-group">
+            <label class="input-label" for="newVsPrice">Vivid Seats All-In ($)</label>
+            <input id="newVsPrice" class="control-input tabular" type="number" min="0" value="155" />
+          </div>
+          <div class="input-group">
+            <label class="input-label" for="newSeats">Est. Seats Available</label>
+            <input id="newSeats" class="control-input tabular" type="number" min="1" value="4" />
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn" type="button" data-close-modal="addModal">Cancel</button>
+          <button class="btn btn-primary" type="submit">Add to Dashboard</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Data Management Modal -->
+  <div id="dataModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="dataModalTitle">
+    <div class="modal-card glass">
+      <div class="modal-head">
+        <h2 id="dataModalTitle" class="modal-title">Watchlist &amp; Data</h2>
+        <button class="btn btn-ghost btn-icon" type="button" data-close-modal="dataModal" aria-label="Close">✕</button>
+      </div>
+      <p style="margin:0 0 0.85rem; font-size:0.8rem; color:var(--text-secondary); line-height:1.45;">
+        Export your favorites, price alerts, custom events, and Liquid Glass theme settings as JSON to back up or sync between devices.
+      </p>
+      <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+        <button id="exportJsonBtn" class="btn btn-primary" type="button">Export JSON</button>
+        <label class="btn" style="cursor:pointer;">
+          Import JSON
+          <input id="importJsonInput" type="file" accept="application/json,.json" hidden />
+        </label>
+        <button id="resetLocalBtn" class="btn btn-ghost" type="button" style="color:var(--status-red);">Reset Local State</button>
+      </div>
+      <div class="divider"></div>
+      <p style="margin:0; font-size:0.72rem; color:var(--text-muted); line-height:1.45;">
+        GitHub Pages ready under <code>gitmattinthehub</code>. Set <code>TICKETMASTER_API_KEY</code> and <code>SEATGEEK_CLIENT_ID</code> in repository Secrets to run <code>.github/workflows/update-prices.yml</code>.
+      </p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
