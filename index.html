@@ -7,9 +7,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Show &amp; Game Ticket Watch</title>
+<title>Show &amp;amp; Game Ticket Watch</title>
 <meta name="application-name" content="Ticket Watch">
 <meta name="apple-mobile-web-app-title" content="Ticket Watch">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ec4899'/%3E%3Cstop offset='50%25' stop-color='%238b5cf6'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='%230b0716'/%3E%3Crect x='10' y='10' width='108' height='108' rx='22' fill='%231a102b' stroke='url(%23g)' stroke-width='6'/%3E%3Cpath d='M30 44h68v14a8 8 0 0 0 0 16v14H30V74a8 8 0 0 0 0-16V44z' fill='url(%23g)' fill-opacity='.28' stroke='%23f472b6' stroke-width='4' stroke-linejoin='round'/%3E%3Ccircle cx='78' cy='66' r='8' fill='%23fbbf24'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -554,7 +556,7 @@ dialog[open]{display:flex;flex-direction:column;animation:sheetUp .2s cubic-bezi
     <button type="button" class="brand" id="btn-home" title="Reset all filters">
       <span class="brand-badge">🤘</span>
       <span>
-        <h1>Show &amp; Game Watch</h1>
+        <h1>Show &amp;amp; Game Watch</h1>
         <small id="sub-status">PVD · Boston · CT · NYC · Philly (≤300 mi)</small>
       </span>
     </button>
@@ -1559,7 +1561,7 @@ function openAddSheet(){
         <input id="add-venue-custom" placeholder="e.g. Madison Square Garden, AS220, The Sinclair">
       </div>
       <div class="field-grid">
-        <div class="field"><label for="add-date">Date &amp; Time</label><input type="datetime-local" id="add-date" value="2027-03-15T20:00"></div>
+        <div class="field"><label for="add-date">Date &amp;amp; Time</label><input type="datetime-local" id="add-date" value="2027-03-15T20:00"></div>
         <div class="field"><label for="add-opener">Openers / Notes</label><input id="add-opener" placeholder="e.g. Band A, Band B"></div>
       </div>
       <div class="field-grid">
@@ -1595,7 +1597,7 @@ function openSettingsSheet(){
   ];
   $('sheet').innerHTML = `
     <div class="sh-head">
-      <div><h2>Vibe &amp; Share</h2><p>Switch colors or text your shortlist</p></div>
+      <div><h2>Vibe &amp;amp; Share</h2><p>Switch colors or text your shortlist</p></div>
       <button type="button" class="sh-close" data-close aria-label="Close">✕</button>
     </div>
     <div class="sh-body">
@@ -1633,7 +1635,7 @@ function checkIncomingShare(){
     if(!count) return;
     $('import-banner').innerHTML = `
       <div class="banner">
-        <div><b>Shared Shortlist (${count} item${count===1?'':'s'})</b><small>Import starred picks, targets &amp; codes?</small></div>
+        <div><b>Shared Shortlist (${count} item${count===1?'':'s'})</b><small>Import starred picks, targets &amp;amp; codes?</small></div>
         <div class="banner-btns">
           <button type="button" class="btn-sm pri" id="btn-import-yes">Import</button>
           <button type="button" class="btn-sm sec" id="btn-import-no">Dismiss</button>
@@ -1849,6 +1851,13 @@ render();
 hydrateRemoteEvents();
 loadOutdoorWeather();
 hydrateArtistPhotos();
+</script>
+<script>
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
 </script>
 </body>
 </html>

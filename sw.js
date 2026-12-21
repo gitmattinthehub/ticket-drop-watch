@@ -1,9 +1,7 @@
-const CACHE_VERSION = 'tdw-v3.1';
+const CACHE_VERSION = 'tdw-v7.5-pwa1';
 const SHELL_ASSETS = [
   './',
   './index.html',
-  './styles.css',
-  './app.js',
   './manifest.webmanifest',
   './icons/apple-touch-icon.png',
   './icons/icon-192.png',
@@ -17,6 +15,7 @@ self.addEventListener('install', (event) => {
     caches.open(CACHE_VERSION)
       .then((cache) => cache.addAll(SHELL_ASSETS))
       .catch(() => {})
+      .then(() => self.skipWaiting())
   );
 });
 
@@ -36,73 +35,54 @@ self.addEventListener('message', (event) => {
   }
 });
 
+// Network-first: always try the network, fall back to the last cached copy when offline.
+async function networkFirst(req, fallbackKey) {
+  const cache = await caches.open(CACHE_VERSION);
+  try {
+    const res = await fetch(req);
+    if (res && res.ok) {
+      await cache.put(req, res.clone());
+      if (fallbackKey) await cache.put(fallbackKey, res.clone());
+    }
+    return res;
+  } catch (err) {
+    const cached = (await cache.match(req)) || (fallbackKey ? await cache.match(fallbackKey) : null);
+    if (cached) return cached;
+    return new Response('', { status: 504, statusText: 'Offline' });
+  }
+}
+
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Stale-while-revalidate for live data feed
-  if (url.pathname.endsWith('/data/events.json')) {
-    event.respondWith(
-      caches.open(CACHE_VERSION).then(async (cache) => {
-        const cached = await cache.match(req);
-        const networkFetch = fetch(req)
-          .then((res) => {
-            if (res && res.ok) cache.put(req, res.clone());
-            return res;
-          })
-          .catch(() => cached);
-        return cached || networkFetch;
-      })
-    );
-    return;
-  }
-
-  // Network-first with cache fallback for HTML navigations,
-  // so installed Home Screen apps pick up new deploys instead of a stale index.html.
   const isHtmlNavigation = req.mode === 'navigate' ||
     ((req.headers.get('accept') || '').includes('text/html') &&
       (url.pathname.endsWith('/') || url.pathname.endsWith('/index.html')));
   if (isHtmlNavigation) {
-    event.respondWith(
-      fetch(req)
-        .then((res) => {
-          if (res && res.ok) {
-            const copy = res.clone();
-            const copy2 = res.clone();
-            caches.open(CACHE_VERSION).then((cache) => {
-              cache.put(req, copy);
-              cache.put('./index.html', copy2);
-            });
-            return res;
-          }
-          return caches.match(req)
-            .then((cached) => cached || caches.match('./index.html'))
-            .then((cached) => cached || res);
-        })
-        .catch(() =>
-          caches.match(req)
-            .then((cached) => cached || caches.match('./index.html'))
-            .then((cached) => cached || caches.match('./'))
-        )
-    );
+    event.respondWith(networkFirst(req, './index.html'));
     return;
   }
 
-  // Cache-first with network fallback for static app shell
+  if (url.pathname.endsWith('/data/events.json') || url.pathname.endsWith('/manifest.webmanifest')) {
+    event.respondWith(networkFirst(req));
+    return;
+  }
+
+  // Icons and other static files: cache-first with network fallback.
   event.respondWith(
-    caches.match(req).then((cached) => {
+    caches.open(CACHE_VERSION).then(async (cache) => {
+      const cached = await cache.match(req);
       if (cached) return cached;
-      return fetch(req)
-        .then((res) => {
-          if (res && res.ok) {
-            const copy = res.clone();
-            caches.open(CACHE_VERSION).then((cache) => cache.put(req, copy));
-          }
-          return res;
-        })
-        .catch(() => caches.match('./index.html'));
+      try {
+        const res = await fetch(req);
+        if (res && res.ok) cache.put(req, res.clone());
+        return res;
+      } catch (err) {
+        return new Response('', { status: 504, statusText: 'Offline' });
+      }
     })
   );
 });

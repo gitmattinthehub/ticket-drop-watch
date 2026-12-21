@@ -6,8 +6,8 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#070a12",
-  "theme_color": "#070a12",
+  "background_color": "#0b0716",
+  "theme_color": "#0b0716",
   "categories": [
     "entertainment",
     "music",
@@ -32,5 +32,6 @@
       "type": "image/png",
       "purpose": "maskable"
     }
-  ]
+  ],
+  "id": "./"
 }
