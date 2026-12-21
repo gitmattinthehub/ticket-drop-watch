@@ -31,3 +31,11 @@ In **Settings → Secrets and variables → Actions**, you can optionally add:
 - `SEATGEEK_CLIENT_ID` — SeatGeek Platform API client ID
 
 *(Vivid Seats has no open unauthenticated public API; outbound search links are pre-wired.)*
+
+## Disclaimer & Notice
+
+Ticket Drop Watch is a personal, non-commercial informational tool. It is provided "as is", without warranties of any kind.
+
+It is not affiliated with or endorsed by Ticketmaster, SeatGeek, StubHub, Vivid Seats, AXS, or any venue, team, or artist. Ticket prices, fees, dates, and availability shown are estimates and may be inaccurate or outdated — always verify directly with the official seller before buying.
+
+Copyright (c) 2026 Matt Van Nort. All rights reserved.

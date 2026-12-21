@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b0716">
+<meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -548,6 +549,10 @@ dialog[open]{display:flex;flex-direction:column;animation:sheetUp .2s cubic-bezi
 .empty{text-align:center;padding:44px 16px;color:var(--dim)}
 .empty b{display:block;color:#fff;font-size:1.05rem;margin-bottom:4px}
 </style>
+<style>
+.site-footer{margin:22px 4px 0;padding:12px 0 8px;border-top:1px solid rgba(255,255,255,.07);text-align:center;font-size:.66rem;line-height:1.45;color:var(--dim);opacity:.62}
+.site-footer p{margin:0 0 3px}
+</style>
 </head>
 <body>
 
@@ -582,6 +587,12 @@ dialog[open]{display:flex;flex-direction:column;animation:sheetUp .2s cubic-bezi
   <div class="dock-row" id="quick-row"></div>
 </section>
 <main id="feed"></main>
+<footer class="site-footer">
+<p>Personal, non-commercial informational tool · Provided "as is" with no warranties.</p>
+<p>Not affiliated with or endorsed by Ticketmaster, SeatGeek, StubHub, Vivid Seats, AXS, venues, teams, or artists. Prices, fees, dates &amp; availability are estimates — verify with the official seller.</p>
+<p>© 2026 Matt Van Nort · All rights reserved.</p>
+</footer>
+<div class="site-footer-spacer" aria-hidden="true" style="height:calc(96px + env(safe-area-inset-bottom))"></div>
 <nav class="bottom-pill" aria-label="Quick actions">
   <button type="button" class="bp-btn" id="btn-qty"><span class="bp-ico">🎟️</span><span class="bp-lbl" id="lbl-qty">1 Ticket</span></button>
   <button type="button" class="bp-btn" id="btn-view"><span class="bp-ico" id="ico-view">▦</span><span class="bp-lbl" id="lbl-view">Grid</span></button>
