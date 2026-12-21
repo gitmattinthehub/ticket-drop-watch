@@ -1,533 +1,1733 @@
-<!doctype html>
-<html lang="en" data-theme="aurora" data-mode="dark">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Ticket Drop Watch — Concerts, Comedy, Celtics, Bruins &amp; Patriots</title>
-  <meta name="description" content="Customizable liquid-glass ticket tracker for local concerts (Providence, Mansfield, Foxborough, Boston), Celtics, Bruins, and 2027 Patriots drop watch." />
-  <meta name="theme-color" content="#070a12" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Ticket Watch" />
-  <link rel="manifest" href="./manifest.webmanifest" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
-  <link rel="icon" type="image/png" sizes="512x512" href="./icons/icon-512.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
-  <meta name="format-detection" content="telephone=no" />
-  <link rel="preload" href="./styles.css" as="style" />
-  <link rel="preload" href="./app.js" as="script" />
-  <link rel="preload" href="./data/events.json" as="fetch" crossorigin="anonymous" />
-  <link rel="stylesheet" href="./styles.css" />
-  <style>html,body{background:#070a12;color:#f4f7ff}</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0716">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Show & Game Ticket Watch</title>
+<meta name="application-name" content="Ticket Watch">
+<meta name="apple-mobile-web-app-title" content="Ticket Watch">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ec4899'/%3E%3Cstop offset='50%25' stop-color='%238b5cf6'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='%230b0716'/%3E%3Crect x='10' y='10' width='108' height='108' rx='22' fill='%231a102b' stroke='url(%23g)' stroke-width='6'/%3E%3Cpath d='M30 44h68v14a8 8 0 0 0 0 16v14H30V74a8 8 0 0 0 0-16V44z' fill='url(%23g)' fill-opacity='.28' stroke='%23f472b6' stroke-width='4' stroke-linejoin='round'/%3E%3Ccircle cx='78' cy='66' r='8' fill='%23fbbf24'/%3E%3C/svg%3E">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0b0716;
+  --bg-2:#170e29;
+  --card:rgba(26,16,46,.88);
+  --card-border:rgba(255,255,255,.13);
+  --text:#fdf4ff;
+  --dim:#c0b2d6;
+  --accent:#ec4899;
+  --accent-2:#8b5cf6;
+  --accent-3:#06b6d4;
+  --accent-soft:rgba(236,72,153,.22);
+  --glow-main:rgba(236,72,153,.42);
+  --gold:#fbbf24;
+  --gold-soft:rgba(251,191,36,.20);
+  --green:#34d399;
+  --green-soft:rgba(52,211,153,.20);
+  --red:#fb7185;
+  --red-soft:rgba(251,113,133,.22);
+  --mesh-a:rgba(236,72,153,.28);
+  --mesh-b:rgba(139,92,246,.28);
+  --mesh-c:rgba(6,182,212,.20);
+}
+[data-theme="electric"]{
+  --bg:#060c1c;--bg-2:#0e1936;--card:rgba(17,29,58,.88);
+  --accent:#38bdf8;--accent-2:#818cf8;--accent-3:#ec4899;--accent-soft:rgba(56,189,248,.22);--glow-main:rgba(56,189,248,.45);
+  --mesh-a:rgba(56,189,248,.28);--mesh-b:rgba(168,85,247,.24);--mesh-c:rgba(236,72,153,.18);
+}
+[data-theme="crimson"]{
+  --bg:#15060b;--bg-2:#250c15;--card:rgba(42,14,24,.90);
+  --accent:#f43f5e;--accent-2:#f97316;--accent-3:#fbbf24;--accent-soft:rgba(244,63,94,.24);--glow-main:rgba(244,63,94,.48);
+  --mesh-a:rgba(244,63,94,.30);--mesh-b:rgba(249,115,22,.22);--mesh-c:rgba(168,85,247,.16);
+}
+[data-theme="emerald"]{
+  --bg:#05130f;--bg-2:#0c231c;--card:rgba(14,39,32,.88);
+  --accent:#10b981;--accent-2:#06b6d4;--accent-3:#fbbf24;--accent-soft:rgba(16,185,129,.22);--glow-main:rgba(16,185,129,.45);
+  --mesh-a:rgba(16,185,129,.28);--mesh-b:rgba(6,182,212,.24);--mesh-c:rgba(251,191,36,.15);
+}
+[data-theme="sunset"]{
+  --bg:#140914;--bg-2:#241124;--card:rgba(40,18,40,.88);
+  --accent:#fb7185;--accent-2:#f97316;--accent-3:#fbbf24;--accent-soft:rgba(251,113,133,.24);--glow-main:rgba(249,115,22,.46);
+  --mesh-a:rgba(251,113,133,.30);--mesh-b:rgba(249,115,22,.26);--mesh-c:rgba(168,85,247,.20);
+}
+[data-theme="acid"]{
+  --bg:#071108;--bg-2:#102112;--card:rgba(18,36,20,.90);
+  --accent:#a3e635;--accent-2:#22d3ee;--accent-3:#facc15;--accent-soft:rgba(163,230,53,.22);--glow-main:rgba(163,230,53,.45);
+  --mesh-a:rgba(163,230,53,.24);--mesh-b:rgba(34,211,238,.22);--mesh-c:rgba(16,185,129,.18);
+}
+[data-theme="gold"]{
+  --bg:#120e07;--bg-2:#21190c;--card:rgba(38,29,14,.90);
+  --accent:#fbbf24;--accent-2:#f59e0b;--accent-3:#fb7185;--accent-soft:rgba(251,191,36,.24);--glow-main:rgba(251,191,36,.46);
+  --mesh-a:rgba(251,191,36,.28);--mesh-b:rgba(245,158,11,.22);--mesh-c:rgba(244,63,94,.16);
+}
+[data-theme="arctic"]{
+  --bg:#071019;--bg-2:#0f1f2e;--card:rgba(16,34,52,.88);
+  --accent:#67e8f9;--accent-2:#818cf8;--accent-3:#f472b6;--accent-soft:rgba(103,232,249,.22);--glow-main:rgba(103,232,249,.45);
+  --mesh-a:rgba(103,232,249,.28);--mesh-b:rgba(129,140,248,.24);--mesh-c:rgba(244,114,182,.16);
+}
+
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{
+  background:
+    radial-gradient(85% 45% at 0% 0%,var(--mesh-a),transparent 60%),
+    radial-gradient(80% 45% at 100% 5%,var(--mesh-b),transparent 60%),
+    radial-gradient(75% 50% at 50% 100%,var(--mesh-c),transparent 65%),
+    var(--bg);
+  background-attachment:fixed;
+  color:var(--text);
+  font:15px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;
+  max-width:1320px;
+  margin:0 auto;
+  padding:0 14px 116px;
+  -webkit-font-smoothing:antialiased;
+}
+
+button,input,select{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.hbtn,.tab,.chip,.pbox,.v-row,.btn-full,.btn-ghost,.star-btn,.mini-link,.sec-act,.link-btn{
+  transition:transform .16s cubic-bezier(.34,1.56,.64,1), box-shadow .18s ease, background .16s ease, border-color .16s ease, filter .16s ease;
+}
+.hbtn:active,.tab:active,.chip:active,.pbox:active,.v-row:active,.btn-full:active,.btn-ghost:active,.star-btn:active,.mini-link:active,.sec-act:active,.link-btn:active{
+  transform:scale(.93) translateY(1px);
+  filter:brightness(1.12);
+}
+
+header{
+  position:sticky;top:0;z-index:20;
+  background:linear-gradient(180deg,var(--bg) 88%,transparent);
+  padding:calc(10px + env(safe-area-inset-top)) 0 6px;
+}
+.head-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-align:left;min-width:0}
+.brand-badge{
+  width:38px;height:38px;border-radius:13px;flex:none;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2),var(--accent-3));
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:1.2rem;
+  box-shadow:0 0 22px var(--glow-main), inset 0 1px 0 rgba(255,255,255,.45);
+}
+.brand h1{font-size:1.18rem;font-weight:900;letter-spacing:-.02em;line-height:1.1;background:linear-gradient(90deg,#fff 10%,var(--accent) 55%,var(--accent-3) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px var(--accent-soft))}
+.brand small{display:block;font-size:.72rem;color:var(--dim);font-weight:650}
+
+.head-actions{display:flex;align-items:center;gap:6px;flex:none}
+.hbtn{
+  height:36px;padding:0 11px;border-radius:12px;
+  display:inline-flex;align-items:center;gap:4px;
+  background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.05));
+  border:1px solid rgba(255,255,255,.15);
+  box-shadow:0 4px 12px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.22);
+  font-size:.8rem;font-weight:800;color:#fff;
+}
+.hbtn:hover{border-color:rgba(255,255,255,.32);box-shadow:0 0 16px var(--accent-soft), inset 0 1px 0 rgba(255,255,255,.3)}
+.hbtn.gold{background:linear-gradient(180deg,rgba(251,191,36,.32),rgba(251,191,36,.16));border-color:rgba(251,191,36,.7);color:var(--gold);box-shadow:0 0 18px rgba(251,191,36,.32)}
+.hbtn.pri{
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  border:1px solid rgba(255,255,255,.25);
+  box-shadow:0 4px 18px var(--glow-main), inset 0 1px 0 rgba(255,255,255,.4);
+}
+.hbtn.sq{width:36px;padding:0;justify-content:center;font-size:1.05rem}
+
+.head-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.search-wrap{position:relative;flex:1 1 220px}
+#search{
+  width:100%;height:38px;padding:0 34px 0 36px;border-radius:13px;
+  background:rgba(255,255,255,.08);border:1px solid var(--card-border);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+  font-size:.88rem;color:#fff;cursor:text;
+}
+#search:focus{border-color:var(--accent);box-shadow:0 0 18px var(--accent-soft)}
+#search::placeholder{color:var(--dim)}
+.search-ico{position:absolute;left:11px;top:50%;transform:translateY(-50%);font-size:.9rem;opacity:.8;pointer-events:none}
+.search-clear{
+  position:absolute;right:5px;top:50%;transform:translateY(-50%);
+  width:26px;height:26px;border-radius:50%;color:var(--dim);font-size:.82rem;
+  display:none;align-items:center;justify-content:center;
+}
+.search-clear.show{display:inline-flex}
+
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0 4px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  flex:none;padding:7px 13px;border-radius:12px;font-size:.8rem;font-weight:800;
+  color:#ede9fe;background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.05));
+  border:1px solid rgba(255,255,255,.11);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16);
+  display:inline-flex;align-items:center;gap:5px;
+}
+.tab.on{
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  color:#fff;border-color:rgba(255,255,255,.3);
+  box-shadow:0 0 20px var(--glow-main), inset 0 1px 0 rgba(255,255,255,.4);
+}
+.tab .cnt{font-size:.68rem;opacity:.9;background:rgba(0,0,0,.26);padding:1px 6px;border-radius:999px}
+
+.dock{
+  margin:2px 0 12px;padding:8px 10px;border-radius:16px;
+  background:linear-gradient(135deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--card-border);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+  display:flex;flex-direction:column;gap:6px;
+}
+.dock-row{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none}
+.dock-row::-webkit-scrollbar{display:none}
+.dock-lbl{flex:none;font-size:.64rem;font-weight:850;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin-right:2px}
+.chip{
+  flex:none;padding:5px 11px;border-radius:999px;font-size:.74rem;font-weight:750;
+  color:#ede9fe;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.11);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14);
+}
+.chip.on{background:var(--accent-soft);border-color:var(--accent);color:#fff;box-shadow:0 0 14px var(--glow-main)}
+.chip.gold.on{background:var(--gold-soft);border-color:var(--gold);color:var(--gold);box-shadow:0 0 14px rgba(251,191,36,.35)}
+.chip.green.on{background:var(--green-soft);border-color:var(--green);color:var(--green);box-shadow:0 0 14px rgba(52,211,153,.35)}
+.chip.cyan.on{background:rgba(6,182,212,.22);border-color:#22d3ee;color:#67e8f9;box-shadow:0 0 14px rgba(6,182,212,.38)}
+.chip.reset{background:var(--red-soft);border-color:rgba(251,113,133,.5);color:var(--red)}
+
+.banner{
+  margin:0 0 12px;padding:11px 14px;border-radius:16px;
+  background:linear-gradient(120deg,var(--accent-soft),rgba(25,16,43,.94));
+  border:1px solid var(--accent);box-shadow:0 0 22px var(--accent-soft);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.banner b{font-size:.9rem;display:block}
+.banner small{font-size:.75rem;color:var(--dim)}
+.banner-btns{display:flex;gap:6px;flex:none}
+.btn-sm{padding:6px 12px;border-radius:999px;font-size:.76rem;font-weight:800}
+.btn-sm.pri{background:var(--accent);color:#fff;box-shadow:0 0 12px var(--glow-main)}
+.btn-sm.sec{background:rgba(255,255,255,.1);color:#fff}
+
+.sec-head{
+  display:flex;align-items:center;justify-content:space-between;
+  margin:12px 2px 9px;font-size:.76rem;font-weight:850;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--dim);
+}
+.sec-act{
+  font-size:.75rem;font-weight:800;color:#fff;text-transform:none;letter-spacing:0;
+  padding:5px 13px;border-radius:999px;background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  box-shadow:0 0 16px var(--glow-main), inset 0 1px 0 rgba(255,255,255,.35);
+}
+
+.grid{display:grid;grid-template-columns:1fr;gap:13px}
+@media (min-width:680px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
+@media (min-width:1040px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+body.compact .grid{grid-template-columns:1fr;gap:9px}
+@media (min-width:920px){body.compact .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}}
+
+.card{
+  position:relative;overflow:hidden;
+  background:linear-gradient(165deg,color-mix(in srgb,var(--g1,var(--accent)) 14%,var(--card)) 0%,var(--card) 48%,rgba(11,7,22,.94) 100%);
+  border:1px solid color-mix(in srgb,var(--g1,#ec4899) 34%,rgba(255,255,255,.12));
+  border-radius:20px;
+  box-shadow:0 10px 28px rgba(0,0,0,.46), 0 0 22px color-mix(in srgb,var(--g1,#ec4899) 18%,transparent);
+  transition:transform .2s cubic-bezier(.34,1.56,.64,1), box-shadow .2s ease, border-color .2s ease;
+  cursor:pointer;display:flex;flex-direction:column;
+}
+.card:hover{
+  transform:translateY(-3px);
+  border-color:color-mix(in srgb,var(--g1,#ec4899) 70%,#fff);
+  box-shadow:0 16px 36px rgba(0,0,0,.55), 0 0 32px color-mix(in srgb,var(--g1,#ec4899) 34%,transparent);
+}
+.card:active{transform:scale(.98)}
+.card.going{border-color:rgba(52,211,153,.7);box-shadow:0 10px 28px rgba(0,0,0,.48),0 0 28px rgba(52,211,153,.28)}
+.card.target-hit{border-color:rgba(251,191,36,.75);box-shadow:0 10px 28px rgba(0,0,0,.48),0 0 28px rgba(251,191,36,.28)}
+
+.c-hero{
+  position:relative;height:148px;overflow:hidden;flex:none;
+  background:linear-gradient(135deg,var(--g1,#ec4899),var(--g2,#4c1d95));
+}
+.c-hero img.hero-bg{
+  width:100%;height:100%;object-fit:cover;object-position:center 22%;display:block;
+  filter:brightness(.86) saturate(1.18) contrast(1.04);
+  transition:transform .4s ease, opacity .25s ease;
+}
+.card:hover .c-hero img.hero-bg{transform:scale(1.05)}
+.c-hero::after{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(11,7,22,.18) 0%,rgba(11,7,22,.10) 36%,rgba(16,10,30,.62) 72%,rgba(22,14,38,.98) 100%);
+}
+/* Sports Matchup Logo Faceoff Overlay */
+.vs-overlay{
+  position:absolute;inset:0;z-index:1;
+  display:flex;align-items:center;justify-content:center;gap:14px;
+  padding-bottom:24px;pointer-events:none;
+}
+.vs-overlay img{
+  width:58px;height:58px;object-fit:contain;
+  filter:drop-shadow(0 6px 14px rgba(0,0,0,.78));
+}
+.vs-overlay .vs-at{
+  font-size:.78rem;font-weight:950;letter-spacing:.08em;color:#fff;
+  background:rgba(11,7,22,.72);border:1px solid rgba(255,255,255,.26);
+  padding:3px 8px;border-radius:999px;backdrop-filter:blur(6px);
+}
+body.compact .vs-overlay{gap:4px;padding:0}
+body.compact .vs-overlay img{width:26px;height:26px}
+body.compact .vs-overlay .vs-at{display:none}
+.c-hero-top{position:absolute;top:8px;left:9px;right:9px;z-index:2;display:flex;align-items:flex-start;justify-content:space-between;gap:6px}
+.date-pill{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-width:44px;padding:3px 7px;border-radius:10px;
+  background:rgba(11,7,22,.82);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.22);line-height:1.05;
+}
+.date-pill span{font-size:.58rem;font-weight:850;text-transform:uppercase;color:var(--g1,#f472b6);letter-spacing:.06em}
+.date-pill b{font-size:1rem;font-weight:900;color:#fff}
+
+.hero-right{display:flex;align-items:center;gap:5px}
+.genre-badge{
+  padding:3px 9px;border-radius:999px;font-size:.64rem;font-weight:850;
+  letter-spacing:.04em;text-transform:uppercase;color:#fff;
+  background:var(--g1,#ec4899);
+  box-shadow:0 0 14px color-mix(in srgb,var(--g1,#ec4899) 70%,transparent), inset 0 1px 0 rgba(255,255,255,.35);
+}
+.star-btn{
+  width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+  font-size:1.1rem;color:#fff;background:rgba(11,7,22,.72);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.24);
+}
+.star-btn.on{color:var(--gold);border-color:rgba(251,191,36,.75);background:rgba(251,191,36,.24);box-shadow:0 0 14px rgba(251,191,36,.45)}
+
+.c-hero-bot{position:absolute;left:10px;right:10px;bottom:6px;z-index:2}
+.c-title{font-size:1.06rem;font-weight:900;letter-spacing:-.015em;line-height:1.15;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.85);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c-subrow{display:flex;align-items:center;gap:5px;margin-top:3px;font-size:.73rem;color:#f3e8ff;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c-vlink{padding:1px 7px;border-radius:999px;background:rgba(255,255,255,.16);backdrop-filter:blur(6px);color:#fff;font-weight:750;font-size:.69rem;flex:none}
+.dist-tag{font-size:.66rem;color:#a5f3fc;font-weight:800;flex:none}
+
+.c-body{padding:9px 11px 11px;display:flex;flex-direction:column;flex:1}
+
+.opener-strip{
+  display:flex;align-items:baseline;gap:6px;
+  margin-bottom:8px;padding:5px 9px;border-radius:10px;
+  background:rgba(255,255,255,.06);border-left:3px solid var(--g1,#ec4899);
+  font-size:.74rem;color:#f3e8ff;line-height:1.28;
+}
+.opener-strip b{color:var(--g1,#f472b6);font-weight:850;text-transform:uppercase;font-size:.62rem;letter-spacing:.05em;flex:none}
+.opener-strip span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+.c-badges{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+.c-badges:empty{display:none}
+.pill{font-size:.66rem;font-weight:800;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.09);color:#ede9fe}
+.pill.drop{background:var(--red-soft);color:#fda4af;border:1px solid rgba(251,113,133,.5);box-shadow:0 0 10px rgba(251,113,133,.25)}
+.pill.hit{background:var(--gold-soft);color:var(--gold);border:1px solid rgba(251,191,36,.55);box-shadow:0 0 10px rgba(251,191,36,.28)}
+.pill.going{background:var(--green-soft);color:var(--green);border:1px solid rgba(52,211,153,.55);box-shadow:0 0 10px rgba(52,211,153,.28)}
+.pill.code{background:rgba(56,189,248,.22);color:#7dd3fc;border:1px solid rgba(56,189,248,.55);box-shadow:0 0 10px rgba(56,189,248,.25)}
+.pill.wx{background:rgba(6,182,212,.18);color:#a5f3fc}
+.pill.trip{background:rgba(168,85,247,.24);color:#e9d5ff;border:1px solid rgba(168,85,247,.5)}
+
+.price-bar{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:auto}
+.pbox{
+  padding:8px 10px;border-radius:13px;text-align:left;text-decoration:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(0,0,0,.38));
+  border:1px solid rgba(255,255,255,.12);color:#fff;
+  box-shadow:0 4px 12px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.16);
+}
+.pbox:hover{border-color:rgba(255,255,255,.32);transform:translateY(-1px)}
+.pbox.best{
+  background:linear-gradient(160deg,rgba(16,185,129,.26),rgba(6,78,59,.45));
+  border-color:rgba(52,211,153,.65);
+  box-shadow:0 4px 16px rgba(16,185,129,.28), inset 0 1px 0 rgba(255,255,255,.28);
+}
+.pbox.hot{border-color:rgba(251,113,133,.48);background:linear-gradient(160deg,rgba(244,63,94,.2),rgba(0,0,0,.35))}
+.pbox small{display:flex;justify-content:space-between;font-size:.61rem;font-weight:850;letter-spacing:.04em;text-transform:uppercase;color:var(--dim)}
+.pbox .pval{display:flex;align-items:baseline;justify-content:space-between;gap:5px;margin-top:2px}
+.pbox b{font-size:1.22rem;font-weight:900;font-variant-numeric:tabular-nums;color:#fff}
+.pbox.best b{color:var(--green);text-shadow:0 0 12px rgba(52,211,153,.45)}
+.pbox .pdelta{font-size:.66rem;font-weight:800;color:var(--dim)}
+.pbox.best .pdelta{color:var(--green)}
+.pbox.hot .pdelta{color:#fda4af}
+
+.drop-strip{
+  margin-top:8px;padding:6px 9px;border-radius:11px;
+  background:linear-gradient(90deg,rgba(244,63,94,.26),rgba(168,85,247,.22));
+  border:1px solid rgba(244,63,94,.48);box-shadow:0 0 14px rgba(244,63,94,.22);
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  font-size:.73rem;font-weight:750;color:#fecdd3;
+}
+.drop-cd{font-variant-numeric:tabular-nums;color:#fff;font-weight:900}
+
+.wallet-strip{
+  margin-top:8px;padding:7px 9px;border-radius:11px;
+  background:rgba(52,211,153,.14);border:1px solid rgba(52,211,153,.45);
+  display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.74rem;
+}
+.wallet-seat{color:var(--green);font-weight:800}
+.wallet-acts{display:flex;gap:5px}
+.mini-link{padding:3px 9px;border-radius:999px;font-size:.7rem;font-weight:800;background:rgba(255,255,255,.15);color:#fff;text-decoration:none}
+
+
+/* Centered Floating Bottom Pill (Right-Thumb Ergonomics + Clear Labels) */
+.bottom-pill{
+  position:fixed;
+  left:50%;
+  bottom:calc(14px + env(safe-area-inset-bottom));
+  transform:translateX(-50%);
+  z-index:35;
+  display:flex;
+  align-items:center;
+  gap:4px;
+  padding:6px 8px;
+  border-radius:999px;
+  background:linear-gradient(135deg,rgba(28,16,52,.92),rgba(14,9,28,.92));
+  backdrop-filter:blur(18px) saturate(180%);
+  -webkit-backdrop-filter:blur(18px) saturate(180%);
+  border:1px solid rgba(255,255,255,.18);
+  box-shadow:0 14px 36px rgba(0,0,0,.72), 0 0 28px var(--accent-soft), inset 0 1px 0 rgba(255,255,255,.22);
+  max-width:calc(100vw - 20px);
+}
+.bp-btn{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:2px;
+  min-width:56px;
+  padding:6px 10px;
+  border-radius:999px;
+  color:#e9d5ff;
+  transition:transform .16s cubic-bezier(.34,1.56,.64,1), background .16s ease, box-shadow .16s ease, color .16s ease;
+}
+.bp-btn:active{transform:scale(.91) translateY(1px)}
+.bp-btn .bp-ico{font-size:1.08rem;line-height:1}
+.bp-btn .bp-lbl{font-size:.62rem;font-weight:800;letter-spacing:.02em;white-space:nowrap}
+.bp-btn.on{
+  background:var(--gold-soft);
+  color:var(--gold);
+  box-shadow:0 0 14px rgba(251,191,36,.32), inset 0 0 0 1px rgba(251,191,36,.5);
+}
+.bp-btn.pri{
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  color:#fff;
+  box-shadow:0 0 18px var(--glow-main), inset 0 1px 0 rgba(255,255,255,.35);
+}
+#toast{bottom:calc(86px + env(safe-area-inset-bottom))}
+
+/* Compact List Mode */
+body.compact .card{flex-direction:row;align-items:center;padding:9px 10px;gap:11px;border-radius:16px}
+body.compact .c-hero{width:72px;height:72px;border-radius:12px;flex:none}
+body.compact .c-hero::after,body.compact .c-hero-bot,body.compact .hero-right{display:none}
+body.compact .c-hero-top{top:4px;left:4px;right:auto}
+body.compact .date-pill{min-width:36px;padding:2px 5px;border-radius:8px}
+body.compact .date-pill span{font-size:.52rem}
+body.compact .date-pill b{font-size:.86rem}
+body.compact .c-body{padding:0;min-width:0;flex:1;display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
+body.compact .cmp-meta{display:block;min-width:0}
+body.compact .cmp-title{font-size:.96rem;font-weight:900;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.compact .cmp-sub{font-size:.74rem;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+body.compact .cmp-op{font-size:.7rem;color:var(--g1,#f472b6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;font-weight:700}
+body.compact .opener-strip,body.compact .c-badges,body.compact .drop-strip,body.compact .wallet-strip{display:none}
+body.compact .price-bar{grid-template-columns:1fr;margin-top:0;min-width:112px}
+body.compact .pbox:nth-child(2){display:none}
+body.compact .pbox{padding:6px 9px}
+body.compact .pbox b{font-size:1.12rem}
+.cmp-meta{display:none}
+
+dialog{
+  margin:auto auto 0;width:min(100vw,620px);max-height:92dvh;border:0;
+  border-radius:26px 26px 0 0;padding:0;color:var(--text);
+  background:linear-gradient(170deg,var(--bg-2),var(--bg));
+  border-top:1px solid rgba(255,255,255,.22);
+  box-shadow:0 -20px 60px rgba(0,0,0,.8), 0 0 40px var(--accent-soft);overflow:hidden;
+}
+dialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(6px)}
+dialog[open]{display:flex;flex-direction:column;animation:sheetUp .2s cubic-bezier(.2,.8,.2,1)}
+@keyframes sheetUp{from{transform:translateY(36px);opacity:0}to{transform:none;opacity:1}}
+@media (min-width:640px){dialog{margin:auto;border-radius:26px;border:1px solid rgba(255,255,255,.18)}}
+
+.sh-hero{position:relative;height:178px;flex:none;overflow:hidden;background:linear-gradient(135deg,var(--g1,#ec4899),var(--g2,#4c1d95))}
+.sh-hero img.hero-bg{width:100%;height:100%;object-fit:cover;object-position:center 22%;filter:brightness(.82) saturate(1.18)}
+.sh-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,7,22,.18),rgba(11,7,22,.96))}
+.sh-close{
+  position:absolute;top:12px;right:12px;z-index:3;
+  width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);
+  border:1px solid rgba(255,255,255,.26);display:inline-flex;align-items:center;justify-content:center;font-weight:800;color:#fff;
+}
+.sh-hero-txt{position:absolute;left:16px;right:16px;bottom:12px;z-index:2}
+.sh-hero-txt h2{font-size:1.24rem;font-weight:900;line-height:1.15;color:#fff}
+.sh-hero-txt p{font-size:.82rem;color:#f3e8ff;margin-top:3px;font-weight:600}
+
+.sh-head{padding:15px 16px 12px;border-bottom:1px solid rgba(255,255,255,.08);display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.sh-head h2{font-size:1.18rem;font-weight:900}
+.sh-head p{font-size:.8rem;color:var(--dim);margin-top:2px}
+.sh-head .sh-close{position:static}
+.sh-body{padding:14px 16px 26px;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
+
+.box{background:rgba(255,255,255,.05);border:1px solid var(--card-border);border-radius:18px;padding:12px}
+.box.going-box{border-color:rgba(52,211,153,.5);background:linear-gradient(160deg,rgba(52,211,153,.15),rgba(15,23,42,.5))}
+.box-h{font-size:.7rem;font-weight:850;letter-spacing:.07em;text-transform:uppercase;color:var(--dim);margin-bottom:9px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.link-btn{font-size:.73rem;font-weight:800;color:#fff;text-transform:none;letter-spacing:0;padding:3px 10px;border-radius:999px;background:var(--accent-soft);border:1px solid var(--accent);box-shadow:0 0 12px var(--accent-soft)}
+
+.v-list{display:flex;flex-direction:column;gap:7px}
+.v-row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 12px;border-radius:14px;text-decoration:none;color:#fff;
+  background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(0,0,0,.32));
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 4px 12px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.14);
+}
+.v-row:hover{border-color:rgba(255,255,255,.32);transform:translateY(-1px)}
+.v-row.cheapest{
+  background:linear-gradient(90deg,rgba(16,185,129,.26),rgba(6,182,212,.16));
+  border-color:rgba(52,211,153,.65);
+  box-shadow:0 0 20px rgba(16,185,129,.26), inset 0 1px 0 rgba(255,255,255,.28);
+}
+.v-left{min-width:0}
+.v-name{font-size:.9rem;font-weight:850;display:flex;align-items:center;gap:6px}
+.v-tag{font-size:.62rem;font-weight:850;padding:1px 7px;border-radius:999px;background:var(--green);color:#041a12;text-transform:uppercase}
+.v-fee{font-size:.7rem;color:var(--dim);font-weight:600;margin-top:1px}
+.v-right{text-align:right;flex:none}
+.v-price{display:block;font-size:1.18rem;font-weight:900;font-variant-numeric:tabular-nums;line-height:1}
+.v-row.cheapest .v-price{color:var(--green);text-shadow:0 0 12px rgba(52,211,153,.4)}
+.v-go{display:block;font-size:.66rem;color:var(--accent);font-weight:800;margin-top:2px}
+
+.more-vendors-btn{width:100%;margin-top:8px;padding:8px;border-radius:11px;font-size:.76rem;font-weight:800;color:var(--dim);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09)}
+.more-vendors-wrap{margin-top:7px}
+.more-vendors-wrap[hidden]{display:none}
+.edit-drawer{margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.09)}
+.edit-drawer[hidden]{display:none}
+.code-bar{margin-top:9px;display:flex;gap:8px;align-items:center}
+.code-bar input{flex:1}
+
+.inline-form{display:flex;gap:8px;align-items:center}
+.inline-form input,.field input,.field select,.code-bar input{
+  width:100%;height:38px;padding:0 12px;border-radius:11px;
+  background:rgba(0,0,0,.38);border:1px solid rgba(255,255,255,.16);
+  color:#fff;font-size:.86rem;cursor:text;
+}
+.btn-full{
+  width:100%;padding:11px;border-radius:13px;font-weight:850;font-size:.9rem;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;
+  box-shadow:0 4px 18px var(--glow-main), inset 0 1px 0 rgba(255,255,255,.35);
+}
+.btn-row{display:flex;gap:7px;flex-wrap:wrap}
+.btn-row>*{flex:1;min-width:88px}
+.btn-ghost{
+  padding:9px 10px;border-radius:12px;font-weight:800;font-size:.78rem;
+  background:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,255,255,.05));
+  border:1px solid rgba(255,255,255,.15);color:#fff;
+  box-shadow:0 3px 10px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.18);
+  text-align:center;text-decoration:none;white-space:nowrap;
+}
+.btn-ghost.on{background:var(--green-soft);border-color:var(--green);color:var(--green);box-shadow:0 0 14px rgba(52,211,153,.3)}
+.btn-ghost.danger{background:var(--red-soft);border-color:rgba(251,113,133,.5);color:var(--red)}
+
+.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.field-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}
+.field label{display:block;font-size:.66rem;font-weight:800;color:var(--dim);margin-bottom:4px;text-transform:uppercase;letter-spacing:.04em}
+
+.fact-list{display:flex;flex-direction:column;gap:4px;font-size:.82rem;color:#f3e8ff}
+.fact-row{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px solid rgba(255,255,255,.07)}
+.fact-row:first-child{border-top:0}
+.fact-k{color:var(--dim);font-weight:750;flex:none}
+.fact-v{text-align:right;font-weight:700}
+.fact-v.warn{color:var(--gold)}
+
+.wallet-summary{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.wallet-summary b{font-size:1rem;color:var(--green);display:block}
+.wallet-summary small{font-size:.76rem;color:var(--dim)}
+
+.theme-row{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.theme-opt{padding:11px 8px;border-radius:13px;font-size:.8rem;font-weight:800;text-align:center;background:rgba(255,255,255,.06);border:1px solid var(--card-border)}
+.theme-opt.on{border-color:var(--accent);background:var(--accent-soft);color:#fff;box-shadow:0 0 16px var(--glow-main)}
+
+#toast{
+  position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));
+  transform:translate(-50%,16px);opacity:0;pointer-events:none;z-index:50;
+  padding:10px 18px;border-radius:999px;font-size:.84rem;font-weight:800;
+  background:#fff;color:#0b0716;box-shadow:0 10px 30px rgba(0,0,0,.6), 0 0 22px var(--glow-main);
+  transition:opacity .18s,transform .18s;white-space:nowrap;
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+.empty{text-align:center;padding:44px 16px;color:var(--dim)}
+.empty b{display:block;color:#fff;font-size:1.05rem;margin-bottom:4px}
+</style>
 </head>
 <body>
-  <!-- v2.9 Liquid Glass Splash Screen -->
-  <div id="appSplash" class="app-splash" role="status" aria-label="Loading Ticket Drop Watch">
-    <div class="splash-glow" aria-hidden="true"></div>
-    <div class="splash-card">
-      <div class="splash-ring-wrap" aria-hidden="true">
-        <div class="splash-ring"></div>
-        <div class="splash-emblem">
-          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" />
-            <path d="M13 5v2" /><path d="M13 17v2" /><path d="M13 11v2" />
-          </svg>
-        </div>
-      </div>
-      <div class="splash-wordmark">Ticket Drop Watch</div>
-      <div class="splash-tagline"><span class="splash-dot"></span><span id="splashStatusText">Ready in a snap…</span></div>
+
+<header id="hdr">
+  <div class="head-top">
+    <button type="button" class="brand" id="btn-home" title="Reset all filters">
+      <span class="brand-badge">🤘</span>
+      <span>
+        <h1>Show & Game Watch</h1>
+        <small id="sub-status">PVD · Boston · CT · NYC · Philly (≤300 mi)</small>
+      </span>
+    </button>
+    <div class="head-actions">
+      <button type="button" class="hbtn" id="btn-add" title="Add a custom show, comedy, or game">＋ Add</button>
+      <button type="button" class="hbtn pri" data-share-now title="Share your starred list">📤 Share</button>
     </div>
   </div>
 
-  <div class="ambient-mesh" aria-hidden="true"></div>
-
-  <div id="ptrBanner" class="ptr-banner" aria-hidden="true">
-    <div class="ptr-pill glass">
-      <svg id="ptrRing" class="ptr-ring" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
-        <circle cx="12" cy="12" r="9" opacity="0.22" />
-        <circle id="ptrRingArc" cx="12" cy="12" r="9" stroke-dasharray="56.55" stroke-dashoffset="56.55" transform="rotate(-90 12 12)" />
-      </svg>
-      <span id="ptrText">Pull to refresh</span>
+  <div class="head-controls">
+    <div class="search-wrap">
+      <span class="search-ico">🔍</span>
+      <input type="search" id="search" placeholder="Search band, comedian, opener, team, or venue…" aria-label="Search events">
+      <button type="button" class="search-clear" id="search-clear" aria-label="Clear search">✕</button>
     </div>
+    <nav class="tabs" id="tabs" aria-label="Categories"></nav>
   </div>
+</header>
 
-    <div id="iosInstallBanner" class="ios-install-banner" hidden>
-    <span>📲 <strong>Install on iPhone:</strong> tap Share → <em>Add to Home Screen</em></span>
-    <button id="dismissIosInstallBtn" type="button" class="btn btn-ghost" style="padding:0.2rem 0.5rem;font-size:0.72rem;">Got it</button>
-  </div>
-    <button id="swUpdateBanner" type="button" class="sw-update-banner" hidden>
-    ✨ Update ready · Tap to refresh
-  </button>
-  <header class="site-header">
-    <div id="progressHairline" class="progress-hairline"></div>
-    <div class="header-inner">
-      <div class="brand">
-        <div class="brand-mark" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" />
-            <path d="M13 5v2" /><path d="M13 17v2" /><path d="M13 11v2" />
-          </svg>
-        </div>
-        <div class="brand-text">
-          <h1 class="brand-title">Ticket Drop Watch</h1>
-          <p id="lastUpdatedLabel" class="brand-sub tabular">Concerts · Comedy · Celtics · Bruins · National</p>
+<div id="import-banner"></div>
+<section class="dock" aria-label="Venues and quick filters">
+  <div class="dock-row" id="venue-row"></div>
+  <div class="dock-row" id="quick-row"></div>
+</section>
+<main id="feed"></main>
+<nav class="bottom-pill" aria-label="Quick actions">
+  <button type="button" class="bp-btn" id="btn-qty"><span class="bp-ico">🎟️</span><span class="bp-lbl" id="lbl-qty">1 Ticket</span></button>
+  <button type="button" class="bp-btn" id="btn-view"><span class="bp-ico" id="ico-view">▦</span><span class="bp-lbl" id="lbl-view">Grid</span></button>
+  <button type="button" class="bp-btn" id="btn-lucky"><span class="bp-ico">🎲</span><span class="bp-lbl">Pick 1</span></button>
+  <button type="button" class="bp-btn pri" id="btn-search-pill"><span class="bp-ico">🔍</span><span class="bp-lbl">Search</span></button>
+  <button type="button" class="bp-btn" id="btn-settings"><span class="bp-ico">🎨</span><span class="bp-lbl">Theme</span></button>
+</nav>
+<dialog id="sheet"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+
+const I = {
+  star:'★', starOff:'☆', ticket:'🎟️', fire:'🔥', cal:'📅', map:'🗺️',
+  car:'🅿️', bag:'🎒', clock:'⏰', check:'✓', bell:'🔔', share:'📤',
+  key:'🔑', traffic:'🚦', setlist:'🎸', eye:'👀', mic:'🎤', pin:'📍'
+};
+
+const IS_APPLE = /iPad|iPhone|iPod|Macintosh/i.test(navigator.userAgent);
+
+const GENRES = {
+  emo:    {label:'Emo & Theme', icon:'🖤', c1:'#ec4899', c2:'#6b21a8', img:'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=900&q=75'},
+  metal:  {label:'Metal',       icon:'🤘', c1:'#f43f5e', c2:'#7f1d1d', img:'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=900&q=75'},
+  punk:   {label:'Punk / HC',   icon:'⚡', c1:'#a855f7', c2:'#3b0764', img:'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=900&q=75'},
+  rock:   {label:'Rock / Alt',  icon:'🎸', c1:'#f97316', c2:'#7c2d12', img:'https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=900&q=75'},
+  comedy: {label:'Comedy',      icon:'🎤', c1:'#eab308', c2:'#713f12', img:'https://images.unsplash.com/photo-1585699324551-f6c309eedeca?auto=format&fit=crop&w=900&q=75'},
+  major:  {label:'Major / Stadium', icon:'🏟️', c1:'#06b6d4', c2:'#164e63', img:'https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?auto=format&fit=crop&w=900&q=75'},
+  sports: {label:'Sports',      icon:'🏈', c1:'#10b981', c2:'#064e3b', img:'https://images.unsplash.com/photo-1504450758481-7338eba7524a?auto=format&fit=crop&w=900&q=75'}
+};
+
+// ===== Venues out to 300 miles (distance in miles from Johnston, RI) =====
+const VENUES = {
+  alc:  {name:'Alchemy', short:'Alchemy (PVD)', city:'Providence, RI', mi:6, outdoor:false, lat:41.819, lon:-71.412, doors:'9 PM / varies', traffic:'+5–10m Chestnut St parking', bag:'Small purse / bag check', maps:'Alchemy 171 Chestnut St Providence RI', parking:'171 Chestnut St Providence RI', directUrl:'https://alchemyri.net/providence-downtown-alchemy-events', avfms:'Alchemy+Providence'},
+  fete: {name:'Fête Music Hall', short:'Fête (PVD)', city:'Providence, RI', mi:5, outdoor:false, lat:41.817, lon:-71.441, doors:'60m before', traffic:'+5–15m Olneyville / Dike St lot', bag:'Small bags checked at door', maps:'Fete Music Hall 103 Dike St Providence RI', parking:'Fete Music Hall Providence', directUrl:'https://www.fetemusic.com/', avfms:'Fete+Music+Hall'},
+  ppac: {name:'PPAC', short:'PPAC (PVD)', city:'Providence, RI', mi:7, outdoor:false, lat:41.821, lon:-71.413, doors:'60m before', traffic:'+10–15m downtown garage queue', bag:'Small bags inspected', maps:'Providence Performing Arts Center RI', parking:'PPAC Providence RI', directUrl:'https://www.ppacri.org/events', avfms:'Providence+Performing+Arts+Center'},
+  vets: {name:'The VETS', short:'The VETS (PVD)', city:'Providence, RI', mi:7, outdoor:false, lat:41.830, lon:-71.414, doors:'60m before', traffic:'+10m downtown / State House lot', bag:'Small bags inspected', maps:'The VETS 1 Avenue of the Arts Providence RI', parking:'1 Avenue of the Arts Providence RI', directUrl:'https://www.thevetsri.com/', avfms:'Veterans+Memorial+Auditorium+Providence'},
+  gil:  {name:'Gillette Stadium', short:'Gillette', city:'Foxborough, MA', mi:28, outdoor:true, lat:42.091, lon:-71.264, doors:'2h before', traffic:'+30–60m Route 1 (event-day only)', bag:'Clear bag 12"×6"×12" only', maps:'Gillette Stadium Foxborough MA', parking:'Gillette Stadium Foxborough', directUrl:'', avfms:'Gillette+Stadium'},
+  xfin: {name:'Xfinity Center', short:'Xfinity', city:'Mansfield, MA', mi:24, outdoor:true, lat:41.992, lon:-71.220, doors:'90m before', traffic:'+30–60m lot exit (Blue/Red faster)', bag:'Clear bag 12"×6"×12" (free lot)', maps:'Xfinity Center Mansfield MA', parking:'Xfinity Center Mansfield', directUrl:'https://www.livenation.com/', avfms:'Xfinity+Center'},
+  pal:  {name:'The Palladium', short:'Palladium', city:'Worcester, MA', mi:42, outdoor:false, lat:42.266, lon:-71.801, doors:'60m before', traffic:'+15–25m Main St / I-290 exit', bag:'Small bags inspected', maps:'The Palladium 261 Main St Worcester MA', parking:'The Palladium Worcester MA', directUrl:'https://thepalladium.net/', avfms:'The+Palladium+Worcester'},
+  moh:  {name:'Mohegan Sun Arena', short:'Mohegan Sun', city:'Uncasville, CT', mi:46, outdoor:false, lat:41.491, lon:-72.091, doors:'60m before', traffic:'+15–30m casino garage exit', bag:'Small clutch / clear bag (free parking)', maps:'Mohegan Sun Arena Uncasville CT', parking:'Mohegan Sun Uncasville CT', directUrl:'', avfms:'Mohegan+Sun+Arena'},
+  road: {name:'Roadrunner', short:'Roadrunner', city:'Boston, MA', mi:48, outdoor:false, lat:42.357, lon:-71.143, doors:'60m before', traffic:'+15–30m Brighton / Mass Pike', bag:'Small clutch / clear bag', maps:'Roadrunner 89 Guest St Boston MA', parking:'89 Guest St Boston MA', directUrl:'https://roadrunnerboston.com/', avfms:'Roadrunner+Boston'},
+  hob:  {name:'House of Blues', short:'HOB Boston', city:'Boston, MA', mi:49, outdoor:false, lat:42.347, lon:-71.095, doors:'60m before', traffic:'+20–35m Lansdowne / Kenmore', bag:'Clear bag or 6"×9" clutch', maps:'House of Blues 15 Lansdowne St Boston MA', parking:'Fenway Park Boston', directUrl:'https://www.houseofblues.com/boston', avfms:'House+of+Blues+Boston'},
+  mgm:  {name:'MGM Music Hall', short:'MGM Boston', city:'Boston, MA', mi:49, outdoor:false, lat:42.347, lon:-71.095, doors:'60m before', traffic:'+20–35m Kenmore / Brookline Ave', bag:'Clear bag or 6"×9" clutch', maps:'MGM Music Hall at Fenway Boston MA', parking:'Fenway Park Boston', directUrl:'https://www.livenation.com/', avfms:'MGM+Music+Hall+at+Fenway'},
+  para: {name:'Paradise Rock Club', short:'Paradise', city:'Boston, MA', mi:49, outdoor:false, lat:42.352, lon:-71.119, doors:'60m before', traffic:'+20–30m Comm Ave / Kenmore', bag:'Small bags only (strict)', maps:'Paradise Rock Club 967 Commonwealth Ave Boston MA', parking:'Paradise Rock Club Boston', directUrl:'https://crossroadspresents.com/pages/paradise-rock-club', avfms:'Paradise+Rock+Club'},
+  sonia:{name:'Middle East / Sonia', short:'Middle East', city:'Cambridge, MA', mi:50, outdoor:false, lat:42.364, lon:-71.101, doors:'60m before', traffic:'+15–25m Central Sq / Mass Ave', bag:'Small bags checked', maps:'Middle East Nightclub Cambridge MA', parking:'Central Square Cambridge MA', directUrl:'https://www.mideastoffers.com/', avfms:'Middle+East+Downstairs'},
+  td:   {name:'TD Garden', short:'TD Garden', city:'Boston, MA', mi:51, outdoor:false, lat:42.366, lon:-71.062, doors:'60m before', traffic:'+20–35m North Station / I-93', bag:'Max 6"×4"×1.5" clutch (strict)', maps:'TD Garden Boston MA', parking:'TD Garden Boston', directUrl:'', avfms:'TD+Garden'},
+  hfd:  {name:'The Meadows (Hartford)', short:'Hartford CT', mi:72, outdoor:true, lat:41.780, lon:-72.669, doors:'90m before', traffic:'+20–40m I-91 / Savitt Way lot', bag:'Clear bag 12"×6"×12"', maps:'Xfinity Theatre 61 Savitt Way Hartford CT', parking:'61 Savitt Way Hartford CT', directUrl:'', avfms:'Xfinity+Theatre+Hartford'},
+  met:  {name:'MetLife Stadium', short:'MetLife (NJ)', mi:182, outdoor:true, lat:40.813, lon:-74.074, doors:'2h before', traffic:'+45–75m NJ Turnpike / Meadowlands', bag:'Clear bag 12"×6"×12" only', maps:'MetLife Stadium East Rutherford NJ', parking:'MetLife Stadium East Rutherford NJ', directUrl:'', avfms:'MetLife+Stadium'},
+  lff:  {name:'Lincoln Financial Field', short:'Philly (LFF)', mi:274, outdoor:true, lat:39.901, lon:-75.167, doors:'2h before', traffic:'+30–55m I-95 / Sports Complex', bag:'Clear bag 12"×6"×12" only', maps:'Lincoln Financial Field Philadelphia PA', parking:'Lincoln Financial Field Philadelphia', directUrl:'', avfms:'Lincoln+Financial+Field'}
+};
+
+// ===== 35 Real 2027 Events: Local RI/MA + CT + NYC/NJ + Philly (out to 300 mi) =====
+let REMOTE_EVENTS = null;
+const DEFAULT_EVENTS = [
+  // Local RI / Providence
+  {id:'emo-night-alc-2027', title:'Emo Night Brooklyn (PVD)', cat:'emo', tag:'Emo Night', venue:'alc', date:'2027-01-01T21:00:00-05:00', price:25, aftermarket:36, source:'Alchemy Direct', opener:'18+ · Doors 9 PM · MCR, Paramore, FOB, Taking Back Sunday', img:'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=900&q=75', note:'Buy advance direct from Alchemy to beat higher door cover'},
+  {id:'pats-den-2027', title:'Broncos at Patriots (Week 17)', cat:'sports', tag:'NFL', venue:'gil', date:'2027-01-03T13:00:00-05:00', price:169, aftermarket:148, source:'TickPick', opener:'Home Finale · 100/200-level pairs · Gates 11 AM', img:'https://images.unsplash.com/photo-1566577739112-5180d4bf9390?auto=format&fit=crop&w=900&q=75', note:'Cold-weather game — resale drops sharpest 24–48h before kickoff'},
+  {id:'tesseract-para-2027', title:'TesseracT', cat:'metal', tag:'Prog Metal', venue:'para', date:'2027-01-08T19:00:00-05:00', price:38, aftermarket:54, source:'Paradise Direct', opener:'Entheos, Sunborn · Doors 6 PM', img:'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=900&q=75', note:'Stand center-left to avoid the infamous Paradise pillar'},
+  {id:'rebelmatic-alc-2027', title:'Rebelmatic', cat:'punk', tag:'Punk / HC', venue:'alc', date:'2027-01-09T20:00:00-05:00', price:18, aftermarket:24, source:'Alchemy Direct', opener:'The Prozacs, The McGunks', img:'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=900&q=75', note:'Cheap Saturday punk bill right in downtown Providence'},
+  {id:'celtics-hou-2027', title:'Rockets at Celtics', cat:'sports', tag:'NBA', venue:'td', date:'2027-01-11T19:30:00-05:00', price:118, aftermarket:107, source:'SeatGeek', opener:'TD Garden · Doors 6:30 PM · Tip 7:30 PM', img:'https://images.unsplash.com/photo-1504450758481-7338eba7524a?auto=format&fit=crop&w=900&q=75', note:'Monday night value — Loge corners dip right before tip'},
+  {id:'celtics-nyk-2027', title:'Knicks at Celtics', cat:'sports', tag:'NBA · ESPN', venue:'td', date:'2027-01-13T19:00:00-05:00', price:175, aftermarket:165, source:'SeatGeek', opener:'Rivalry Night on ESPN · Doors 6 PM', img:'https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=900&q=75', note:'High-demand rivalry game — compare TickPick $0 fee vs SeatGeek'},
+  {id:'annisokay-pal-2027', title:'Annisokay', cat:'metal', tag:'Post-HC / Metal', venue:'pal', date:'2027-01-14T19:00:00-05:00', price:26, aftermarket:38, source:'Palladium Direct', opener:'Palladium Upstairs · Support TBA', img:'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=900&q=75', note:'Intimate upstairs room at The Palladium in Worcester'},
+  {id:'messer-alc-2027', title:'Messer Chups', cat:'rock', tag:'Surf Punk', venue:'alc', date:'2027-01-15T20:00:00-05:00', price:22, aftermarket:30, source:'Alchemy Direct', opener:'GOONS!', img:'https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=900&q=75', note:'Horror-surf punk legends at Alchemy · Super fun Friday night'},
+  {id:'celtics-phi-2027', title:'76ers at Celtics (JB Return)', cat:'sports', tag:'NBA · Prime', venue:'td', date:'2027-01-21T19:30:00-05:00', price:340, aftermarket:325, source:'SeatGeek', opener:'Jaylen Brown returns to Boston · Prime Video', img:'https://images.unsplash.com/photo-1519861531473-9200262188bf?auto=format&fit=crop&w=900&q=75', note:'Biggest ticket of January — watch Gametime day-of for balcony drops'},
+  {id:'thursday-fete-2027', title:'Thursday', cat:'punk', tag:'Post-Hardcore', venue:'fete', date:'2027-01-23T19:30:00-05:00', price:39, aftermarket:62, source:'Fête Direct', opener:'Titus Andronicus · Doors 6:30 PM', img:'https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?auto=format&fit=crop&w=900&q=75', note:'730-cap room in Olneyville — sells out fast'},
+  {id:'gary-owen-vets-2027', title:'Gary Owen: No Hard Feelings', cat:'comedy', tag:'Stand-Up', venue:'vets', date:'2027-01-24T19:00:00-05:00', price:49, aftermarket:68, source:'The VETS Direct', opener:'Live Stand-Up Comedy · Doors 6 PM', img:'https://images.unsplash.com/photo-1585699324551-f6c309eedeca?auto=format&fit=crop&w=900&q=75', note:'Right in downtown Providence — easy parking'},
+  {id:'saving-abel-alc-2027', title:'Saving Abel', cat:'rock', tag:'Alt Rock', venue:'alc', date:'2027-01-24T17:00:00-05:00', price:32, aftermarket:48, source:'Alchemy Direct', opener:'Tantric, Flaw · Early Sunday 5 PM', img:'https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=900&q=75', note:'2000s rock triple-bill right in Providence'},
+  {id:'celtics-tor-2027', title:'Raptors at Celtics', cat:'sports', tag:'NBA', venue:'td', date:'2027-01-25T19:00:00-05:00', price:82, aftermarket:74, source:'SeatGeek', opener:'Cheapest Celtics home game of Jan · Doors 6 PM', img:'https://images.unsplash.com/photo-1504450758481-7338eba7524a?auto=format&fit=crop&w=900&q=75', note:'Great budget date-night Garden game under $75 ea'},
+  {id:'celtics-lal-2027', title:'Lakers at Celtics', cat:'sports', tag:'NBA · NBC', venue:'td', date:'2027-02-02T20:00:00-05:00', price:168, aftermarket:151, source:'SeatGeek', opener:'Classic Rivalry on NBC · Doors 7 PM', img:'https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=900&q=75', note:'Resale is currently below primary face — solid deal for Lakers'},
+  {id:'turnover-road-2027', title:'Turnover & Trapped Under Ice', cat:'punk', tag:'Hardcore / Alt', venue:'road', date:'2027-02-05T16:00:00-05:00', price:58, aftermarket:79, source:'AXS', opener:'Incendiary, Nothing, Gouge Away, Knumears (4 PM)', img:'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=900&q=75', note:'Stacked 6-band mini-fest at Roadrunner'},
+  {id:'caskets-pal-2027', title:'Caskets', cat:'emo', tag:'Post-Hardcore', venue:'pal', date:'2027-02-10T19:00:00-05:00', price:28, aftermarket:42, source:'Palladium Direct', opener:'Palladium Downstairs · Support TBA', img:'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=900&q=75', note:'UK post-hardcore / emo-metalcore in Worcester'},
+  {id:'trl-party-alc-2027', title:'The TRL Party: 2000s Throwback', cat:'emo', tag:'Theme Night', venue:'alc', date:'2027-02-12T21:00:00-05:00', price:20, aftermarket:25, source:'Alchemy Direct', opener:'18+ · Doors 9 PM · 2000s Pop-Punk, Rock & Hip-Hop', img:'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=900&q=75', note:'$20 advance vs $25 at the door'},
+  {id:'goldfinger-hob-2027', title:'Goldfinger', cat:'punk', tag:'Ska Punk', venue:'hob', date:'2027-02-13T17:00:00-05:00', price:45, aftermarket:64, source:'HOB Direct', opener:'Big D and the Kids Table, Zebrahead, Sullvn', img:'https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?auto=format&fit=crop&w=900&q=75', note:'Massive 4-band ska-punk party at House of Blues'},
+  {id:'onslaught-alc-2027', title:'Onslaught', cat:'metal', tag:'Thrash Metal', venue:'alc', date:'2027-02-17T19:00:00-05:00', price:28, aftermarket:40, source:'Alchemy Direct', opener:'Profanatica, Void', img:'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=900&q=75', note:'UK thrash legends in a tiny Providence room'},
+  {id:'dying-fetus-sonia-2027', title:'Dying Fetus', cat:'metal', tag:'Death Metal', venue:'sonia', date:'2027-02-17T18:00:00-05:00', price:50, aftermarket:88, source:'Sold Out', opener:'Cryptopsy, Gorgasm · Doors 6 PM', img:'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=900&q=75', note:'Sold out — check TickPick & CashorTrade for face-value drops'},
+  {id:'currents-hob-2027', title:'Currents: Our Fates Lie In Tandem', cat:'metal', tag:'Metalcore', venue:'hob', date:'2027-02-19T18:00:00-05:00', price:38, aftermarket:55, source:'HOB Direct', opener:'Vana, Vanna, Dreamwake · Doors 6 PM', img:'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=900&q=75', note:'Hometown CT/MA metalcore bill — Vanna reunion set'},
+  {id:'northlane-para-2027', title:'Northlane: The Anemoia Tour', cat:'metal', tag:'Metalcore', venue:'para', date:'2027-02-28T18:00:00-05:00', price:36, aftermarket:52, source:'Paradise Direct', opener:'Aviana, Allt, Reliqa (18+)', img:'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=900&q=75', note:'4-band heavy progressive metalcore showcase'},
+  {id:'breaking-ben-moh-2027', title:'Breaking Benjamin', cat:'rock', tag:'Hard Rock', venue:'moh', date:'2027-02-28T18:30:00-05:00', price:79, aftermarket:108, source:'Ticketmaster', opener:'Mohegan Sun Arena · Free casino parking', img:'https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=900&q=75', note:'Easy ~45m trip to Mohegan Sun — grab dinner before the show'},
+  {id:'meshuggah-mgm-2027', title:'Meshuggah', cat:'metal', tag:'Extreme Metal', venue:'mgm', date:'2027-03-06T19:00:00-05:00', price:62, aftermarket:84, source:'Ticketmaster', opener:'Testament + 1 more', img:'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=900&q=75', note:'Insane light show — 200-level center rail has the best view'},
+  {id:'nickelback-td-2027', title:'Nickelback: Everything Under The Sun', cat:'major', tag:'Arena Rock', venue:'td', date:'2027-03-10T18:30:00-05:00', price:78, aftermarket:96, source:'Ticketmaster', opener:'Don Broco, The Props', img:'https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?auto=format&fit=crop&w=900&q=75', note:'Don Broco opening makes this a sneaky great rock bill'},
+  {id:'funeral-portrait-para-2027', title:'The Funeral Portrait', cat:'emo', tag:'Emo / Alt', venue:'para', date:'2027-03-11T17:30:00-05:00', price:30, aftermarket:44, source:'Paradise Direct', opener:'Archers, Creeper, If Not For Me, FKA Rayne', img:'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=900&q=75', note:'5-band theatrical emo-rock lineup at Paradise'},
+  {id:'dropkick-mgm-2027', title:'Dropkick Murphys (St. Pat’s)', cat:'punk', tag:'Celtic Punk', venue:'mgm', date:'2027-03-12T19:00:00-05:00', price:55, aftermarket:78, source:'Ticketmaster', opener:'Fiddlehead, Wisdom In Chains', img:'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=900&q=75', note:'Classic Boston St. Patrick’s weekend run with Fiddlehead'},
+  {id:'dashboard-mgm-2027', title:'Dashboard Confessional (Unplugged 25th)', cat:'emo', tag:'Emo Classic', venue:'mgm', date:'2027-03-19T20:00:00-04:00', price:58, aftermarket:82, source:'Ticketmaster', opener:'25th Anniversary Unplugged Special', img:'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=900&q=75', note:'Full sing-along acoustic anniversary set at MGM'},
+  {id:'john-oliver-ppac-2027', title:'John Oliver Live', cat:'comedy', tag:'Stand-Up', venue:'ppac', date:'2027-03-21T19:30:00-04:00', price:145, aftermarket:205, source:'PPAC Direct', opener:'Evening of Stand-Up · Providence', img:'https://images.unsplash.com/photo-1585699324551-f6c309eedeca?auto=format&fit=crop&w=900&q=75', note:'Rare Providence stop — resale is steep, watch for drops'},
+  {id:'clutch-moh-2027', title:'Clutch', cat:'rock', tag:'Stoner Rock', venue:'moh', date:'2027-04-03T19:00:00-04:00', price:49, aftermarket:65, source:'Ticketmaster', opener:'Corrosion of Conformity, Agnostic Front, Chuck Ragan', img:'https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=900&q=75', note:'4-band heavy rock & hardcore legend bill at Mohegan Sun'},
+  {id:'haywire-road-2027', title:'Haywire & Citizen', cat:'punk', tag:'Hardcore / Emo', venue:'road', date:'2027-04-04T15:00:00-04:00', price:25, aftermarket:34, source:'AXS', dropAt:'2026-12-23T10:00:00-05:00', dropType:'Artist Presale', opener:'Breakdown, Small Brown Bike, Dark Thoughts (3 PM)', img:'https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?auto=format&fit=crop&w=900&q=75', note:'Insane $25 face value for a 5-band hardcore/emo matinee'},
+  {id:'matt-mathews-moh-2027', title:'Matt Mathews: Not What I Ordered', cat:'comedy', tag:'Stand-Up', venue:'moh', date:'2027-04-10T20:00:00-04:00', price:55, aftermarket:74, source:'Ticketmaster', opener:'World Tour · Mohegan Sun Arena', img:'https://images.unsplash.com/photo-1585699324551-f6c309eedeca?auto=format&fit=crop&w=900&q=75', note:'Saturday night comedy + casino night out'},
+  {id:'alexisonfire-hob-2027', title:'Alexisonfire & Poison The Well', cat:'punk', tag:'Post-Hardcore', venue:'hob', date:'2027-04-17T18:00:00-04:00', price:54, aftermarket:89, source:'HOB Direct', opener:'Co-headline + 1 Special Guest', img:'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=900&q=75', note:'Bucket-list post-hardcore co-headline at House of Blues'},
+  {id:'flyleaf-hob-2027', title:'Flyleaf w/ Lacey Sturm (20th Anniv)', cat:'rock', tag:'Alt Metal', venue:'hob', date:'2027-04-23T18:30:00-04:00', price:46, aftermarket:72, source:'HOB Direct', opener:'20th Anniversary Reunion Tour', img:'https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=900&q=75', note:'Original vocalist Lacey Sturm back for the 20th anniversary'},
+  {id:'apc-mgm-2027', title:'A Perfect Circle', cat:'rock', tag:'Alt Metal', venue:'mgm', date:'2027-04-27T20:00:00-04:00', price:85, aftermarket:118, source:'Ticketmaster', opener:'Special Guest: The Cult', img:'https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=900&q=75', note:'Also plays Mohegan Sun the next night (Apr 28)'},
+  {id:'judas-priest-mgm-2027', title:'Judas Priest: Only The Strong Survive', cat:'metal', tag:'Heavy Metal', venue:'mgm', date:'2027-04-29T19:30:00-04:00', price:79, aftermarket:104, source:'Ticketmaster', opener:'In This Moment', img:'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=900&q=75', note:'Also plays Mohegan Sun on May 2'},
+  {id:'tom-segura-moh-2027', title:'Tom Segura: Preposterous Tour', cat:'comedy', tag:'Stand-Up', venue:'moh', date:'2027-04-30T20:00:00-04:00', price:69, aftermarket:94, source:'Ticketmaster', opener:'All-New 2027 Stand-Up Hour', img:'https://images.unsplash.com/photo-1585699324551-f6c309eedeca?auto=format&fit=crop&w=900&q=75', note:'Friday night arena comedy at Mohegan Sun'},
+  {id:'luke-combs-gil-2027', title:'Luke Combs: My Kinda Saturday Night', cat:'major', tag:'Stadium', venue:'gil', date:'2027-05-01T17:20:00-04:00', price:115, aftermarket:142, source:'Ticketmaster', opener:'Stadium Support Lineup · Gates 4 PM', img:'https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?auto=format&fit=crop&w=900&q=75', note:'Major Gillette Stadium Saturday night show'},
+  {id:'iron-maiden-hfd-2027', title:'Iron Maiden: Run For Your Lives', cat:'major', tag:'Metal Legend', venue:'hfd', date:'2027-05-09T18:30:00-04:00', price:74, aftermarket:98, source:'Ticketmaster', opener:'Classic 80s/90s Setlist Tour · Hartford CT', img:'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=900&q=75', note:'Easy ~72 mi trip to Hartford — massive production'},
+  {id:'zach-bryan-met-2027', title:'Zach Bryan: YM&ODO Tour (NYC/NJ)', cat:'major', tag:'Stadium · 182 mi', venue:'met', date:'2027-05-14T19:00:00-04:00', price:125, aftermarket:168, source:'Ticketmaster', opener:'John Fogerty, Fey Fili', img:'https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?auto=format&fit=crop&w=900&q=75', note:'Weekend road trip to MetLife Stadium (also plays May 15)'},
+  {id:'papa-roach-moh-2027', title:'Papa Roach: Rise Of The Roach', cat:'metal', tag:'Nu-Metal / Rock', venue:'moh', date:'2027-05-22T19:00:00-04:00', price:64, aftermarket:88, source:'Ticketmaster', opener:'Ice Nine Kills, Ninth Key', img:'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=900&q=75', note:'Ice Nine Kills + Papa Roach together at Mohegan Sun'},
+  {id:'zach-bryan-lff-2027', title:'Zach Bryan (Philadelphia)', cat:'major', tag:'Stadium · 274 mi', venue:'lff', date:'2027-05-25T19:00:00-04:00', price:118, aftermarket:154, source:'Ticketmaster', opener:'John Fogerty, Fey Fili', img:'https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?auto=format&fit=crop&w=900&q=75', note:'Often cheaper than MetLife if you want a Philly road trip'},
+  {id:'morgan-wallen-gil-2027', title:'Morgan Wallen: Last Time I Checked', cat:'major', tag:'Stadium', venue:'gil', date:'2027-06-25T19:00:00-04:00', price:165, aftermarket:225, source:'Ticketmaster', opener:'2-Night Gillette Run (Jun 25 & 26)', img:'https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?auto=format&fit=crop&w=900&q=75', note:'Hottest summer stadium ticket in Foxborough'},
+  {id:'bon-jovi-gil-2027', title:'Bon Jovi: Forever Tour', cat:'major', tag:'Stadium Rock', venue:'gil', date:'2027-07-28T18:30:00-04:00', price:95, aftermarket:118, source:'Ticketmaster', opener:'Gillette Stadium Summer Show', img:'https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=900&q=75', note:'Midweek stadium show — good chance of below-face resale late'},
+  {id:'all-time-low-moh-2027', title:'All Time Low: So Wrong, It’s Right', cat:'emo', tag:'Pop-Punk', venue:'moh', date:'2027-08-06T19:00:00-04:00', price:52, aftermarket:68, source:'Ticketmaster', opener:'So Wrong, It’s Right FOREVER Anniversary', img:'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=900&q=75', note:'Full album anniversary party at Mohegan Sun'},
+  {id:'u2-gil-2027', title:'U2: Greatest Show On Earth Tour', cat:'major', tag:'Stadium', venue:'gil', date:'2027-09-14T19:30:00-04:00', price:135, aftermarket:175, source:'Ticketmaster', opener:'2-Night Gillette Run (Sep 14 & 17)', img:'https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?auto=format&fit=crop&w=900&q=75', note:'Massive world tour stop in Foxborough'},
+  // More Local Rock / Punk / Metal / Emo / Comedy / Sports / Major (bringing total to 76)
+  {id:'emo-prom-alc-2027', title:'Emo Prom: Black Parade Night', cat:'emo', tag:'Emo Night', venue:'alc', date:'2027-01-16T21:00:00-05:00', price:20, aftermarket:28, source:'Alchemy Direct', opener:'18+ · Dress up or wear band tees · Doors 9 PM', img:'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=900&q=75', note:'Alchemy Providence theme night — usually sells out week-of'},
+  {id:'bruins-tor-2027', title:'Maple Leafs at Bruins', cat:'sports', tag:'NHL', venue:'td', date:'2027-01-18T19:00:00-05:00', price:112, aftermarket:104, source:'TickPick', opener:'Original Six Saturday · Doors 6 PM', img:'https://images.unsplash.com/photo-1515703407324-5f753afd8be8?auto=format&fit=crop&w=900&q=75', note:'Balcony center rows 1–6 have the best sightlines for hockey'},
+  {id:'kublai-khan-pal-2027', title:'Kublai Khan TX', cat:'metal', tag:'Hardcore / Metal', venue:'pal', date:'2027-01-29T18:30:00-05:00', price:34, aftermarket:52, source:'Palladium Direct', opener:'Sunami, Judiciary, Momentum', img:'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=900&q=75', note:'Heavy Palladium main-room bill — expect a wild pit'},
+  {id:'shane-gillis-td-2027', title:'Shane Gillis Live', cat:'comedy', tag:'Arena Comedy', venue:'td', date:'2027-01-30T20:00:00-05:00', price:68, aftermarket:95, source:'Ticketmaster', opener:'2 Touring Openers (~35m) · Doors 7 PM', img:'https://images.unsplash.com/photo-1585699324551-f6c309eedeca?auto=format&fit=crop&w=900&q=75', note:'Saturday night arena stand-up at TD Garden'},
+  {id:'knocked-loose-road-2027', title:'Knocked Loose', cat:'metal', tag:'Hardcore', venue:'road', date:'2027-02-07T19:00:00-05:00', price:44, aftermarket:68, source:'AXS', opener:'Drain, Militarie Gun, Scowl', img:'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=900&q=75', note:'Stacked hardcore tour at Roadrunner — sells out fast'},
+  {id:'bruins-nyr-2027', title:'Rangers at Bruins', cat:'sports', tag:'NHL · ABC', venue:'td', date:'2027-02-08T15:00:00-05:00', price:135, aftermarket:122, source:'SeatGeek', opener:'Sunday Matinee · Doors 2 PM', img:'https://images.unsplash.com/photo-1515703407324-5f753afd8be8?auto=format&fit=crop&w=900&q=75', note:'Afternoon rivalry game — easy dinner after in North End'},
+  {id:'nate-bargatze-ppac-2027', title:'Nate Bargatze: Big Dumb Eyes', cat:'comedy', tag:'Stand-Up', venue:'ppac', date:'2027-02-14T19:00:00-05:00', price:79, aftermarket:112, source:'PPAC Direct', opener:'Julian McCullough · Valentine’s Night', img:'https://images.unsplash.com/photo-1585699324551-f6c309eedeca?auto=format&fit=crop&w=900&q=75', note:'Clean, hilarious date-night comedy right in Providence'},
+  {id:'story-so-far-hob-2027', title:'The Story So Far', cat:'punk', tag:'Pop-Punk', venue:'hob', date:'2027-02-21T19:00:00-05:00', price:42, aftermarket:64, source:'HOB Direct', opener:'Koyo, Superheaven', img:'https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?auto=format&fit=crop&w=900&q=75', note:'Superheaven opening makes this a must-see pop-punk/grunge bill'},
+  {id:'spiritbox-mgm-2027', title:'Spiritbox', cat:'metal', tag:'Metalcore', venue:'mgm', date:'2027-02-25T19:00:00-05:00', price:52, aftermarket:74, source:'Ticketmaster', opener:'Loathe, Dying Wish', img:'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=900&q=75', note:'Huge metalcore production — Loathe & Dying Wish opening'},
+  {id:'nikki-glaser-vets-2027', title:'Nikki Glaser: Alive and Unwell', cat:'comedy', tag:'Stand-Up', venue:'vets', date:'2027-02-27T20:00:00-05:00', price:58, aftermarket:84, source:'The VETS Direct', opener:'Doors 7 PM · Providence', img:'https://images.unsplash.com/photo-1585699324551-f6c309eedeca?auto=format&fit=crop&w=900&q=75', note:'Intimate theater comedy right in downtown PVD'},
+  {id:'neck-deep-fete-2027', title:'Neck Deep (Intimate Club Show)', cat:'emo', tag:'Pop-Punk', venue:'fete', date:'2027-03-04T19:30:00-05:00', price:36, aftermarket:58, source:'Fête Direct', opener:'Bearings, Higher Power', img:'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=900&q=75', note:'Rare small-room Providence stop at Fête Ballroom'},
+  {id:'bad-omens-td-2027', title:'Bad Omens', cat:'metal', tag:'Alt Metal', venue:'td', date:'2027-03-15T19:00:00-04:00', price:76, aftermarket:115, source:'Ticketmaster', opener:'Poppy, Make Them Suffer', img:'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=900&q=75', note:'Arena headliner — Poppy & Make Them Suffer on support'},
+  {id:'matt-rife-moh-2027', title:'Matt Rife: Stay Golden Tour', cat:'comedy', tag:'Stand-Up', venue:'moh', date:'2027-03-20T20:00:00-04:00', price:72, aftermarket:108, source:'Ticketmaster', opener:'Mohegan Sun Arena · 2 Shows', img:'https://images.unsplash.com/photo-1585699324551-f6c309eedeca?auto=format&fit=crop&w=900&q=75', note:'Late show (10 PM) usually has cheaper resale than 7 PM'},
+  {id:'hot-mulligan-road-2027', title:'Hot Mulligan', cat:'emo', tag:'Midwest Emo', venue:'road', date:'2027-03-26T19:00:00-04:00', price:38, aftermarket:56, source:'AXS', opener:'Free Throw, Charmer, Heart Attack Man', img:'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=900&q=75', note:'Peak Midwest emo 4-band bill at Roadrunner'},
+  {id:'celtics-mia-2027', title:'Heat at Celtics', cat:'sports', tag:'NBA', venue:'td', date:'2027-03-28T19:30:00-04:00', price:128, aftermarket:114, source:'TickPick', opener:'East Rivalry · Doors 6:30 PM', img:'https://images.unsplash.com/photo-1504450758481-7338eba7524a?auto=format&fit=crop&w=900&q=75', note:'Playoff-seeding stretch — resale currently below primary'},
+  {id:'pierce-the-veil-mgm-2027', title:'Pierce The Veil', cat:'emo', tag:'Post-Hardcore', venue:'mgm', date:'2027-04-02T19:00:00-04:00', price:64, aftermarket:96, source:'Ticketmaster', opener:'Sleeping With Sirens, Beach Weather', img:'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=900&q=75', note:'Nostalgia overload — PTV + Sleeping With Sirens together'},
+  {id:'andrew-schulz-td-2027', title:'Andrew Schulz: The Life Tour', cat:'comedy', tag:'Arena Comedy', venue:'td', date:'2027-04-11T20:00:00-04:00', price:65, aftermarket:88, source:'Ticketmaster', opener:'TD Garden · Doors 7 PM', img:'https://images.unsplash.com/photo-1585699324551-f6c309eedeca?auto=format&fit=crop&w=900&q=75', note:'Big crowd-work arena set in Boston'},
+  {id:'deftones-td-2027', title:'Deftones', cat:'rock', tag:'Alt Metal', venue:'td', date:'2027-04-15T19:00:00-04:00', price:84, aftermarket:122, source:'Ticketmaster', opener:'The Mars Volta, Fleshwater', img:'https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=900&q=75', note:'Fleshwater (Boston locals) opening for Deftones at the Garden'},
+  {id:'sox-nyy-2027', title:'Yankees at Red Sox (Spring Series)', cat:'sports', tag:'MLB', venue:'mgm', date:'2027-04-18T19:10:00-04:00', price:88, aftermarket:79, source:'SeatGeek', opener:'Fenway Park · Gates 5:40 PM', img:'https://images.unsplash.com/photo-1508344928928-7165b67de128?auto=format&fit=crop&w=900&q=75', note:'Avoid Grandstand poles — Bleachers 36–40 are best value'},
+  {id:'sleep-token-met-2027', title:'Sleep Token (NYC/NJ Arena)', cat:'major', tag:'Alt Metal · 182 mi', venue:'met', date:'2027-04-24T19:30:00-04:00', price:98, aftermarket:165, source:'Ticketmaster', opener:'Bilmuri · Weekend Road Trip', img:'https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?auto=format&fit=crop&w=900&q=75', note:'Massive ritual production — worth the weekend trip to NJ'},
+  {id:'bilmuri-para-2027', title:'Bilmuri: American Motor Sports', cat:'rock', tag:'Post-HC / Rock', venue:'para', date:'2027-05-03T19:00:00-04:00', price:34, aftermarket:54, source:'Paradise Direct', opener:'Driveways (MA locals), Knox', img:'https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=900&q=75', note:'Super fun live show + Driveways opening in Boston'},
+  {id:'bert-kreischer-hfd-2027', title:'Bert Kreischer: Tops Off Tour', cat:'comedy', tag:'Stand-Up · 72 mi', venue:'hfd', date:'2027-05-08T19:30:00-04:00', price:52, aftermarket:68, source:'Ticketmaster', opener:'Outdoor Amphitheater Comedy · Hartford', img:'https://images.unsplash.com/photo-1585699324551-f6c309eedeca?auto=format&fit=crop&w=900&q=75', note:'Cheap lawn seats or covered pavilion in Hartford'},
+  {id:'movements-hob-2027', title:'Movements', cat:'emo', tag:'Post-Hardcore', venue:'hob', date:'2027-05-16T19:00:00-04:00', price:39, aftermarket:58, source:'HOB Direct', opener:'Citizen, Scowl, Downward', img:'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=900&q=75', note:'Huge emo/post-hardcore spring tour at House of Blues'},
+  {id:'foo-fighters-gil-2027', title:'Foo Fighters: Everything Or Nothing', cat:'major', tag:'Stadium Rock', venue:'gil', date:'2027-05-29T17:30:00-04:00', price:118, aftermarket:148, source:'Ticketmaster', opener:'The Hives, Amyl and the Sniffers', img:'https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?auto=format&fit=crop&w=900&q=75', note:'3-hour marathon rock show — The Hives opening is electric'},
+  {id:'mayday-parade-pal-2027', title:'Mayday Parade (20th Anniv)', cat:'emo', tag:'Pop-Punk', venue:'pal', date:'2027-06-05T18:30:00-04:00', price:41, aftermarket:62, source:'Palladium Direct', opener:'Microwave, Grayscale, Like Roses', img:'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=900&q=75', note:'Microwave + Mayday Parade at The Palladium in Worcester'},
+  {id:'blink182-xfin-2027', title:'blink-182: Summer Amphitheater', cat:'major', tag:'Pop-Punk', venue:'xfin', date:'2027-06-12T19:00:00-04:00', price:88, aftermarket:116, source:'Ticketmaster', opener:'Alkaline Trio, Beauty School Dropout', img:'https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=900&q=75', note:'Classic summer Mansfield show — free lot, arrive early'},
+  {id:'gojira-mgm-2027', title:'Gojira', cat:'metal', tag:'Metal', venue:'mgm', date:'2027-06-20T19:00:00-04:00', price:66, aftermarket:88, source:'Ticketmaster', opener:'Mastodon, Lorna Shore', img:'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=900&q=75', note:'Monster triple-bill — Gojira + Mastodon + Lorna Shore'},
+  {id:'mcr-met-2027', title:'My Chemical Romance: Black Parade', cat:'major', tag:'Emo Stadium · 182 mi', venue:'met', date:'2027-07-10T18:30:00-04:00', price:145, aftermarket:235, source:'Ticketmaster', opener:'Death Cab for Cutie, Thursday', img:'https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?auto=format&fit=crop&w=900&q=75', note:'Bucket-list NJ homecoming stadium show at MetLife'},
+  {id:'a-day-to-remember-hfd-2027', title:'A Day To Remember', cat:'punk', tag:'Pop-Punk / Metalcore', venue:'hfd', date:'2027-07-18T18:00:00-04:00', price:54, aftermarket:72, source:'Ticketmaster', opener:'The Story So Far, Four Year Strong (MA locals)', img:'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=900&q=75', note:'Easy ~72 mi drive to Hartford — Four Year Strong brings the energy'},
+  {id:'metallica-lff-2027', title:'Metallica: M72 Weekend (Philly)', cat:'major', tag:'Metal · 274 mi', venue:'lff', date:'2027-08-14T18:00:00-04:00', price:128, aftermarket:164, source:'Ticketmaster', opener:'Pantera, Mammoth WVH (No Repeat Weekend)', img:'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=900&q=75', note:'Massive Philly stadium weekend — Pantera direct support'}
+];
+
+const STORE_KEY = 'tdw-v7-state';
+function loadState(){ try{ return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; }catch{ return {}; } }
+function saveState(){
+  try{
+    localStorage.setItem(STORE_KEY, JSON.stringify({
+      theme: state.theme, qty: state.qty, compact: state.compact, maxMi: state.maxMi,
+      starred: [...state.starred], targets: state.targets,
+      overrides: state.overrides, codes: state.codes,
+      going: state.going, custom: state.custom
+    }));
+  }catch{}
+}
+
+const saved = loadState();
+const state = {
+  theme: saved.theme || 'neon',
+  qty: saved.qty === 2 ? 2 : 1,
+  compact: !!saved.compact,
+  maxMi: saved.maxMi || 300,
+  tab: 'all',
+  venue: 'all',
+  under50: false,
+  dropsSoon: false,
+  belowFace: false,
+  sort: 'date',
+  query: '',
+  starred: new Set(saved.starred || ['emo-night-alc-2027','pats-den-2027','thursday-fete-2027','tom-segura-moh-2027','papa-roach-moh-2027']),
+  targets: saved.targets || {'pats-den-2027':155,'tom-segura-moh-2027':75},
+  overrides: saved.overrides || {},
+  codes: saved.codes || {},
+  going: saved.going || {},
+  custom: saved.custom || []
+};
+
+if(state.theme !== 'neon') document.documentElement.dataset.theme = state.theme;
+document.body.classList.toggle('compact', state.compact);
+
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const MON_FMT = new Intl.DateTimeFormat('en-US', {month:'short'});
+const DAY_NUM = new Intl.DateTimeFormat('en-US', {day:'2-digit'});
+const DAY_FMT = new Intl.DateTimeFormat([], {weekday:'short', month:'short', day:'numeric'});
+const TIME_FMT = new Intl.DateTimeFormat([], {hour:'numeric', minute:'2-digit'});
+const wxCache = new Map();
+
+// ===== Real Artist/Comedian Photos (Wikipedia REST API, keyless + CORS-friendly + cached) =====
+const ART_CACHE_KEY = 'tdw-art-v2';
+const artCache = (() => { try{ return JSON.parse(localStorage.getItem(ART_CACHE_KEY)) || {}; }catch{ return {}; } })();
+let artSaveTimer = 0;
+function saveArtCache(){ clearTimeout(artSaveTimer); artSaveTimer = setTimeout(() => { try{ localStorage.setItem(ART_CACHE_KEY, JSON.stringify(artCache)); }catch{} }, 500); }
+
+// Exact Wikipedia titles for bands/comedians so we always hit the right subject
+const WIKI_MAP = {
+  'tesseract-para-2027': 'Tesseract (band)',
+  'rebelmatic-alc-2027': 'Punk rock',
+  'annisokay-pal-2027': 'Annisokay',
+  'messer-alc-2027': 'Messer Chups',
+  'thursday-fete-2027': 'Thursday (band)',
+  'gary-owen-vets-2027': 'Gary Owen (comedian)',
+  'saving-abel-alc-2027': 'Saving Abel',
+  'turnover-road-2027': 'Turnover (band)',
+  'caskets-pal-2027': 'Caskets (band)',
+  'goldfinger-hob-2027': 'Goldfinger (band)',
+  'onslaught-alc-2027': 'Onslaught (band)',
+  'dying-fetus-sonia-2027': 'Dying Fetus',
+  'currents-hob-2027': 'Currents (band)',
+  'northlane-para-2027': 'Northlane',
+  'breaking-ben-moh-2027': 'Breaking Benjamin',
+  'meshuggah-mgm-2027': 'Meshuggah',
+  'nickelback-td-2027': 'Nickelback',
+  'funeral-portrait-para-2027': 'The Funeral Portrait',
+  'dropkick-mgm-2027': 'Dropkick Murphys',
+  'dashboard-mgm-2027': 'Dashboard Confessional',
+  'john-oliver-ppac-2027': 'John Oliver',
+  'clutch-moh-2027': 'Clutch (band)',
+  'haywire-road-2027': 'Citizen (band)',
+  'matt-mathews-moh-2027': 'Stand-up comedy',
+  'alexisonfire-hob-2027': 'Alexisonfire',
+  'flyleaf-hob-2027': 'Flyleaf (band)',
+  'apc-mgm-2027': 'A Perfect Circle',
+  'judas-priest-mgm-2027': 'Judas Priest',
+  'tom-segura-moh-2027': 'Tom Segura',
+  'luke-combs-gil-2027': 'Luke Combs',
+  'iron-maiden-hfd-2027': 'Iron Maiden',
+  'zach-bryan-met-2027': 'Zach Bryan',
+  'papa-roach-moh-2027': 'Papa Roach',
+  'zach-bryan-lff-2027': 'Zach Bryan',
+  'morgan-wallen-gil-2027': 'Morgan Wallen',
+  'bon-jovi-gil-2027': 'Bon Jovi',
+  'all-time-low-moh-2027': 'All Time Low',
+  'u2-gil-2027': 'U2',
+  'kublai-khan-pal-2027': 'Kublai Khan (band)',
+  'shane-gillis-td-2027': 'Shane Gillis',
+  'knocked-loose-road-2027': 'Knocked Loose',
+  'nate-bargatze-ppac-2027': 'Nate Bargatze',
+  'story-so-far-hob-2027': 'The Story So Far (band)',
+  'spiritbox-mgm-2027': 'Spiritbox',
+  'nikki-glaser-vets-2027': 'Nikki Glaser',
+  'neck-deep-fete-2027': 'Neck Deep',
+  'bad-omens-td-2027': 'Bad Omens',
+  'matt-rife-moh-2027': 'Matt Rife',
+  'hot-mulligan-road-2027': 'Hot Mulligan',
+  'pierce-the-veil-mgm-2027': 'Pierce the Veil',
+  'andrew-schulz-td-2027': 'Andrew Schulz',
+  'deftones-td-2027': 'Deftones',
+  'sleep-token-met-2027': 'Sleep Token',
+  'bilmuri-para-2027': 'Johnny Franck',
+  'bert-kreischer-hfd-2027': 'Bert Kreischer',
+  'movements-hob-2027': 'Movements (band)',
+  'foo-fighters-gil-2027': 'Foo Fighters',
+  'mayday-parade-pal-2027': 'Mayday Parade',
+  'blink182-xfin-2027': 'Blink-182',
+  'gojira-mgm-2027': 'Gojira (band)',
+  'mcr-met-2027': 'My Chemical Romance',
+  'a-day-to-remember-hfd-2027': 'A Day to Remember',
+  'metallica-lff-2027': 'Metallica'
+};
+
+// Official ESPN team logos for sports matchup cards
+const SPORTS_LOGOS = {
+  'pats-den-2027':    ['nfl/500/den', 'nfl/500/ne'],
+  'celtics-hou-2027': ['nba/500/hou', 'nba/500/bos'],
+  'celtics-nyk-2027': ['nba/500/ny',  'nba/500/bos'],
+  'celtics-phi-2027': ['nba/500/phi', 'nba/500/bos'],
+  'celtics-tor-2027': ['nba/500/tor', 'nba/500/bos'],
+  'celtics-lal-2027': ['nba/500/lal', 'nba/500/bos'],
+  'celtics-mia-2027': ['nba/500/mia', 'nba/500/bos'],
+  'bruins-tor-2027':  ['nhl/500/tor', 'nhl/500/bos'],
+  'bruins-nyr-2027':  ['nhl/500/nyr', 'nhl/500/bos'],
+  'sox-nyy-2027':     ['mlb/500/nyy', 'mlb/500/bos']
+};
+
+// 24 distinct high-energy fallback photos so cards look varied even before real artist photos load
+const VARIED_PHOTOS = [
+  'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=900&q=75',
+  'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=900&q=75',
+  'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=900&q=75',
+  'https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=900&q=75',
+  'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=900&q=75',
+  'https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=900&q=75',
+  'https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?auto=format&fit=crop&w=900&q=75',
+  'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=900&q=75',
+  'https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=900&q=75',
+  'https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?auto=format&fit=crop&w=900&q=75',
+  'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=900&q=75',
+  'https://images.unsplash.com/photo-1429962714451-bb934ecdc4ec?auto=format&fit=crop&w=900&q=75',
+  'https://images.unsplash.com/photo-1508854710579-5cecc3a9ff17?auto=format&fit=crop&w=900&q=75',
+  'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=900&q=75',
+  'https://images.unsplash.com/photo-1518609878373-06d740f60d8b?auto=format&fit=crop&w=900&q=75',
+  'https://images.unsplash.com/photo-1501612780327-45045538702b?auto=format&fit=crop&w=900&q=75',
+  'https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=900&q=75',
+  'https://images.unsplash.com/photo-1598387993441-a364f854c3e1?auto=format&fit=crop&w=900&q=75',
+  'https://images.unsplash.com/photo-1464375117522-1311d6a5b81f?auto=format&fit=crop&w=900&q=75',
+  'https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?auto=format&fit=crop&w=900&q=75'
+];
+
+function hashStr(s){ let h = 0; for(let i=0;i<s.length;i++) h = ((h<<5)-h)+s.charCodeAt(i)|0; return Math.abs(h); }
+function eventPhoto(ev){
+  if(artCache[ev.id]) return artCache[ev.id];
+  if(ev.cat === 'sports') return ev.img || genreOf(ev.cat).img;
+  return VARIED_PHOTOS[hashStr(ev.id) % VARIED_PHOTOS.length];
+}
+function sportsLogosHTML(ev){
+  const pair = SPORTS_LOGOS[ev.id];
+  if(!pair) return '';
+  return `<div class="vs-overlay"><img src="https://a.espncdn.com/i/teamlogos/${pair[0]}.png" alt="" loading="lazy"><span class="vs-at">@</span><img src="https://a.espncdn.com/i/teamlogos/${pair[1]}.png" alt="" loading="lazy"></div>`;
+}
+
+// ===== 5-Tier Artist Photo Waterfall (Wikipedia -> Wiki Search -> iTunes 600px -> Wikimedia Commons -> Varied Fallback) =====
+function cleanArtistQuery(ev){
+  return ev.title.replace(/\([^)]*\)/g,'').split(/[—:&]/)[0].split(/\bw\//i)[0].trim();
+}
+
+async function tryWikiSummary(title){
+  try{
+    const r = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title.replace(/ /g,'_'))}`);
+    if(!r.ok) return null;
+    const d = await r.json();
+    const url = d?.thumbnail?.source || d?.originalimage?.source;
+    if(url && !/\.svg$/i.test(url)) return url.replace(/\/\d+px-/, '/640px-');
+  }catch{}
+  return null;
+}
+
+async function tryWikiSearch(query, cat){
+  try{
+    const hint = cat === 'comedy' ? ' comedian' : ' band';
+    const r = await fetch(`https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(query + hint)}&gsrlimit=3&prop=pageimages&piprop=thumbnail&pithumbsize=640&format=json&origin=*`);
+    if(!r.ok) return null;
+    const d = await r.json();
+    const pages = Object.values(d?.query?.pages || {}).sort((a,b) => (a.index||99) - (b.index||99));
+    for(const p of pages){
+      const src = p?.thumbnail?.source;
+      if(src && !/\.svg$/i.test(src)) return src;
+    }
+  }catch{}
+  return null;
+}
+
+async function tryItunesArt(query){
+  try{
+    const r = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(query)}&entity=album&limit=4`);
+    if(!r.ok) return null;
+    const d = await r.json();
+    const qLow = query.toLowerCase();
+    const hit = (d?.results || []).find(x => (x.artistName||'').toLowerCase().includes(qLow) && x.artworkUrl100) || (d?.results || []).find(x => x.artworkUrl100);
+    if(hit?.artworkUrl100) return hit.artworkUrl100.replace(/100x100bb/i, '600x600bb');
+  }catch{}
+  return null;
+}
+
+async function tryCommonsPhoto(query){
+  try{
+    const r = await fetch(`https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=${encodeURIComponent(query + ' concert OR band OR live')}&gsrlimit=4&prop=imageinfo&iiprop=url&iiurlwidth=640&format=json&origin=*`);
+    if(!r.ok) return null;
+    const d = await r.json();
+    const pages = Object.values(d?.query?.pages || {});
+    for(const p of pages){
+      const info = p?.imageinfo?.[0];
+      const url = info?.thumburl || info?.url;
+      if(url && /\.(jpe?g|png|webp)(\?|$)/i.test(url)) return url;
+    }
+  }catch{}
+  return null;
+}
+
+async function resolveArtistPhoto(ev){
+  const q = cleanArtistQuery(ev);
+  if(!q) return null;
+  const exact = WIKI_MAP[ev.id];
+  // Tier 1: Exact Wikipedia title
+  if(exact){
+    const u = await tryWikiSummary(exact);
+    if(u) return u;
+  }
+  // Tier 2: Direct Wikipedia summary on cleaned name
+  const u2 = await tryWikiSummary(q);
+  if(u2) return u2;
+  // Tier 3: Wikipedia fuzzy search with band/comedian hint
+  const u3 = await tryWikiSearch(q, ev.cat);
+  if(u3) return u3;
+  // Tier 4: iTunes 600x600 artist/album artwork (catches small punk/metal/rock bands!)
+  const u4 = await tryItunesArt(q);
+  if(u4) return u4;
+  // Tier 5: Wikimedia Commons live photo search
+  const u5 = await tryCommonsPhoto(q);
+  if(u5) return u5;
+  return null;
+}
+
+function fallbackPhoto(evId){
+  return VARIED_PHOTOS[hashStr(String(evId||'')) % VARIED_PHOTOS.length];
+}
+window.onHeroErr = function(img, evId){
+  if(img.dataset.fbDone){ img.style.display='none'; return; }
+  img.dataset.fbDone = '1';
+  img.src = fallbackPhoto(evId);
+};
+
+async function hydrateArtistPhotos(){
+  const list = allEvents().filter(ev => ev.cat !== 'sports' && !artCache[ev.id]);
+  const batchSize = 6;
+  for(let i = 0; i < list.length; i += batchSize){
+    const chunk = list.slice(i, i + batchSize);
+    await Promise.allSettled(chunk.map(async ev => {
+      const url = await resolveArtistPhoto(ev);
+      if(url){
+        artCache[ev.id] = url;
+        saveArtCache();
+        const imgEl = document.querySelector(`[data-hero-img="${CSS.escape(ev.id)}"]`);
+        if(imgEl){ imgEl.dataset.fbDone = ''; imgEl.src = url; }
+      }
+    }));
+  }
+}
+
+function genreOf(cat){ return GENRES[cat] || GENRES.rock; }
+function venueOf(ev){
+  if(VENUES[ev.venue]) return VENUES[ev.venue];
+  const name = ev.venueName || ev.venue || 'Local Venue';
+  return {name, short:name, city:ev.city||'', mi:ev.mi||15, outdoor:false, doors:'60m before', traffic:'+10–20m typical event traffic', bag:'Check venue site', maps:name, parking:name, directUrl:'', avfms:encodeURIComponent(name)};
+}
+
+function allEvents(){
+  const base = REMOTE_EVENTS || DEFAULT_EVENTS;
+  return [...base, ...state.custom].map(ev => {
+    const ov = state.overrides[ev.id] || {};
+    const price = Number.isFinite(ov.price) ? ov.price : ev.price;
+    const am = Number.isFinite(ov.aftermarket) ? ov.aftermarket : (ev.aftermarket ?? ev.aftermarketPrice ?? null);
+    return {...ev, price, aftermarket:am, source:ov.source || ev.source || 'Est.'};
+  });
+}
+
+function bestPrice(ev){ return (Number.isFinite(ev.aftermarket) && ev.aftermarket > 0) ? Math.min(ev.price, ev.aftermarket) : ev.price; }
+function isBelowFace(ev){ return Number.isFinite(ev.aftermarket) && ev.aftermarket > 0 && ev.aftermarket < ev.price; }
+function isTargetHit(ev){ const t = state.targets[ev.id]; return Number.isFinite(t) && bestPrice(ev) <= t; }
+function isDroppingSoon(ev){ if(!ev.dropAt) return false; const ms = new Date(ev.dropAt).getTime() - Date.now(); return ms > 0 && ms <= 14 * 864e5; }
+function fmtCountdown(iso){
+  const ms = new Date(iso).getTime() - Date.now();
+  if(ms <= 0) return 'LIVE NOW';
+  const s = Math.floor(ms/1000), d = Math.floor(s/86400), h = Math.floor((s%86400)/3600), m = Math.floor((s%3600)/60), sec = s%60;
+  return d > 0 ? `${d}d ${h}h ${m}m` : `${h}h ${String(m).padStart(2,'0')}m ${String(sec).padStart(2,'0')}s`;
+}
+
+function vendorLeaderboard(ev){
+  const v = venueOf(ev), q = encodeURIComponent(ev.title);
+  const face = ev.price;
+  const resale = (Number.isFinite(ev.aftermarket) && ev.aftermarket > 0) ? ev.aftermarket : Math.round(face * 1.15);
+  const rows = [];
+  if(v.directUrl && ev.cat !== 'sports'){
+    rows.push({name:`${v.name} Direct`, price:face, fee:'Primary / advance face value', url:v.directUrl});
+  }else{
+    rows.push({name:'Ticketmaster', price:face, fee:'~20–30% fee · primary', url:`https://www.ticketmaster.com/search?q=${q}`});
+  }
+  rows.push(
+    {name:'TickPick',    price:resale,                     fee:'$0 buyer fee (all-in)',       url:`https://www.tickpick.com/search/?q=${q}`},
+    {name:'SeatGeek',    price:Math.round(resale * 1.04),  fee:'~10–30% fee · Deal Score',    url:`https://seatgeek.com/search?search=${q}`},
+    {name:'Gametime',    price:Math.round(resale * 1.03),  fee:'~10–20% fee · last-min drops',url:`https://gametime.co/search?q=${q}`},
+    {name:'StubHub',     price:Math.round(resale * 1.08),  fee:'~15–30% fee · deep stock',    url:`https://www.stubhub.com/secure/search?q=${q}`},
+    {name:'Vivid Seats', price:Math.round(resale * 1.10),  fee:'~20–40% fee · rewards',       url:`https://www.vividseats.com/search?searchTerm=${q}`},
+    {name:'CashorTrade', price:face,                       fee:'≤10% fee · face-value fans',  url:`https://cashortrade.org/tickets?q=${q}`}
+  );
+  if(v.directUrl && ev.cat !== 'sports'){
+    rows.push({name:'Ticketmaster', price:Math.round(face * 1.12), fee:'~20–30% fee · primary', url:`https://www.ticketmaster.com/search?q=${q}`});
+  }
+  return rows.sort((a,b) => a.price - b.price);
+}
+
+function wxEmoji(c){ return c===0?'☀️':c<=2?'⛅':c===3?'☁️':c<=48?'🌫️':c<=67?'🌧️':c<=77?'❄️':c<=82?'🌦️':'⛈️'; }
+async function loadOutdoorWeather(){
+  const now = Date.now();
+  for(const ev of allEvents()){
+    const v = venueOf(ev);
+    if(!v.outdoor || !v.lat) continue;
+    const ms = new Date(ev.date).getTime() - now;
+    if(ms <= -3*3600e3 || ms > 7*864e5) continue;
+    const day = new Date(ev.date).toISOString().slice(0,10), key = `${v.lat},${v.lon},${day}`;
+    if(wxCache.has(key)) continue;
+    try{
+      const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${v.lat}&longitude=${v.lon}&daily=temperature_2m_max,precipitation_probability_max,weather_code&temperature_unit=fahrenheit&start_date=${day}&end_date=${day}`);
+      if(!r.ok) continue;
+      const d = await r.json();
+      const t = Math.round(d?.daily?.temperature_2m_max?.[0]), p = d?.daily?.precipitation_probability_max?.[0] ?? 0, c = d?.daily?.weather_code?.[0] ?? 0;
+      if(Number.isFinite(t)){ wxCache.set(key, `${wxEmoji(c)} ${t}°F${p>=25?` · ${p}%`:''}`); render(); }
+    }catch{}
+  }
+}
+function weatherFor(ev){
+  const v = venueOf(ev);
+  return (v.outdoor && v.lat) ? (wxCache.get(`${v.lat},${v.lon},${new Date(ev.date).toISOString().slice(0,10)}`) || '') : '';
+}
+
+async function hydrateRemoteEvents(){
+  if(!/^https?:$/.test(location.protocol)) return;
+  try{
+    const r = await fetch('./events.json', {cache:'no-store'});
+    if(!r.ok) return;
+    const d = await r.json();
+    const arr = Array.isArray(d) ? d : Array.isArray(d?.events) ? d.events : null;
+    if(arr && arr.length){ REMOTE_EVENTS = arr; render(); loadOutdoorWeather(); toast('Synced live events.json'); }
+  }catch{}
+}
+
+let toastTimer = 0;
+function toast(msg){
+  const el = $('toast'); el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+}
+
+function gcalUrl(ev){
+  const v = venueOf(ev), isDrop = isDroppingSoon(ev) && !state.going[ev.id];
+  const start = new Date(isDrop ? ev.dropAt : ev.date), end = new Date(start.getTime() + (isDrop ? 30 : 180) * 60000);
+  const fmt = d => d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
+  const title = isDrop ? `TICKET DROP: ${ev.title}` : ev.title;
+  const details = [ev.opener ? `Openers: ${ev.opener}` : '', ev.note, state.codes[ev.id] ? `Presale code: ${state.codes[ev.id]}` : '', `Traffic: ${v.traffic}`].filter(Boolean).join('\n');
+  return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${fmt(start)}/${fmt(end)}&location=${encodeURIComponent(v.name + (v.city ? ', '+v.city : ''))}&details=${encodeURIComponent(details)}`;
+}
+function triggerCalendar(id){
+  const ev = allEvents().find(e => e.id === id); if(!ev) return;
+  if(!IS_APPLE){ window.open(gcalUrl(ev), '_blank', 'noopener'); return; }
+  const v = venueOf(ev), isDrop = isDroppingSoon(ev) && !state.going[ev.id];
+  const start = new Date(isDrop ? ev.dropAt : ev.date), end = new Date(start.getTime() + (isDrop ? 30 : 180) * 60000);
+  const fmt = d => d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
+  const title = isDrop ? `TICKET DROP: ${ev.title}` : ev.title;
+  const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//TicketWatch//v7//EN','BEGIN:VEVENT',`UID:${ev.id}@tw`,`DTSTART:${fmt(start)}`,`DTEND:${fmt(end)}`,`SUMMARY:${title}`,`LOCATION:${v.name}${v.city?', '+v.city:''}`,`DESCRIPTION:${(ev.note||'Ticket Watch').replace(/\n/g,' ')}`,'END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], {type:'text/calendar'})); a.download = `${ev.id}.ics`; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+  toast(isDrop ? 'Drop reminder saved' : 'Added to Calendar');
+}
+
+function filteredEvents(){
+  const q = state.query.trim().toLowerCase();
+  return allEvents().filter(ev => {
+    const v = venueOf(ev);
+    if(v.mi > state.maxMi) return false;
+    if(state.tab === 'starred' && !state.starred.has(ev.id)) return false;
+    if(state.tab === 'going' && !state.going[ev.id]) return false;
+    if(GENRES[state.tab] && ev.cat !== state.tab) return false;
+    if(state.venue !== 'all' && ev.venue !== state.venue) return false;
+    if(state.under50 && bestPrice(ev) > 50) return false;
+    if(state.dropsSoon && !isDroppingSoon(ev)) return false;
+    if(state.belowFace && !isBelowFace(ev)) return false;
+    if(q){
+      if(!`${ev.title} ${ev.tag} ${ev.cat} ${v.name} ${v.city} ${ev.note||''} ${ev.opener||''}`.toLowerCase().includes(q)) return false;
+    }
+    return true;
+  }).sort((a,b) => state.sort === 'price' ? bestPrice(a) - bestPrice(b) : new Date(a.date) - new Date(b.date)).slice(0, 95);
+}
+
+function renderTabs(){
+  const inRange = allEvents().filter(ev => venueOf(ev).mi <= state.maxMi);
+  const defs = [
+    ['all','All', inRange.length],
+    ['going', `${I.ticket} Going`, Object.keys(state.going).length],
+    ['starred', `${I.star} Saved`, state.starred.size],
+    ...Object.entries(GENRES).map(([k,g]) => [k, `${g.icon} ${g.label}`, inRange.filter(e=>e.cat===k).length])
+  ];
+  $('tabs').innerHTML = defs.map(([k,lbl,cnt]) =>
+    `<button type="button" class="tab${state.tab===k?' on':''}" data-tab="${k}">${lbl}${cnt?` <span class="cnt">${cnt}</span>`:''}</button>`
+  ).join('');
+}
+
+function renderDock(){
+  const vChips = [
+    `<span class="dock-lbl">Venues</span>`,
+    `<button type="button" class="chip${state.venue==='all'?' on':''}" data-venue="all">All</button>`,
+    ...Object.entries(VENUES).filter(([,v]) => v.mi <= state.maxMi).map(([k,v]) =>
+      `<button type="button" class="chip${state.venue===k?' on':''}" data-venue="${k}">${esc(v.short)}</button>`
+    )
+  ];
+  $('venue-row').innerHTML = vChips.join('');
+
+  const hasAny = state.venue !== 'all' || state.under50 || state.dropsSoon || state.belowFace || state.sort !== 'date' || state.query || state.tab !== 'all' || state.maxMi !== 300;
+  const qChips = [
+    `<span class="dock-lbl">Radius</span>`,
+    `<button type="button" class="chip cyan${state.maxMi===50?' on':''}" data-mi="50">≤ 50 mi</button>`,
+    `<button type="button" class="chip cyan${state.maxMi===100?' on':''}" data-mi="100">≤ 100 mi</button>`,
+    `<button type="button" class="chip cyan${state.maxMi===300?' on':''}" data-mi="300">≤ 300 mi</button>`,
+    `<span class="dock-lbl" style="margin-left:4px">Filter</span>`,
+    `<button type="button" class="chip gold${state.dropsSoon?' on':''}" data-q="drops">${I.fire} Drops Soon</button>`,
+    `<button type="button" class="chip green${state.belowFace?' on':''}" data-q="below">💚 Under Face</button>`,
+    `<button type="button" class="chip${state.under50?' on':''}" data-q="under50">💸 Under $50</button>`,
+    `<button type="button" class="chip${state.sort==='price'?' on':''}" data-q="sort">${state.sort==='price'?'Price ↑':'Sort: Price'}</button>`,
+    hasAny ? `<button type="button" class="chip reset" data-q="reset">Reset</button>` : ''
+  ].filter(Boolean);
+  $('quick-row').innerHTML = qChips.join('');
+}
+
+function cardHTML(ev){
+  const v = venueOf(ev), gInfo = genreOf(ev.cat), dt = new Date(ev.date);
+  const starred = state.starred.has(ev.id), going = state.going[ev.id], hit = isTargetHit(ev), drop = isDroppingSoon(ev);
+  const code = state.codes[ev.id], wx = weatherFor(ev), mult = state.qty;
+  const img = eventPhoto(ev);
+
+  const board = vendorLeaderboard(ev);
+  const bestV = board[0], secondV = board[1];
+  const diffPct = Number.isFinite(ev.aftermarket) && ev.aftermarket > 0 ? Math.round((ev.aftermarket - ev.price) / ev.price * 100) : null;
+
+  let badges = '';
+  if(going) badges += `<span class="pill going">${I.check} Going</span>`;
+  else if(hit) badges += `<span class="pill hit">${I.bell} Target Hit</span>`;
+  if(v.mi >= 100) badges += `<span class="pill trip">🚗 Road Trip · ${v.mi} mi</span>`;
+  if(drop && !going) badges += `<span class="pill drop">${I.fire} ${esc(ev.dropType || 'On Sale Soon')}</span>`;
+  if(code && !going) badges += `<button type="button" class="pill code" data-copy-code="${esc(code)}">${I.key} ${esc(code)} (Copy)</button>`;
+  if(wx) badges += `<span class="pill wx">${esc(wx)}</span>`;
+
+  const openerStrip = ev.opener
+    ? `<div class="opener-strip"><b>${ev.cat==='sports'?'Info':ev.cat==='comedy'?'Show':'Openers'}</b><span>${esc(ev.opener)}</span></div>`
+    : '';
+
+  const walletStrip = going ? `
+    <div class="wallet-strip">
+      <span class="wallet-seat">${I.ticket} ${esc([going.sec&&'Sec '+going.sec, going.row].filter(Boolean).join(' · ') || 'Tickets Secured')}</span>
+      <span class="wallet-acts">
+        <a class="mini-link" href="https://maps.google.com/?q=${encodeURIComponent(v.maps)}" target="_blank" rel="noopener" data-stop>${I.map} Map</a>
+        <a class="mini-link" href="https://spothero.com/search?q=${encodeURIComponent(v.parking)}" target="_blank" rel="noopener" data-stop>${I.car} Park</a>
+      </span>
+    </div>` : '';
+
+  const dropStrip = drop && !going ? `
+    <div class="drop-strip">
+      <span>${I.clock} Drop in <span class="drop-cd" data-cd="${esc(ev.dropAt)}">${fmtCountdown(ev.dropAt)}</span></span>
+      <button type="button" class="mini-link" data-cal="${esc(ev.id)}">${I.cal} Remind</button>
+    </div>` : '';
+
+  return `<article class="card${going?' going':hit?' target-hit':''}" data-open="${esc(ev.id)}" style="--g1:${gInfo.c1};--g2:${gInfo.c2}">
+    <div class="c-hero">
+      <img class="hero-bg" data-hero-img="${esc(ev.id)}" src="${esc(img)}" alt="" loading="lazy" onerror="onHeroErr(this, this.dataset.heroImg || '')">
+      ${sportsLogosHTML(ev)}
+      <div class="c-hero-top">
+        <div class="date-pill"><span>${esc(MON_FMT.format(dt))}</span><b>${esc(DAY_NUM.format(dt))}</b></div>
+        <div class="hero-right">
+          <button type="button" class="genre-badge" data-cat="${esc(ev.cat)}">${esc(ev.tag || gInfo.label)}</button>
+          <button type="button" class="star-btn${starred?' on':''}" data-star="${esc(ev.id)}" aria-label="Star">${starred?I.star:I.starOff}</button>
         </div>
       </div>
-
-      <div class="header-actions">
-        <button id="quickCompactBtn" class="btn" type="button" title="Toggle Compact / Expanded density">
-          <span aria-hidden="true">▤</span>
-          <span class="hide-sm">Compact</span>
-        </button>
-        <button id="customizeBtn" class="btn" type="button" title="Customize Liquid Glass theme">
-          <span aria-hidden="true">🎨</span>
-          <span class="hide-sm">Customize</span>
-        </button>
-        <button id="refreshBtn" class="btn btn-icon" type="button" title="Refresh events.json" aria-label="Refresh dataset">
-          <svg id="refreshIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
-            <path d="M21 3v5h-5" />
-          </svg>
-        </button>
-        <button id="addEventBtn" class="btn btn-primary" type="button">
-          <span>+</span>
-          <span class="hide-sm">Add Watch</span>
-        </button>
-        <button id="dataModalBtn" class="btn btn-ghost btn-icon" type="button" title="Export / Import watchlist" aria-label="Manage data">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="3" />
-            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
-          </svg>
-        </button>
+      <div class="c-hero-bot">
+        <div class="c-title">${esc(ev.title)}</div>
+        <div class="c-subrow">
+          <button type="button" class="c-vlink" data-venue="${esc(ev.venue)}">${I.pin} ${esc(v.name)}</button>
+          <span class="dist-tag">~${v.mi} mi</span>
+          <span>· ${esc(DAY_FMT.format(dt))}</span>
+        </div>
       </div>
     </div>
-  </header>
-
-  <main class="container">
-    <div id="placeholderBanner" class="notice-banner" role="note">
-      <span aria-hidden="true">ℹ️</span>
-      <div>
-        <strong>Floor / Pit Priority + Click Everything:</strong> Lowest <strong>Floor / Pit</strong> (or Courtside / Ice-Side) all-in prices are highlighted first on every card. Artist names, venues/maps, cities, tags, status badges, and marketplace cells are all clickable — tap any card background for the full detail drawer, Spotify/Wiki links &amp; 4-tier breakdown.
+    <div class="c-body">
+      <div class="cmp-meta">
+        <div class="cmp-title">${esc(ev.title)}</div>
+        <div class="cmp-sub">${esc(v.name)} (~${v.mi} mi) · ${esc(DAY_FMT.format(dt))}</div>
+        ${ev.opener ? `<div class="cmp-op">${esc(ev.opener)}</div>` : ''}
       </div>
+      ${openerStrip}
+      <div class="c-badges">${badges}</div>
+      <div class="price-bar">
+        <a class="pbox best" href="${esc(bestV.url)}" target="_blank" rel="noopener" data-stop title="Buy cheapest on ${esc(bestV.name)}">
+          <small><span>Best · ${esc(bestV.name)}</span><span>↗</span></small>
+          <div class="pval"><b>$${bestV.price * mult}</b><span class="pdelta">${mult===2?'for 2':'all-in'}</span></div>
+        </a>
+        <a class="pbox${diffPct!=null&&diffPct>=25?' hot':''}" href="${esc(secondV.url)}" target="_blank" rel="noopener" data-stop title="Check ${esc(secondV.name)}">
+          <small><span>${esc(secondV.name)}</span><span>↗</span></small>
+          <div class="pval">
+            <b>$${secondV.price * mult}</b>
+            <span class="pdelta">${diffPct!=null&&diffPct<0?`↓ ${Math.abs(diffPct)}%`:diffPct!=null&&diffPct>0?`+${diffPct}%`:'compare'}</span>
+          </div>
+        </a>
+      </div>
+      ${dropStrip}${walletStrip}
     </div>
+  </article>`;
+}
 
-    <div id="dropTicker" class="drop-ticker glass" aria-label="Live drop and Floor/Pit highlights"></div>
+function render(){
+  renderTabs();
+  renderDock();
+  $('search-clear').classList.toggle('show', !!state.query);
+  const qb = $('btn-qty');
+  $('lbl-qty').textContent = state.qty === 2 ? '2 Tickets' : '1 Ticket';
+  qb.classList.toggle('on', state.qty === 2);
+  const vb = $('btn-view');
+  $('ico-view').textContent = state.compact ? '☰' : '▦';
+  $('lbl-view').textContent = state.compact ? 'List' : 'Grid';
+  vb.classList.toggle('on', state.compact);
+  document.body.classList.toggle('compact', state.compact);
 
-    <section id="spotlightStrip" class="spotlight-grid" aria-label="Top Ticket Spotlights"></section>
+  const list = filteredEvents();
+  $('sub-status').textContent = `${list.length} events within ${state.maxMi} mi · PVD / Boston / CT / NYC / Philly`;
 
-    <section class="kpi-grid" aria-label="Dashboard summary">
-      <button type="button" class="kpi-card kpi-btn glass accent-1" data-kpi-filter="all" title="Show all events">
-        <span class="kpi-label">Visible Events</span>
-        <span id="kpiTotal" class="kpi-value tabular">0</span>
-        <span id="kpiTotalSub" class="kpi-sub">All hubs · tap to reset</span>
-      </button>
-      <button type="button" class="kpi-card kpi-btn glass accent-2" data-kpi-filter="180d" title="Show next 6 months">
-        <span class="kpi-label">In 6 Months</span>
-        <span id="kpiSoon180" class="kpi-value tabular">0</span>
-        <span id="kpiSoon30Sub" class="kpi-sub">0 in next 30d</span>
-      </button>
-      <button type="button" class="kpi-card kpi-btn glass" data-kpi-filter="watchlist" title="Filter to saved favorites">
-        <span class="kpi-label">Favorites</span>
-        <span id="kpiWatchlist" class="kpi-value tabular">0</span>
-        <span class="kpi-sub">Saved locally · tap</span>
-      </button>
-      <button type="button" class="kpi-card kpi-btn glass accent-3" data-kpi-filter="alerts" title="Filter to events hitting target price alert">
-        <span class="kpi-label">Alerts Hit</span>
-        <span id="kpiAlertsHit" class="kpi-value tabular">0</span>
-        <span class="kpi-sub">All-in ≤ target · tap</span>
-      </button>
-    </section>
+  if(!list.length){
+    $('feed').innerHTML = `<div class="empty"><b>Nothing matches those filters</b>Try expanding your radius to ≤ 300 mi, tap Reset, or add it yourself.<div style="margin-top:12px"><button type="button" class="hbtn pri" id="btn-add-empty">＋ Add a Show</button></div></div>`;
+    return;
+  }
 
-    <section class="controls-panel glass" aria-label="Quick tabs and filters">
-      <!-- Primary Hub Tabs -->
-      <div class="pill-strip primary-hub-strip">
-        <div id="hubPills" class="status-pills" role="tablist" aria-label="Quick access hubs"></div>
+  let html = '';
+  if(state.tab === 'starred'){
+    html += `<div class="sec-head"><span>Saved Shortlist</span><button type="button" class="sec-act" data-share-now>${I.share} Share List</button></div><div class="grid">${list.map(cardHTML).join('')}</div>`;
+  }else{
+    const goingList = state.tab === 'all' ? list.filter(e => state.going[e.id]) : [];
+    const rest = goingList.length ? list.filter(e => !state.going[e.id]) : list;
+    if(goingList.length) html += `<div class="sec-head"><span>${I.ticket} Going — Upcoming Wallet</span></div><div class="grid">${goingList.map(cardHTML).join('')}</div>`;
+    if(rest.length){
+      if(goingList.length) html += `<div class="sec-head"><span>Upcoming (${rest.length})</span></div>`;
+      html += `<div class="grid">${rest.map(cardHTML).join('')}</div>`;
+    }
+  }
+  $('feed').innerHTML = html;
+}
+
+function openEventSheet(id){
+  const ev = allEvents().find(e => e.id === id); if(!ev) return;
+  const v = venueOf(ev), gInfo = genreOf(ev.cat), dt = new Date(ev.date), wx = weatherFor(ev);
+  const g = state.going[ev.id] || null, target = state.targets[ev.id] || '', code = state.codes[ev.id] || '';
+  const drop = isDroppingSoon(ev), isCustom = state.custom.some(c => c.id === ev.id);
+  const mult = state.qty;
+  const board = vendorLeaderboard(ev);
+  const top4 = board.slice(0, 4), rest = board.slice(4);
+  const cleanArtist = ev.title.replace(/\([^)]*\)/g,'').split(/[—:&]/)[0].split(/\bw\//i)[0].trim();
+  const setlistUrl = `https://www.setlist.fm/search?query=${encodeURIComponent(cleanArtist)}`;
+  const showSetlist = ev.cat !== 'sports' && ev.cat !== 'comedy' && !/emo night|trl party|theme night/i.test(ev.title + ' ' + (ev.tag||''));
+  const viewSeatUrl = `https://aviewfrommyseat.com/search/?q=${v.avfms || encodeURIComponent(v.name)}`;
+
+  const renderVendorRow = (r, idx) => `
+    <a class="v-row${idx===0?' cheapest':''}" href="${esc(r.url)}" target="_blank" rel="noopener">
+      <div class="v-left">
+        <div class="v-name">${esc(r.name)}${idx===0?' <span class="v-tag">Best Price</span>':''}</div>
+        <div class="v-fee">${esc(r.fee)}</div>
       </div>
-
-      <!-- Always-visible Search + Filters Toggle Row -->
-      <div class="ios-search-toolbar">
-        <div class="input-group search-group">
-          <label class="input-label sr-only" for="searchInput">Search</label>
-          <input id="searchInput" class="control-input" type="search" placeholder="Search artist, band, team, venue…" autocomplete="off" />
-        </div>
-        <button id="toggleFiltersBtn" class="btn filter-drawer-btn" type="button" aria-expanded="false" aria-controls="moreFiltersPanel">
-          <span aria-hidden="true">☰</span>
-          <span>Filters</span>
-          <span id="activeFilterCount" class="filter-count-pill" hidden>0</span>
-        </button>
+      <div class="v-right">
+        <span class="v-price">$${r.price * mult}</span>
+        <span class="v-go">${mult===2?'for 2 · ':''}Open ↗</span>
       </div>
+    </a>`;
 
-      <!-- Collapsible Secondary Controls (expanded on desktop, collapsed by default on iOS for a calm screen) -->
-      <div id="moreFiltersPanel" class="more-filters-panel">
-        <div class="ios-seg-row">
-          <div id="groupModeSeg" class="seg-group" role="group" aria-label="Section grouping mode">
-            <button type="button" class="seg-btn active" data-groupmode="hub">By Hub</button>
-            <button type="button" class="seg-btn" data-groupmode="status">By Status</button>
-          </div>
-          <div id="priceModeSeg" class="seg-group" role="group" aria-label="Price display mode">
-            <button type="button" class="seg-btn active" data-pricemode="per">Per Ticket</button>
-            <button id="totalModeBtn" type="button" class="seg-btn" data-pricemode="total">2-Seat Total</button>
-          </div>
-          <div id="windowSeg" class="seg-group" role="group" aria-label="Lookahead date window">
-            <button type="button" class="seg-btn" data-window="30">30d</button>
-            <button type="button" class="seg-btn active" data-window="180">6 Mo (180d)</button>
-            <button type="button" class="seg-btn" data-window="all">All Dates</button>
-          </div>
+  const showCodeAuto = drop || !!code;
+  const vendorSection = `
+    <div class="box">
+      <div class="box-h">
+        <span>Who Has It Cheapest (${mult===2?'2 Tickets':'Per Ticket'})</span>
+        <button type="button" class="link-btn" data-toggle="price-edit">Update</button>
+      </div>
+      <div class="v-list">${top4.map((r,i)=>renderVendorRow(r,i)).join('')}</div>
+      ${rest.length ? `
+        <button type="button" class="more-vendors-btn" data-toggle="more-vendors">Show ${rest.length} more vendors ▾</button>
+        <div class="more-vendors-wrap" id="more-vendors" hidden><div class="v-list">${rest.map(r=>renderVendorRow(r,9)).join('')}</div></div>
+      ` : ''}
+      <div class="edit-drawer" id="price-edit" hidden>
+        <div class="field-grid-3">
+          <div class="field"><label for="in-price">Primary ($)</label><input type="number" id="in-price" min="1" placeholder="${ev.price}" value="${state.overrides[ev.id]?.price || ''}"></div>
+          <div class="field"><label for="in-am">Resale ($)</label><input type="number" id="in-am" min="1" placeholder="${ev.aftermarket||''}" value="${state.overrides[ev.id]?.aftermarket || ''}"></div>
+          <div class="field"><label for="in-target">Alert ≤ ($)</label><input type="number" id="in-target" min="1" placeholder="${Math.max(15,bestPrice(ev)-10)}" value="${target}"></div>
         </div>
-
-        <div class="filter-row">
-          <div class="input-group">
-            <label class="input-label" for="regionSelect">Area</label>
-            <select id="regionSelect" class="control-select">
-              <option value="all" selected>All Areas (+ National)</option>
-              <option value="providence">Providence, RI</option>
-              <option value="worcester">Worcester (The Palladium)</option>
-              <option value="mansfield">Mansfield (Xfinity)</option>
-              <option value="foxborough">Foxborough (Gillette)</option>
-              <option value="boston">Boston (TD / Fenway)</option>
-              <option value="national">National / Touring</option>
-            </select>
-          </div>
-          <div class="input-group">
-            <label class="input-label" for="tierSelect">Section Tier</label>
-            <select id="tierSelect" class="control-select">
-              <option value="floor" selected>🔥 Floor / Pit / Courtside</option>
-              <option value="100">Lower Bowl (100s)</option>
-              <option value="200">Club / Mezz (200s)</option>
-              <option value="300">Balcony / Upper (300s)</option>
-              <option value="all">Best (All Tiers)</option>
-            </select>
-          </div>
-          <div class="input-group">
-            <label class="input-label" for="seatsSelect">Min Seats</label>
-            <select id="seatsSelect" class="control-select">
-              <option value="1">1+ seat</option>
-              <option value="2" selected>2+ seats</option>
-              <option value="3">3+ seats</option>
-              <option value="4">4+ seats</option>
-            </select>
-          </div>
-          <div class="input-group">
-            <label class="input-label" for="sortSelect">Sort By</label>
-            <select id="sortSelect" class="control-select">
-              <option value="event" selected>Soonest Event Date</option>
-              <option value="price">Lowest Floor/Pit Price</option>
-              <option value="overall">Lowest Overall (Any Tier)</option>
-              <option value="savings">Biggest Savings ($ Spread)</option>
-              <option value="drive">Closest Drive Time</option>
-              <option value="priority">Priority Score</option>
-              <option value="drop">Drop Date</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="drawer-subhead">Genres &amp; Show Types</div>
-        <div id="genrePills" class="genre-strip" role="tablist" aria-label="Filter by music genre or show type"></div>
-
-        <div class="drawer-subhead">Quick Filters</div>
-        <div class="smart-filter-row">
-          <button id="weekendToggleBtn" type="button" class="pill smart-pill" aria-pressed="false">🗓️ Weekend Only (Fri–Sun)</button>
-          <div class="smart-group" role="group" aria-label="Max price filter">
-            <span class="smart-label">Max Price:</span>
-            <button type="button" class="smart-chip active" data-maxprice="any">Any</button>
-            <button type="button" class="smart-chip" data-maxprice="75">≤$75</button>
-            <button type="button" class="smart-chip" data-maxprice="150">≤$150</button>
-            <button type="button" class="smart-chip" data-maxprice="250">≤$250</button>
-            <button type="button" class="smart-chip" data-maxprice="400">≤$400</button>
-          </div>
-          <div class="smart-group" role="group" aria-label="Drive time filter">
-            <span class="smart-label">Drive:</span>
-            <button type="button" class="smart-chip active" data-drive="all">All</button>
-            <button type="button" class="smart-chip" data-drive="30">≤30m</button>
-            <button type="button" class="smart-chip" data-drive="60">≤60m</button>
-            <button type="button" class="smart-chip" data-drive="90">≤90m</button>
-            <button type="button" class="smart-chip" data-drive="national">National</button>
-          </div>
+        <button type="button" class="btn-full" style="margin-top:8px" data-save-price="${esc(ev.id)}">Save Updated Prices</button>
+      </div>
+      <div id="code-drawer"${showCodeAuto ? '' : ' hidden'}>
+        <div class="code-bar">
+          <input id="in-code" placeholder="Presale code (e.g. EMO2027)" value="${esc(code)}">
+          <button type="button" class="btn-ghost" style="flex:none" data-save-code="${esc(ev.id)}">Save</button>
+          ${code ? `<button type="button" class="btn-ghost on" style="flex:none" data-copy-code="${esc(code)}">${I.key} Copy</button>` : ''}
         </div>
       </div>
-    </section>
+      ${!showCodeAuto ? `<button type="button" class="more-vendors-btn" style="margin-top:6px" data-toggle="code-drawer">+ Add Presale Code</button>` : ''}
+    </div>`;
 
-    <div class="sections-toolbar">
-      <span class="sections-toolbar-label">Events</span>
-      <button id="toggleAllSectionsBtn" type="button" class="btn btn-ghost sections-collapse-btn">Collapse All</button>
-    </div>
-
-    <div id="sectionsContainer"></div>
-  </main>
-
-  <!-- Floating Side-by-Side Compare Tray -->
-  <div id="compareTray" class="compare-tray glass" role="region" aria-label="Compare selected events" hidden>
-    <div id="compareTrayChips" class="compare-tray-chips"></div>
-    <div class="compare-tray-actions">
-      <button id="clearCompareBtn" type="button" class="btn btn-ghost" style="padding:0.35rem 0.6rem;font-size:0.74rem;">Clear</button>
-      <button id="openCompareBtn" type="button" class="btn btn-primary" style="padding:0.4rem 0.82rem;font-size:0.76rem;">Compare Side-by-Side</button>
-    </div>
-  </div>
-
-  <!-- Side-by-Side Compare Modal -->
-  <div id="compareModal" class="modal-backdrop detail-backdrop" role="dialog" aria-modal="true" aria-labelledby="compareModalTitle">
-    <div class="modal-card detail-card glass" style="max-width:920px;width:min(920px,96vw);">
-      <div class="detail-drag-handle" aria-hidden="true"></div>
-      <div class="modal-head">
-        <h2 id="compareModalTitle" class="modal-title">Side-by-Side Ticket Comparison</h2>
-        <button class="btn btn-ghost btn-icon" type="button" data-close-modal="compareModal" aria-label="Close">✕</button>
-      </div>
-      <div id="compareModalContent"></div>
-    </div>
-  </div>
-
-  <button id="topBtn" class="top-btn" type="button" aria-label="Back to top" title="Back to top">↑</button>
-
-  <!-- Customize Liquid Glass Modal -->
-  <div id="customizeModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="customizeModalTitle">
-    <div class="modal-card glass">
-      <div class="modal-head">
-        <h2 id="customizeModalTitle" class="modal-title">Customize Liquid Glass</h2>
-        <button class="btn btn-ghost btn-icon" type="button" data-close-modal="customizeModal" aria-label="Close">✕</button>
-      </div>
-
-      <div class="input-label" style="margin-bottom:0.4rem;">Glass Tint Mode</div>
-      <div class="seg-group" style="width:100%; display:grid; grid-template-columns:1fr 1fr; margin-bottom:0.95rem;">
-        <button type="button" class="seg-btn active" data-mode-btn="dark">Dark Glass</button>
-        <button type="button" class="seg-btn" data-mode-btn="light">Light Glass</button>
-      </div>
-
-      <div class="input-label" style="margin-bottom:0.4rem;">Animation Intensity</div>
-      <div id="animSeg" class="seg-group" style="width:100%; display:grid; grid-template-columns:1fr 1fr 1fr; margin-bottom:0.95rem;">
-        <button type="button" class="seg-btn active" data-anim-btn="full">Full Energy</button>
-        <button type="button" class="seg-btn" data-anim-btn="subtle">Subtle</button>
-        <button type="button" class="seg-btn" data-anim-btn="off">Off</button>
-      </div>
-
-      <div class="input-label" style="margin-bottom:0.4rem;">Mobile Haptics (Android / Pixel)</div>
-      <div style="display:flex; gap:0.5rem; align-items:center; margin-bottom:0.25rem;">
-        <div id="hapticsSeg" class="seg-group" style="flex:1; display:grid; grid-template-columns:1fr 1fr;">
-          <button type="button" class="seg-btn active" data-haptics-btn="on">On</button>
-          <button type="button" class="seg-btn" data-haptics-btn="off">Off</button>
+  const walletSection = g ? `
+    <div class="box going-box">
+      <div class="box-h"><span>${I.ticket} My Ticket Wallet</span><button type="button" class="link-btn" data-toggle="wallet-edit">Edit</button></div>
+      <div class="wallet-summary">
+        <div>
+          <b>${esc([g.sec&&'Sec '+g.sec, g.row].filter(Boolean).join(' · ') || 'Tickets Secured')}</b>
+          <small>${g.paid ? `Paid $${g.paid} ea ($${g.paid*2} for 2)` : 'Tap Edit to log section & price paid'}</small>
         </div>
-        <button id="testHapticBtn" type="button" class="btn btn-ghost" style="padding:0.42rem 0.72rem; font-size:0.74rem; white-space:nowrap;">Test Pulse</button>
+        <button type="button" class="btn-ghost danger" style="padding:6px 10px" data-rm-going="${esc(ev.id)}">Remove</button>
       </div>
-      <div style="font-size:0.67rem; color:var(--text-muted); margin-bottom:0.75rem;">iOS Safari restricts web vibration — Android/Pixel uses real vibration, while iPhone gets crisp native press feedback plus an optional soft UI sound tick below.</div>
-
-      <div class="input-label" style="margin-bottom:0.4rem;">Soft UI Tick Sound (Optional for iPhone)</div>
-      <div id="soundSeg" class="seg-group" style="width:100%; display:grid; grid-template-columns:1fr 1fr; margin-bottom:0.95rem;">
-        <button type="button" class="seg-btn" data-sound-btn="on">On</button>
-        <button type="button" class="seg-btn active" data-sound-btn="off">Off</button>
-      </div>
-
-      <div class="input-label" style="margin-bottom:0.45rem;">Color Preset</div>
-      <div class="swatch-grid">
-        <button type="button" class="swatch-btn active" data-theme-btn="aurora">
-          <span class="swatch-dot" style="background:linear-gradient(135deg,#38bdf8,#818cf8,#34d399);"></span>Aurora
-        </button>
-        <button type="button" class="swatch-btn" data-theme-btn="sunset">
-          <span class="swatch-dot" style="background:linear-gradient(135deg,#fb7185,#f59e0b,#ec4899);"></span>Sunset
-        </button>
-        <button type="button" class="swatch-btn" data-theme-btn="emerald">
-          <span class="swatch-dot" style="background:linear-gradient(135deg,#10b981,#06b6d4,#84cc16);"></span>Emerald
-        </button>
-        <button type="button" class="swatch-btn" data-theme-btn="ocean">
-          <span class="swatch-dot" style="background:linear-gradient(135deg,#60a5fa,#2dd4bf,#a78bfa);"></span>Ocean
-        </button>
-        <button type="button" class="swatch-btn" data-theme-btn="berry">
-          <span class="swatch-dot" style="background:linear-gradient(135deg,#e879f9,#fb7185,#818cf8);"></span>Berry
-        </button>
-        <button type="button" class="swatch-btn" data-theme-btn="patriots">
-          <span class="swatch-dot" style="background:linear-gradient(135deg,#ef4444,#1d4ed8,#94a3b8);"></span>Patriots
-        </button>
-      </div>
-
-      <div class="slider-row">
-        <div class="slider-head">
-          <label for="blurSlider">Frosted Blur Intensity</label>
-          <span id="blurValue" class="tabular">28px</span>
+      <div class="edit-drawer" id="wallet-edit" hidden>
+        <div class="field-grid">
+          <div class="field"><label for="in-sec">Section / GA</label><input id="in-sec" placeholder="e.g. GA Floor or Sec 216" value="${esc(g.sec||'')}"></div>
+          <div class="field"><label for="in-row">Row / Seats</label><input id="in-row" placeholder="e.g. Row 8, 3–4" value="${esc(g.row||'')}"></div>
         </div>
-        <input id="blurSlider" class="glass-slider" type="range" min="8" max="36" step="1" value="28" />
-      </div>
-
-      <div class="slider-row">
-        <div class="slider-head">
-          <label for="meshSlider">Ambient Color Glow</label>
-          <span id="meshValue" class="tabular">94%</span>
+        <div class="inline-form" style="margin-top:8px">
+          <input type="number" id="in-paid" min="0" placeholder="Paid per ticket ($)" value="${g.paid||''}">
+          <button type="button" class="btn-ghost on" style="flex:none;padding:9px 14px" data-save-going="${esc(ev.id)}">Save</button>
         </div>
-        <input id="meshSlider" class="glass-slider" type="range" min="20" max="100" step="2" value="94" />
       </div>
-
-      <div class="slider-row">
-        <div class="slider-head">
-          <label for="alphaSlider">Glass Surface Frostiness</label>
-          <span id="alphaValue" class="tabular">56%</span>
+    </div>` : `
+    <div class="box">
+      <button type="button" class="btn-ghost" style="width:100%" data-toggle="wallet-edit">${I.ticket} Mark as Going (Log Seats)</button>
+      <div class="edit-drawer" id="wallet-edit" hidden>
+        <div class="field-grid">
+          <div class="field"><label for="in-sec">Section / GA</label><input id="in-sec" placeholder="e.g. GA Floor or Sec 216"></div>
+          <div class="field"><label for="in-row">Row / Seats</label><input id="in-row" placeholder="e.g. Row 8, 3–4"></div>
         </div>
-        <input id="alphaSlider" class="glass-slider" type="range" min="28" max="88" step="2" value="56" />
-      </div>
-
-      <div class="divider"></div>
-      <div class="input-group" style="margin-bottom:0.85rem;">
-        <label class="input-label" for="seatgeekClientIdInput">Optional: Live SeatGeek API Client ID (for nationwide search)</label>
-        <input id="seatgeekClientIdInput" class="control-input" type="text" autocomplete="off" spellcheck="false" placeholder="Leave blank for instant marketplace links" />
-        <span style="font-size:0.68rem; color:var(--text-muted); margin-top:0.2rem;">
-          Stored only in this browser's <code>localStorage</code>. Queries SeatGeek's public API for any artist, band, or comedian when provided.
-        </span>
-      </div>
-      <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem;">
-        <button id="compactToggle" class="btn" type="button">Compact Cards: Off</button>
-        <div id="swStatusBadge" style="font-size:0.7rem;color:var(--text-muted);margin-bottom:0.55rem;text-align:center;">App Status: Checking offline cache…</div>
-        <button id="resetThemeBtn" class="btn btn-ghost" type="button">Reset Style</button>
-      </div>
-    </div>
-  </div>
-
-  
-  <!-- Full Tour View Modal -->
-  <div id="tourModal" class="modal-backdrop detail-backdrop" role="dialog" aria-modal="true" aria-labelledby="tourModalTitle">
-    <div id="tourModalCard" class="modal-card detail-card tour-modal-card glass">
-      <div id="tourModalContent"></div>
-    </div>
-  </div>
-
-  <!-- Event Detail Drawer / Modal -->
-  <div id="detailModal" class="modal-backdrop detail-backdrop" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
-    <div id="detailModalCard" class="modal-card detail-card glass">
-      <div class="detail-drag-handle" aria-hidden="true"></div>
-      <div id="detailModalContent"></div>
-    </div>
-  </div>
-
-  <!-- Price Alert Modal -->
-  <div id="alertModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="alertModalTitle">
-    <div class="modal-card glass">
-      <div class="modal-head">
-        <h2 id="alertModalTitle" class="modal-title">Target All-In Price Alert</h2>
-        <button class="btn btn-ghost btn-icon" type="button" data-close-modal="alertModal" aria-label="Close">✕</button>
-      </div>
-      <p id="alertEventName" style="margin:0 0 0.75rem; font-size:0.82rem; color:var(--text-secondary);"></p>
-      <div class="input-group">
-        <label class="input-label" for="alertPriceInput">Alert when all-in price ≤ ($ USD per ticket)</label>
-        <input id="alertPriceInput" class="control-input tabular" type="number" min="1" step="1" placeholder="e.g. 150" />
-      </div>
-      <p style="margin:0.55rem 0 0; font-size:0.72rem; color:var(--text-muted);">
-        Stored locally via <code>localStorage</code>. Cards glow emerald whenever an eligible marketplace meets or beats your target.
-      </p>
-      <div class="modal-actions">
-        <button id="clearAlertBtn" class="btn btn-ghost" type="button">Clear Alert</button>
-        <button class="btn" type="button" data-close-modal="alertModal">Cancel</button>
-        <button id="saveAlertBtn" class="btn btn-primary" type="button">Save Alert</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Add Custom Watch Event Modal -->
-  <div id="addModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="addModalTitle">
-    <div class="modal-card glass">
-      <div class="modal-head">
-        <h2 id="addModalTitle" class="modal-title">Add Custom Watch</h2>
-        <button class="btn btn-ghost btn-icon" type="button" data-close-modal="addModal" aria-label="Close">✕</button>
-      </div>
-      <form id="addEventForm">
-        <div class="form-grid">
-          <div class="input-group form-full">
-            <label class="input-label" for="newTitle">Event Title</label>
-            <input id="newTitle" class="control-input" required placeholder="e.g. Red Sox Opening Day 2027" />
-          </div>
-          <div class="input-group">
-            <label class="input-label" for="newVenue">Venue</label>
-            <input id="newVenue" class="control-input" required placeholder="Fenway Park" />
-          </div>
-          <div class="input-group">
-            <label class="input-label" for="newRegion">Area</label>
-            <select id="newRegion" class="control-select">
-              <option value="providence">Providence, RI</option>
-              <option value="worcester">Worcester (The Palladium)</option>
-            <option value="mansfield">Mansfield (Xfinity)</option>
-              <option value="foxborough">Foxborough (Gillette)</option>
-              <option value="boston">Boston (TD / Fenway)</option>
-              <option value="national">National / Touring</option>
-            </select>
-          </div>
-          <div class="input-group">
-            <label class="input-label" for="newHub">Section Tab</label>
-            <select id="newHub" class="control-select">
-              <option value="concerts">Concerts</option>
-              <option value="comedy">Comedy</option>
-              <option value="celtics">Celtics</option>
-              <option value="bruins">Bruins</option>
-              <option value="other">Patriots / Other</option>
-            </select>
-          </div>
-          <div class="input-group">
-            <label class="input-label" for="newStatus">Status</label>
-            <select id="newStatus" class="control-select">
-              <option value="on_sale">On Sale</option>
-              <option value="dropping_soon">Dropping Soon</option>
-              <option value="presale">Presale</option>
-              <option value="live">Live</option>
-            </select>
-          </div>
-          <div class="input-group">
-            <label class="input-label" for="newEventDate">Event Date &amp; Time</label>
-            <input id="newEventDate" class="control-input" type="datetime-local" required />
-          </div>
-          <div class="input-group">
-            <label class="input-label" for="newPriority">Priority Score (1–100)</label>
-            <input id="newPriority" class="control-input tabular" type="number" min="1" max="100" value="85" />
-          </div>
-          <div class="input-group">
-            <label class="input-label" for="newTmPrice">Ticketmaster All-In ($)</label>
-            <input id="newTmPrice" class="control-input tabular" type="number" min="0" value="150" />
-          </div>
-          <div class="input-group">
-            <label class="input-label" for="newSgPrice">SeatGeek All-In ($)</label>
-            <input id="newSgPrice" class="control-input tabular" type="number" min="0" value="145" />
-          </div>
-          <div class="input-group">
-            <label class="input-label" for="newShPrice">StubHub All-In ($)</label>
-            <input id="newShPrice" class="control-input tabular" type="number" min="0" value="160" />
-          </div>
-          <div class="input-group">
-            <label class="input-label" for="newVsPrice">Vivid Seats All-In ($)</label>
-            <input id="newVsPrice" class="control-input tabular" type="number" min="0" value="155" />
-          </div>
-          <div class="input-group">
-            <label class="input-label" for="newSeats">Est. Seats Available</label>
-            <input id="newSeats" class="control-input tabular" type="number" min="1" value="4" />
-          </div>
+        <div class="inline-form" style="margin-top:8px">
+          <input type="number" id="in-paid" min="0" placeholder="Paid per ticket ($)">
+          <button type="button" class="btn-ghost on" style="flex:none;padding:9px 14px" data-save-going="${esc(ev.id)}">Save</button>
         </div>
-        <div class="modal-actions">
-          <button class="btn" type="button" data-close-modal="addModal">Cancel</button>
-          <button class="btn btn-primary" type="submit">Add to Dashboard</button>
+      </div>
+    </div>`;
+
+  const cheatSheetSection = `
+    <div class="box">
+      <div class="box-h"><span>Show-Night Info</span><span>${esc(v.name)} (~${v.mi} mi)</span></div>
+      <div class="fact-list">
+        ${ev.opener ? `<div class="fact-row"><span class="fact-k">${I.mic} ${ev.cat==='sports'?'Matchup':ev.cat==='comedy'?'Show':'Openers'}</span><span class="fact-v">${esc(ev.opener)}</span></div>` : ''}
+        <div class="fact-row"><span class="fact-k">${I.traffic} Event Traffic</span><span class="fact-v warn">${esc(v.traffic)}</span></div>
+        <div class="fact-row"><span class="fact-k">${I.clock} Doors</span><span class="fact-v">${esc(v.doors)}</span></div>
+        <div class="fact-row"><span class="fact-k">${I.bag} Bag Rule</span><span class="fact-v">${esc(v.bag)}</span></div>
+        ${wx ? `<div class="fact-row"><span class="fact-k">Forecast</span><span class="fact-v">${esc(wx)}</span></div>` : ''}
+      </div>
+      ${ev.note ? `<p style="font-size:.78rem;color:var(--dim);margin-top:8px">${esc(ev.note)}</p>` : ''}
+      <div class="btn-row" style="margin-top:10px">
+        <button type="button" class="btn-ghost" data-cal="${esc(ev.id)}">${I.cal} Calendar</button>
+        <a class="btn-ghost" data-stop href="https://maps.google.com/?q=${encodeURIComponent(v.maps)}" target="_blank" rel="noopener">${I.map} Maps</a>
+        <a class="btn-ghost" data-stop href="https://spothero.com/search?q=${encodeURIComponent(v.parking)}" target="_blank" rel="noopener">${I.car} Park</a>
+        <a class="btn-ghost" data-stop href="${viewSeatUrl}" target="_blank" rel="noopener">${I.eye} Seat Views</a>
+        ${showSetlist ? `<a class="btn-ghost" href="${setlistUrl}" target="_blank" rel="noopener" data-stop>${I.setlist} Setlist ↗</a>` : ''}
+      </div>
+    </div>`;
+
+  const bodyOrder = g
+    ? walletSection + cheatSheetSection + vendorSection
+    : vendorSection + walletSection + cheatSheetSection;
+
+  $('sheet').innerHTML = `
+    <div class="sh-hero" style="--g1:${gInfo.c1};--g2:${gInfo.c2}">
+      <img class="hero-bg" src="${esc(eventPhoto(ev))}" alt="" onerror="onHeroErr(this, this.dataset.heroImg || '')">
+      ${sportsLogosHTML(ev)}
+      <button type="button" class="sh-close" data-close aria-label="Close">✕</button>
+      <div class="sh-hero-txt">
+        <h2>${esc(ev.title)}</h2>
+        <p>${esc(DAY_FMT.format(dt))} · ${esc(TIME_FMT.format(dt))} · ${esc(v.name)}${v.city?` (${esc(v.city)})`:''}</p>
+      </div>
+    </div>
+    <div class="sh-body">
+      ${bodyOrder}
+      ${isCustom ? `<button type="button" class="btn-ghost danger" data-del-custom="${esc(ev.id)}">Delete Custom Event</button>` : ''}
+    </div>`;
+
+  $('sheet').showModal();
+}
+
+function openAddSheet(){
+  $('sheet').innerHTML = `
+    <div class="sh-head">
+      <div><h2>Add a Show, Comedy or Game</h2><p>Anywhere within 300 miles</p></div>
+      <button type="button" class="sh-close" data-close aria-label="Close">✕</button>
+    </div>
+    <div class="sh-body">
+      <div class="field"><label for="add-title">Event Name</label><input id="add-title" placeholder="e.g. Pierce the Veil, Shane Gillis, or Bruins"></div>
+      <div class="field-grid">
+        <div class="field"><label for="add-cat">Category</label>
+          <select id="add-cat">${Object.entries(GENRES).map(([k,g])=>`<option value="${k}">${g.icon} ${g.label}</option>`).join('')}</select>
         </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- Data Management Modal -->
-  <div id="dataModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="dataModalTitle">
-    <div class="modal-card glass">
-      <div class="modal-head">
-        <h2 id="dataModalTitle" class="modal-title">Watchlist &amp; Data</h2>
-        <button class="btn btn-ghost btn-icon" type="button" data-close-modal="dataModal" aria-label="Close">✕</button>
+        <div class="field"><label for="add-venue">Venue</label>
+          <select id="add-venue">
+            ${Object.entries(VENUES).map(([k,v])=>`<option value="${k}">${esc(v.short)} (~${v.mi} mi)</option>`).join('')}
+            <option value="__custom__">Other club / venue…</option>
+          </select>
+        </div>
       </div>
-      <p style="margin:0 0 0.85rem; font-size:0.8rem; color:var(--text-secondary); line-height:1.45;">
-        Export your favorites, price alerts, custom events, and Liquid Glass theme settings as JSON to back up or sync between devices.
-      </p>
-      <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
-        <button id="exportJsonBtn" class="btn btn-primary" type="button">Export JSON</button>
-        <label class="btn" style="cursor:pointer;">
-          Import JSON
-          <input id="importJsonInput" type="file" accept="application/json,.json" hidden />
-        </label>
-        <button id="resetLocalBtn" class="btn btn-ghost" type="button" style="color:var(--status-red);">Reset Local State</button>
+      <div class="field" id="custom-venue-wrap" style="display:none">
+        <label for="add-venue-custom">Custom Venue Name</label>
+        <input id="add-venue-custom" placeholder="e.g. Madison Square Garden, AS220, The Sinclair">
       </div>
-      <div class="divider"></div>
-      <p style="margin:0; font-size:0.72rem; color:var(--text-muted); line-height:1.45;">
-        GitHub Pages ready under <code>gitmattinthehub</code>. Set <code>TICKETMASTER_API_KEY</code> and <code>SEATGEEK_CLIENT_ID</code> in repository Secrets to run <code>.github/workflows/update-prices.yml</code>.
-      </p>
+      <div class="field-grid">
+        <div class="field"><label for="add-date">Date & Time</label><input type="datetime-local" id="add-date" value="2027-03-15T20:00"></div>
+        <div class="field"><label for="add-opener">Openers / Notes</label><input id="add-opener" placeholder="e.g. Band A, Band B"></div>
+      </div>
+      <div class="field-grid">
+        <div class="field"><label for="add-price">Primary ($)</label><input type="number" id="add-price" min="1" value="40"></div>
+        <div class="field"><label for="add-am">Resale ($ opt.)</label><input type="number" id="add-am" min="1" placeholder="e.g. 55"></div>
+      </div>
+      <div class="field-grid">
+        <div class="field"><label for="add-drop">Presale Drop (opt.)</label><input type="datetime-local" id="add-drop"></div>
+        <div class="field"><label for="add-droptype">Presale Type</label>
+          <select id="add-droptype"><option value="">General On-Sale</option><option value="Artist Presale">Artist Presale</option><option value="Live Nation">Live Nation</option><option value="Venue Presale">Venue Presale</option></select>
+        </div>
+      </div>
+      <button type="button" class="btn-full" id="save-custom">Add to Watchlist</button>
+    </div>`;
+  $('sheet').showModal();
+  $('add-venue').addEventListener('change', e => {
+    $('custom-venue-wrap').style.display = e.target.value === '__custom__' ? 'block' : 'none';
+    if(e.target.value === '__custom__') $('add-venue-custom').focus();
+  });
+  setTimeout(() => $('add-title')?.focus(), 80);
+}
+
+function openSettingsSheet(){
+  const themes = [
+    ['neon','💜 Neon Punk'],
+    ['crimson','🔥 Crimson Metal'],
+    ['electric','⚡ Electric Blue'],
+    ['emerald','💚 Emerald Club'],
+    ['sunset','🌅 Sunset Synth'],
+    ['acid','☣️ Acid Venom'],
+    ['gold','👑 Cyber Gold'],
+    ['arctic','❄️ Arctic Neon']
+  ];
+  $('sheet').innerHTML = `
+    <div class="sh-head">
+      <div><h2>Vibe & Share</h2><p>Switch colors or text your shortlist</p></div>
+      <button type="button" class="sh-close" data-close aria-label="Close">✕</button>
     </div>
-  </div>
+    <div class="sh-body">
+      <div class="box">
+        <div class="box-h"><span>Color Theme</span></div>
+        <div class="theme-row">
+          ${themes.map(([k,l])=>`<button type="button" class="theme-opt${state.theme===k?' on':''}" data-set-theme="${k}">${l}</button>`).join('')}
+        </div>
+      </div>
+      <div class="box">
+        <div class="box-h"><span>Share Shortlist</span></div>
+        <p style="font-size:.82rem;color:var(--dim);margin-bottom:10px">Packs your starred shows, target prices, and presale codes into a 1-tap link to text over.</p>
+        <button type="button" class="btn-full" data-share-now>${I.share} Copy Shortlist Link</button>
+      </div>
+    </div>`;
+  $('sheet').showModal();
+}
 
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+async function shareShortlist(){
+  const payload = {s:[...state.starred], t:state.targets, c:state.codes};
+  const hash = '#share=' + btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+  const url = location.href.split('#')[0] + hash;
+  if(navigator.share){
+    try{ await navigator.share({title:'Our Show & Game Shortlist', text:'Check out the shows & games I starred:', url}); return; }catch{}
+  }
+  try{ await navigator.clipboard.writeText(url); toast('Shortlist link copied — ready to text'); }
+  catch{ prompt('Copy this shortlist link:', url); }
+}
 
-  <script src="./app.js" defer></script>
+function checkIncomingShare(){
+  if(!location.hash.startsWith('#share=')) return;
+  try{
+    const data = JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(7)))));
+    const count = (data.s || []).length;
+    if(!count) return;
+    $('import-banner').innerHTML = `
+      <div class="banner">
+        <div><b>Shared Shortlist (${count} item${count===1?'':'s'})</b><small>Import starred picks, targets & codes?</small></div>
+        <div class="banner-btns">
+          <button type="button" class="btn-sm pri" id="btn-import-yes">Import</button>
+          <button type="button" class="btn-sm sec" id="btn-import-no">Dismiss</button>
+        </div>
+      </div>`;
+    $('btn-import-yes').onclick = () => {
+      for(const id of data.s || []) state.starred.add(id);
+      Object.assign(state.targets, data.t || {});
+      Object.assign(state.codes, data.c || {});
+      saveState();
+      history.replaceState(null, '', location.pathname + location.search);
+      $('import-banner').innerHTML = '';
+      render();
+      toast(`Imported ${count} item${count===1?'':'s'}`);
+    };
+    $('btn-import-no').onclick = () => {
+      history.replaceState(null, '', location.pathname + location.search);
+      $('import-banner').innerHTML = '';
+    };
+  }catch{}
+}
+
+document.addEventListener('click', async e => {
+  if(e.target.closest('[data-stop]')) return;
+
+  if(e.target.closest('#btn-home')){
+    state.tab='all'; state.venue='all'; state.under50=false; state.dropsSoon=false; state.belowFace=false; state.sort='date'; state.query=''; state.maxMi=300;
+    $('search').value=''; saveState(); render(); return;
+  }
+  if(e.target.closest('#btn-qty')){
+    state.qty = state.qty === 1 ? 2 : 1;
+    saveState(); render();
+    toast(state.qty === 2 ? 'Showing 2-ticket totals' : 'Showing single-ticket prices');
+    return;
+  }
+  if(e.target.closest('#btn-view')){
+    state.compact = !state.compact;
+    saveState(); render();
+    toast(state.compact ? 'Compact list view' : 'Photo grid view');
+    return;
+  }
+  if(e.target.closest('#btn-lucky')){
+    const pool = filteredEvents();
+    if(pool.length){
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      openEventSheet(pick.id);
+      toast(`🎲 Random pick: ${pick.title}`);
+    }
+    return;
+  }
+  if(e.target.closest('#btn-add') || e.target.closest('#btn-add-empty')){ openAddSheet(); return; }
+  if(e.target.closest('#btn-search-pill')){
+    window.scrollTo({top:0, behavior:'smooth'});
+    setTimeout(() => { const s = $('search'); s.focus(); s.select(); }, 180);
+    return;
+  }
+  if(e.target.closest('#btn-settings')){ openSettingsSheet(); return; }
+  if(e.target.closest('[data-share-now]')){ shareShortlist(); return; }
+  if(e.target.closest('#search-clear')){ state.query=''; $('search').value=''; render(); $('search').focus(); return; }
+  if(e.target.closest('[data-close]')){ $('sheet').close(); return; }
+
+  const miBtn = e.target.closest('[data-mi]');
+  if(miBtn){
+    state.maxMi = +miBtn.dataset.mi;
+    if(state.venue !== 'all' && venueOf({venue:state.venue}).mi > state.maxMi) state.venue = 'all';
+    saveState(); render(); return;
+  }
+
+  const tog = e.target.closest('[data-toggle]');
+  if(tog){
+    const target = $(tog.dataset.toggle);
+    if(target){
+      target.hidden = !target.hidden;
+      if(tog.classList.contains('more-vendors-btn') && tog.dataset.toggle === 'more-vendors'){
+        tog.textContent = target.hidden ? 'Show more vendors ▾' : 'Hide extra vendors ▴';
+      }
+    }
+    return;
+  }
+
+  const copyBtn = e.target.closest('[data-copy-code]');
+  if(copyBtn){
+    e.stopPropagation();
+    const code = copyBtn.dataset.copyCode;
+    try{ await navigator.clipboard.writeText(code); toast(`Copied code: ${code}`); }
+    catch{ prompt('Presale code:', code); }
+    return;
+  }
+
+  const saveCodeBtn = e.target.closest('[data-save-code]');
+  if(saveCodeBtn){
+    const id = saveCodeBtn.dataset.saveCode;
+    const val = $('in-code').value.trim().toUpperCase();
+    if(val) state.codes[id] = val; else delete state.codes[id];
+    saveState(); render(); openEventSheet(id);
+    toast(val ? `Saved code: ${val}` : 'Code cleared');
+    return;
+  }
+
+  const tab = e.target.closest('[data-tab]');
+  if(tab){ state.tab = tab.dataset.tab; render(); return; }
+
+  const q = e.target.closest('[data-q]');
+  if(q){
+    const k = q.dataset.q;
+    if(k==='drops') state.dropsSoon = !state.dropsSoon;
+    else if(k==='below') state.belowFace = !state.belowFace;
+    else if(k==='under50') state.under50 = !state.under50;
+    else if(k==='sort') state.sort = state.sort === 'date' ? 'price' : 'date';
+    else if(k==='reset'){ state.tab='all'; state.venue='all'; state.under50=false; state.dropsSoon=false; state.belowFace=false; state.sort='date'; state.query=''; state.maxMi=300; $('search').value=''; saveState(); }
+    render(); return;
+  }
+
+  const cat = e.target.closest('[data-cat]');
+  if(cat){ e.stopPropagation(); state.tab = cat.dataset.cat; render(); return; }
+
+  const ven = e.target.closest('[data-venue]');
+  if(ven){ e.stopPropagation(); state.venue = ven.dataset.venue === 'all' ? 'all' : (state.venue === ven.dataset.venue ? 'all' : ven.dataset.venue); render(); return; }
+
+  const cal = e.target.closest('[data-cal]');
+  if(cal){ e.stopPropagation(); triggerCalendar(cal.dataset.cal); return; }
+
+  const star = e.target.closest('[data-star]');
+  if(star){
+    e.stopPropagation();
+    const id = star.dataset.star;
+    state.starred.has(id) ? state.starred.delete(id) : state.starred.add(id);
+    saveState(); render(); return;
+  }
+
+  const card = e.target.closest('[data-open]');
+  if(card){ openEventSheet(card.dataset.open); return; }
+
+  const sp = e.target.closest('[data-save-price]');
+  if(sp){
+    const id = sp.dataset.savePrice;
+    const p = parseFloat($('in-price').value), am = parseFloat($('in-am').value), t = parseFloat($('in-target').value);
+    const cur = state.overrides[id] || {};
+    if(Number.isFinite(p) && p > 0) cur.price = Math.round(p);
+    if(Number.isFinite(am) && am > 0) cur.aftermarket = Math.round(am);
+    if(cur.price || cur.aftermarket){ cur.source = 'Logged'; cur.at = Date.now(); state.overrides[id] = cur; }
+    if(Number.isFinite(t) && t > 0) state.targets[id] = Math.round(t);
+    else delete state.targets[id];
+    saveState(); render(); openEventSheet(id); toast('Updated prices'); return;
+  }
+
+  const sg = e.target.closest('[data-save-going]');
+  if(sg){
+    const id = sg.dataset.saveGoing;
+    state.going[id] = {sec:$('in-sec').value.trim(), row:$('in-row').value.trim(), paid:parseFloat($('in-paid').value) || ''};
+    state.starred.add(id);
+    saveState(); render(); $('sheet').close(); toast('Added to Going wallet'); return;
+  }
+
+  const rg = e.target.closest('[data-rm-going]');
+  if(rg){ delete state.going[rg.dataset.rmGoing]; saveState(); render(); $('sheet').close(); toast('Removed from Going'); return; }
+
+  const dc = e.target.closest('[data-del-custom]');
+  if(dc){
+    const id = dc.dataset.delCustom;
+    state.custom = state.custom.filter(c => c.id !== id);
+    state.starred.delete(id); delete state.going[id];
+    saveState(); render(); $('sheet').close(); toast('Removed'); return;
+  }
+
+  if(e.target.closest('#save-custom')){
+    const title = $('add-title').value.trim();
+    if(!title){ $('add-title').focus(); return; }
+    const vSel = $('add-venue').value;
+    const customVenueName = vSel === '__custom__' ? ($('add-venue-custom').value.trim() || 'Local Club') : '';
+    const venueKey = vSel === '__custom__' ? customVenueName : vSel;
+    const cat = $('add-cat').value;
+    const dropVal = $('add-drop').value;
+    const amVal = parseFloat($('add-am').value);
+    const id = 'custom-' + Date.now();
+    state.custom.push({
+      id, title, cat, tag:genreOf(cat).label,
+      venue:venueKey, venueName:customVenueName,
+      date:new Date($('add-date').value).toISOString(),
+      price:Math.max(1, Math.round(parseFloat($('add-price').value)||40)),
+      aftermarket:Number.isFinite(amVal) && amVal > 0 ? Math.round(amVal) : null,
+      dropAt:dropVal ? new Date(dropVal).toISOString() : null,
+      dropType:$('add-droptype').value,
+      opener:$('add-opener').value.trim(),
+      source:'Custom', note:''
+    });
+    state.starred.add(id);
+    saveState(); render(); hydrateArtistPhotos(); $('sheet').close(); toast('Added to watchlist'); return;
+  }
+
+  const th = e.target.closest('[data-set-theme]');
+  if(th){
+    state.theme = th.dataset.setTheme;
+    if(state.theme === 'neon') delete document.documentElement.dataset.theme;
+    else document.documentElement.dataset.theme = state.theme;
+    saveState(); openSettingsSheet(); return;
+  }
+});
+
+$('sheet').addEventListener('click', e => { if(e.target === $('sheet')) $('sheet').close(); });
+$('search').addEventListener('input', e => { state.query = e.target.value; render(); });
+
+setInterval(() => {
+  if(document.hidden) return;
+  for(const el of document.querySelectorAll('[data-cd]')){
+    const txt = fmtCountdown(el.dataset.cd);
+    if(el.textContent !== txt) el.textContent = txt;
+  }
+}, 1000);
+
+checkIncomingShare();
+render();
+hydrateRemoteEvents();
+loadOutdoorWeather();
+hydrateArtistPhotos();
+</script>
 </body>
 </html>
