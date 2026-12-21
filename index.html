@@ -1242,7 +1242,7 @@ function filteredEvents(){
       if(!`${ev.title} ${ev.tag} ${ev.cat} ${v.name} ${v.city} ${ev.note||''} ${ev.opener||''}`.toLowerCase().includes(q)) return false;
     }
     return true;
-  }).sort((a,b) => state.sort === 'price' ? bestPrice(a) - bestPrice(b) : new Date(a.date) - new Date(b.date)).slice(0, 95);
+  }).sort((a,b) => state.sort === 'price' ? bestPrice(a) - bestPrice(b) : new Date(a.date) - new Date(b.date)).slice(0, 250);
 }
 
 function renderTabs(){
