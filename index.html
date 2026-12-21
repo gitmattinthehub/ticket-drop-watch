@@ -1130,6 +1130,59 @@ function normalizeRemoteEvent(e){
   return out;
 }
 
+
+// ---- Merge: keep all built-in v7.5 events, overlay live prices from data/events.json, append unmatched upcoming events ----
+const MERGE_STOP = new Set(['the','at','vs','boston','a','an','of','and','tour','live','w','with','celtics','bruins','patriots','red','sox']);
+function mergeTokens(...texts){
+  const out = new Set();
+  for(let t of texts){
+    t = String(t || '').toLowerCase().replace(/&/g, ' and ').replace(/\(.*?\)/g, ' ').split(/[:\u2014\u2013]| - /)[0];
+    for(const w of (t.match(/[a-z0-9]+/g) || [])) if(!MERGE_STOP.has(w)) out.add(w);
+  }
+  return out;
+}
+function mergeDay(iso){
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime()) ? '' : `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+}
+function mergeRemotePrices(arr){
+  const events = DEFAULT_EVENTS.map(ev => ({...ev}));
+  const used = new Set();
+  let updated = 0, added = 0;
+  const today = new Date(); today.setHours(0,0,0,0);
+  for(const raw of arr){
+    const norm = normalizeRemoteEvent(raw);
+    if(!norm) continue;
+    const rv = VENUES[norm.venue] ? norm.venue : null;
+    const rtok = mergeTokens(raw.title, raw.artistName);
+    let match = events.find(b => b.id === norm.id && !used.has(b.id));
+    if(!match){
+      match = events.find(b => {
+        if(used.has(b.id) || !rv || b.venue !== rv) return false;
+        if(mergeDay(b.date) !== mergeDay(norm.date)) return false;
+        const bt = mergeTokens(b.title);
+        for(const w of rtok) if(bt.has(w)) return true;
+        return false;
+      });
+    }
+    if(match){
+      used.add(match.id);
+      if(Number.isFinite(norm.price)) match.price = norm.price;
+      if(Number.isFinite(norm.aftermarket)) match.aftermarket = norm.aftermarket;
+      if(norm.source) match.source = norm.source;
+      match.livePriceUpdated = true;
+      updated++;
+      continue;
+    }
+    const when = new Date(norm.date).getTime();
+    if(!(when >= today.getTime())) continue;
+    if(events.some(b => b.id === norm.id)) continue;
+    events.push(norm);
+    added++;
+  }
+  return {events, updated, added};
+}
+
 async function hydrateRemoteEvents(){
   if(!/^https?:$/.test(location.protocol)) return;
   try{
@@ -1137,8 +1190,12 @@ async function hydrateRemoteEvents(){
     if(!r.ok) return;
     const d = await r.json();
     const arr = Array.isArray(d) ? d : Array.isArray(d?.events) ? d.events : null;
-    const mapped = arr ? arr.map(normalizeRemoteEvent).filter(Boolean) : [];
-    if(mapped.length){ REMOTE_EVENTS = mapped; render(); loadOutdoorWeather(); toast(`Synced ${mapped.length} events from data/events.json`); }
+    if(arr && arr.length){
+      const res = mergeRemotePrices(arr);
+      REMOTE_EVENTS = res.events;
+      render(); loadOutdoorWeather();
+      toast(`${res.updated} built-in prices updated · ${res.added} upcoming events added`);
+    }
   }catch{}
 }
 
