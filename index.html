@@ -1067,14 +1067,78 @@ function weatherFor(ev){
   return (v.outdoor && v.lat) ? (wxCache.get(`${v.lat},${v.lon},${new Date(ev.date).toISOString().slice(0,10)}`) || '') : '';
 }
 
+// ---- Adapter: data/events.json (v3.1 schema) -> v7.5 event shape ----
+const REMOTE_VENUE_KEYS = {
+  'alchemy':'alc', 'fete music hall':'fete', 'providence performing arts center':'ppac', 'the vets':'vets',
+  'gillette stadium':'gil', 'xfinity center':'xfin', 'the palladium':'pal', 'mohegan sun arena':'moh',
+  'roadrunner':'road', 'house of blues':'hob', 'mgm music hall at fenway':'mgm', 'paradise rock club':'para',
+  'middle east / sonia':'sonia', 'td garden':'td', 'the meadows (hartford)':'hfd', 'metlife stadium':'met',
+  'lincoln financial field':'lff'
+};
+const REMOTE_CITY_MI = {
+  'providence, ri':7, 'boston, ma':50, 'worcester, ma':42, 'mansfield, ma':24, 'foxborough, ma':28,
+  'cambridge, ma':50, 'hartford, ct':72, 'uncasville, ct':46, 'queens, ny':180, 'new york, ny':180,
+  'orchard park, ny':450, 'philadelphia, pa':274, 'east rutherford, nj':182, 'chicago, il':1000,
+  'austin, tx':2000, 'orlando, fl':1300, 'oakland, ca':3100, 'las vegas, nv':2700
+};
+function remoteLowest(mp, names, field){
+  let best = null;
+  for(const n of names){
+    const tiers = mp?.[n]?.tiers || {};
+    for(const t of Object.values(tiers)){
+      const v = Number.isFinite(t?.[field]) ? t[field] : (Number.isFinite(t?.low) ? t.low : null);
+      if(v != null && v > 0 && (best == null || v < best)) best = v;
+    }
+  }
+  return best;
+}
+function remoteCat(e){
+  const g = String(e.genre || '').toLowerCase(), c = String(e.category || '').toLowerCase();
+  if(g === 'sports' || /nba|nhl|nfl|ahl|mlb/.test(c)) return 'sports';
+  if(g === 'comedy' || c === 'comedy') return 'comedy';
+  if(/stadium|arena|fenway park|gillette/i.test(e.venue || '') && g !== 'sports') return 'major';
+  if(g === 'punk_hardcore') return 'punk';
+  if(g === 'rock_metal') return /rock \/ metal/i.test(e.category || '') ? 'rock' : 'metal';
+  return 'rock';
+}
+function normalizeRemoteEvent(e){
+  if(!e || typeof e !== 'object') return null;
+  // Already v7.5-shaped: pass through unchanged.
+  if(e.date && e.cat && Number.isFinite(e.price)) return e;
+  const date = e.eventDate;
+  if(!e.id || !e.title || !date || Number.isNaN(new Date(date).getTime())) return null;
+  const mp = e.marketplaces || {};
+  const price = remoteLowest(mp, ['ticketmaster'], 'allInLow') ?? remoteLowest(mp, Object.keys(mp), 'allInLow');
+  if(!Number.isFinite(price)) return null;
+  const aftermarket = remoteLowest(mp, ['seatgeek','stubhub','vividseats'], 'allInLow');
+  const vname = String(e.venue || '').trim();
+  const key = REMOTE_VENUE_KEYS[vname.toLowerCase()];
+  const cityMi = REMOTE_CITY_MI[String(e.city || '').trim().toLowerCase()];
+  const upcomingDrop = e.dropDate && new Date(e.dropDate).getTime() > Date.now();
+  const out = {
+    id: String(e.id), title: String(e.title), cat: remoteCat(e), tag: e.category || '',
+    venue: key || vname || 'Local Venue', venueName: vname, city: e.city || '',
+    date, price, aftermarket: Number.isFinite(aftermarket) ? aftermarket : null,
+    source: e.priceSource === 'verified-partial' ? 'SeatGeek verified (partial)' : 'Sample est.',
+    opener: e.subtitle || '', note: e.notes || ''
+  };
+  if(!key) out.mi = Number.isFinite(cityMi) ? cityMi : (/providence/i.test(e.city||'') ? 7 : 50);
+  if(upcomingDrop && (e.status === 'dropping_soon' || e.status === 'presale')){
+    out.dropAt = e.dropDate;
+    out.dropType = e.status === 'presale' ? 'Presale Soon' : 'On Sale Soon';
+  }
+  return out;
+}
+
 async function hydrateRemoteEvents(){
   if(!/^https?:$/.test(location.protocol)) return;
   try{
-    const r = await fetch('./events.json', {cache:'no-store'});
+    const r = await fetch('./data/events.json', {cache:'no-store'});
     if(!r.ok) return;
     const d = await r.json();
     const arr = Array.isArray(d) ? d : Array.isArray(d?.events) ? d.events : null;
-    if(arr && arr.length){ REMOTE_EVENTS = arr; render(); loadOutdoorWeather(); toast('Synced live events.json'); }
+    const mapped = arr ? arr.map(normalizeRemoteEvent).filter(Boolean) : [];
+    if(mapped.length){ REMOTE_EVENTS = mapped; render(); loadOutdoorWeather(); toast(`Synced ${mapped.length} events from data/events.json`); }
   }catch{}
 }
 
